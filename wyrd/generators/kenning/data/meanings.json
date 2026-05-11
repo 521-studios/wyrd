@@ -227838,6 +227838,16 @@
           "modern_english": [
             "mill"
           ],
+          "modern_english_variants": [
+            {
+              "form": "mills",
+              "weight": 8
+            },
+            {
+              "form": "miln",
+              "weight": 2
+            }
+          ],
           "modern_english_citations": [
             "ekwall_1922_lancashire",
             "johnston_1904_stirlingshire"
@@ -230780,6 +230790,24 @@
           "modern_usage": "bank",
           "modern_english": [
             "bank"
+          ],
+          "modern_english_variants": [
+            {
+              "form": "banck",
+              "weight": 14
+            },
+            {
+              "form": "bancke",
+              "weight": 14
+            },
+            {
+              "form": "banke",
+              "weight": 14
+            },
+            {
+              "form": "banks",
+              "weight": 8
+            }
           ],
           "modern_english_citations": [
             "bannister_1916_herefordshire",
@@ -234823,6 +234851,12 @@
           "modern_usage": "hall",
           "modern_english": [
             "hall"
+          ],
+          "modern_english_variants": [
+            {
+              "form": "halls",
+              "weight": 1
+            }
           ],
           "modern_english_citations": [
             "ekwall_1922_lancashire",
@@ -251083,6 +251117,20 @@
           "modern_english": [
             "stank"
           ],
+          "modern_english_variants": [
+            {
+              "form": "stanks",
+              "weight": 4
+            },
+            {
+              "form": "more stank",
+              "weight": 2
+            },
+            {
+              "form": "most stank",
+              "weight": 2
+            }
+          ],
           "modern_english_citations": [
             "ekwall_1922_lancashire",
             "smith_1928_north_riding_yorkshire"
@@ -257288,6 +257336,24 @@
           "modern_usage": "bridge",
           "modern_english": [
             "bridge"
+          ],
+          "modern_english_variants": [
+            {
+              "form": "bridg",
+              "weight": 6
+            },
+            {
+              "form": "brig",
+              "weight": 6
+            },
+            {
+              "form": "brigge",
+              "weight": 6
+            },
+            {
+              "form": "bridges",
+              "weight": 2
+            }
           ],
           "modern_english_citations": [
             "mawer_1920_northumberland_durham",
@@ -659368,6 +659434,12 @@
           "modern_english": [
             "bean"
           ],
+          "modern_english_variants": [
+            {
+              "form": "beans",
+              "weight": 1
+            }
+          ],
           "modern_english_citations": [
             "joyce_1875_irish_names_vol1",
             "joyce_1875_irish_names_vol2"
@@ -709430,6 +709502,12 @@
           "modern_english": [
             "castle"
           ],
+          "modern_english_variants": [
+            {
+              "form": "castles",
+              "weight": 2
+            }
+          ],
           "modern_english_citations": [
             "ekwall_1922_lancashire",
             "mawer_1920_northumberland_durham",
@@ -723520,6 +723598,20 @@
           "modern_usage": "close",
           "modern_english": [
             "close"
+          ],
+          "modern_english_variants": [
+            {
+              "form": "closer",
+              "weight": 4
+            },
+            {
+              "form": "closes",
+              "weight": 4
+            },
+            {
+              "form": "closest",
+              "weight": 4
+            }
           ],
           "modern_english_citations": [
             "bannister_1916_herefordshire",
@@ -737848,6 +737940,24 @@
           "modern_english": [
             "cow"
           ],
+          "modern_english_variants": [
+            {
+              "form": "cows",
+              "weight": 6
+            },
+            {
+              "form": "cattle",
+              "weight": 2
+            },
+            {
+              "form": "kine",
+              "weight": 2
+            },
+            {
+              "form": "kye",
+              "weight": 2
+            }
+          ],
           "modern_english_citations": [
             "mawer_1920_northumberland_durham",
             "morgan_1887_wales_monmouthshire"
@@ -738232,6 +738342,16 @@
           "modern_usage": "crag",
           "modern_english": [
             "crag"
+          ],
+          "modern_english_variants": [
+            {
+              "form": "crags",
+              "weight": 2
+            },
+            {
+              "form": "craig",
+              "weight": 1
+            }
           ],
           "modern_english_citations": [
             "ekwall_1922_lancashire",
@@ -788728,6 +788848,28 @@
           "modern_english": [
             "east"
           ],
+          "modern_english_variants": [
+            {
+              "form": "easts",
+              "weight": 2
+            },
+            {
+              "form": "farther east",
+              "weight": 2
+            },
+            {
+              "form": "farthest east",
+              "weight": 2
+            },
+            {
+              "form": "further east",
+              "weight": 2
+            },
+            {
+              "form": "furthest east",
+              "weight": 2
+            }
+          ],
           "modern_english_citations": [
             "ekwall_1922_lancashire",
             "mawer_1920_northumberland_durham",
@@ -794521,6 +794663,12 @@
           "modern_english": [
             "hill"
           ],
+          "modern_english_variants": [
+            {
+              "form": "hills",
+              "weight": 1
+            }
+          ],
           "modern_english_citations": [
             "ekwall_1922_lancashire",
             "johnston_1904_stirlingshire",
@@ -797766,6 +797914,12 @@
           "modern_usage": "park",
           "modern_english": [
             "park"
+          ],
+          "modern_english_variants": [
+            {
+              "form": "parks",
+              "weight": 1
+            }
           ],
           "modern_english_citations": [
             "ekwall_1922_lancashire",
@@ -836431,6 +836585,36 @@
           "modern_english": [
             "flat"
           ],
+          "modern_english_variants": [
+            {
+              "form": "flats",
+              "weight": 4
+            },
+            {
+              "form": "flatt",
+              "weight": 2
+            },
+            {
+              "form": "flatte",
+              "weight": 2
+            },
+            {
+              "form": "flatter",
+              "weight": 2
+            },
+            {
+              "form": "flattest",
+              "weight": 2
+            },
+            {
+              "form": "more flat",
+              "weight": 2
+            },
+            {
+              "form": "most flat",
+              "weight": 2
+            }
+          ],
           "modern_english_citations": [
             "ekwall_1922_lancashire",
             "mawer_1920_northumberland_durham"
@@ -841947,6 +842131,16 @@
           "modern_usage": "ford",
           "modern_english": [
             "ford"
+          ],
+          "modern_english_variants": [
+            {
+              "form": "foorth",
+              "weight": 2
+            },
+            {
+              "form": "fords",
+              "weight": 1
+            }
           ],
           "modern_english_citations": [
             "ekwall_1922_lancashire",
@@ -881409,6 +881603,28 @@
           "modern_english": [
             "grey"
           ],
+          "modern_english_variants": [
+            {
+              "form": "greyer",
+              "weight": 2
+            },
+            {
+              "form": "greyest",
+              "weight": 2
+            },
+            {
+              "form": "greys",
+              "weight": 2
+            },
+            {
+              "form": "more grey",
+              "weight": 2
+            },
+            {
+              "form": "most grey",
+              "weight": 2
+            }
+          ],
           "modern_english_citations": [
             "johnston_1904_stirlingshire",
             "joyce_1875_irish_names_vol1"
@@ -894743,6 +894959,12 @@
           "modern_english": [
             "haugh"
           ],
+          "modern_english_variants": [
+            {
+              "form": "haughs",
+              "weight": 1
+            }
+          ],
           "modern_english_citations": [
             "ekwall_1922_lancashire",
             "mawer_1920_northumberland_durham"
@@ -896638,6 +896860,24 @@
           "modern_english": [
             "head",
             "-head"
+          ],
+          "modern_english_variants": [
+            {
+              "form": "'ead",
+              "weight": 6
+            },
+            {
+              "form": "hed",
+              "weight": 6
+            },
+            {
+              "form": "heead",
+              "weight": 6
+            },
+            {
+              "form": "heads",
+              "weight": 2
+            }
           ],
           "modern_english_citations": [
             "ekwall_1922_lancashire",
@@ -916840,6 +917080,12 @@
           "modern_usage": "hope",
           "modern_english": [
             "hope"
+          ],
+          "modern_english_variants": [
+            {
+              "form": "hopes",
+              "weight": 3
+            }
           ],
           "modern_english_citations": [
             "mawer_1920_northumberland_durham",
@@ -966501,6 +966747,12 @@
           "modern_english": [
             "land"
           ],
+          "modern_english_variants": [
+            {
+              "form": "lands",
+              "weight": 1
+            }
+          ],
           "modern_english_citations": [
             "mawer_1920_northumberland_durham",
             "mawer_stenton_1927_worcestershire",
@@ -1001249,6 +1001501,12 @@
           "modern_english": [
             "moor"
           ],
+          "modern_english_variants": [
+            {
+              "form": "moors",
+              "weight": 1
+            }
+          ],
           "modern_english_citations": [
             "ekwall_1922_lancashire",
             "mawer_1920_northumberland_durham"
@@ -1004756,6 +1005014,16 @@
           "modern_usage": "mouth",
           "modern_english": [
             "mouth"
+          ],
+          "modern_english_variants": [
+            {
+              "form": "mouthe",
+              "weight": 2
+            },
+            {
+              "form": "mouths",
+              "weight": 2
+            }
           ],
           "modern_english_citations": [
             "johnston_1904_stirlingshire",
@@ -1015813,6 +1016081,40 @@
           "modern_usage": "new",
           "modern_english": [
             "new"
+          ],
+          "modern_english_variants": [
+            {
+              "form": "newe",
+              "weight": 8
+            },
+            {
+              "form": "noo",
+              "weight": 8
+            },
+            {
+              "form": "nu",
+              "weight": 8
+            },
+            {
+              "form": "more new",
+              "weight": 2
+            },
+            {
+              "form": "most new",
+              "weight": 2
+            },
+            {
+              "form": "newer",
+              "weight": 2
+            },
+            {
+              "form": "newest",
+              "weight": 2
+            },
+            {
+              "form": "news",
+              "weight": 2
+            }
           ],
           "modern_english_citations": [
             "goodall_1914_sw_yorkshire",
@@ -1100053,6 +1100355,12 @@
           "modern_english": [
             "sea"
           ],
+          "modern_english_variants": [
+            {
+              "form": "seas",
+              "weight": 1
+            }
+          ],
           "modern_english_citations": [
             "ekwall_1922_lancashire",
             "morgan_1887_wales_monmouthshire"
@@ -1142699,6 +1143007,20 @@
           "modern_usage": "stone",
           "modern_english": [
             "stone"
+          ],
+          "modern_english_variants": [
+            {
+              "form": "stean",
+              "weight": 6
+            },
+            {
+              "form": "styen",
+              "weight": 6
+            },
+            {
+              "form": "stones",
+              "weight": 2
+            }
           ],
           "modern_english_citations": [
             "johnston_1904_stirlingshire",
@@ -1210155,6 +1210477,16 @@
           "modern_english": [
             "valley"
           ],
+          "modern_english_variants": [
+            {
+              "form": "valleys",
+              "weight": 1
+            },
+            {
+              "form": "vallies",
+              "weight": 1
+            }
+          ],
           "modern_english_citations": [
             "ekwall_1922_lancashire",
             "mawer_1920_northumberland_durham"
@@ -1225233,6 +1225565,52 @@
             "well",
             "well-"
           ],
+          "modern_english_variants": [
+            {
+              "form": "wall",
+              "weight": 3
+            },
+            {
+              "form": "weel",
+              "weight": 3
+            },
+            {
+              "form": "weil",
+              "weight": 3
+            },
+            {
+              "form": "welp",
+              "weight": 3
+            },
+            {
+              "form": "best",
+              "weight": 2
+            },
+            {
+              "form": "better",
+              "weight": 2
+            },
+            {
+              "form": "val",
+              "weight": 1
+            },
+            {
+              "form": "vell",
+              "weight": 1
+            },
+            {
+              "form": "weller",
+              "weight": 1
+            },
+            {
+              "form": "wellest",
+              "weight": 1
+            },
+            {
+              "form": "wells",
+              "weight": 1
+            }
+          ],
           "modern_english_citations": [
             "johnston_1915_place_names_of_england_and_wales",
             "skeat_1901_cambridgeshire"
@@ -1225320,6 +1225698,28 @@
           "modern_usage": "west",
           "modern_english": [
             "west"
+          ],
+          "modern_english_variants": [
+            {
+              "form": "farther west",
+              "weight": 2
+            },
+            {
+              "form": "farthest west",
+              "weight": 2
+            },
+            {
+              "form": "further west",
+              "weight": 2
+            },
+            {
+              "form": "furthest west",
+              "weight": 2
+            },
+            {
+              "form": "wests",
+              "weight": 2
+            }
           ],
           "modern_english_citations": [
             "ekwall_1922_lancashire",
@@ -1250457,6 +1250857,12 @@
           "modern_english": [
             "baker"
           ],
+          "modern_english_variants": [
+            {
+              "form": "bakers",
+              "weight": 1
+            }
+          ],
           "modern_english_pronunciation": [
             {
               "form": "baker",
@@ -1256029,6 +1256435,12 @@
           "modern_english": [
             "beacon"
           ],
+          "modern_english_variants": [
+            {
+              "form": "beacons",
+              "weight": 1
+            }
+          ],
           "modern_english_pronunciation": [
             {
               "form": "beacon",
@@ -1259662,6 +1260074,16 @@
           "modern_usage": "Bishop-",
           "modern_english": [
             "bishop"
+          ],
+          "modern_english_variants": [
+            {
+              "form": "byshop",
+              "weight": 2
+            },
+            {
+              "form": "bishops",
+              "weight": 1
+            }
           ],
           "modern_english_pronunciation": [
             {
@@ -1277334,6 +1277756,28 @@
           "modern_english": [
             "stag"
           ],
+          "modern_english_variants": [
+            {
+              "form": "stagg",
+              "weight": 3
+            },
+            {
+              "form": "stagge",
+              "weight": 3
+            },
+            {
+              "form": "staig",
+              "weight": 3
+            },
+            {
+              "form": "steg",
+              "weight": 3
+            },
+            {
+              "form": "stags",
+              "weight": 1
+            }
+          ],
           "modern_english_pronunciation": [
             {
               "form": "stag",
@@ -1279880,6 +1280324,40 @@
           "modern_usage": "Dog-",
           "modern_english": [
             "dog"
+          ],
+          "modern_english_variants": [
+            {
+              "form": "darg",
+              "weight": 3
+            },
+            {
+              "form": "dawg",
+              "weight": 3
+            },
+            {
+              "form": "doggie",
+              "weight": 3
+            },
+            {
+              "form": "doggo",
+              "weight": 3
+            },
+            {
+              "form": "doggy",
+              "weight": 3
+            },
+            {
+              "form": "doggy woggy",
+              "weight": 3
+            },
+            {
+              "form": "dug",
+              "weight": 3
+            },
+            {
+              "form": "dogs",
+              "weight": 1
+            }
           ],
           "modern_english_pronunciation": [
             {
