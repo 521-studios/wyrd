@@ -20642,12 +20642,19 @@
         {
           "modern_usage": "-ponder-",
           "modern_english": [
-            "ponder"
+            "ponder",
+            "ponderen"
           ],
           "modern_english_variants": [
             {
               "form": "ponders",
               "weight": 1
+            }
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "ponderen",
+              "inflection": "plural"
             }
           ],
           "modern_english_citations": [
@@ -20671,12 +20678,19 @@
         {
           "modern_usage": "Ponder-",
           "modern_english": [
-            "ponder"
+            "ponder",
+            "ponderen"
           ],
           "modern_english_variants": [
             {
               "form": "ponders",
               "weight": 1
+            }
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "ponderen",
+              "inflection": "plural"
             }
           ],
           "modern_english_citations": [
@@ -31560,7 +31574,8 @@
           "modern_usage": "-coker",
           "modern_english": [
             "coker",
-            "cokeres"
+            "cokeres",
+            "cokeren"
           ],
           "modern_english_variants": [
             {
@@ -31593,6 +31608,10 @@
             }
           ],
           "modern_english_inflections": [
+            {
+              "form": "cokeren",
+              "inflection": "plural"
+            },
             {
               "form": "cokeres",
               "inflection": "genitive_or_plural"
@@ -122008,7 +122027,8 @@
         {
           "modern_usage": "-min-",
           "modern_english": [
-            "min"
+            "min",
+            "minen"
           ],
           "modern_english_variants": [
             {
@@ -122042,6 +122062,12 @@
             {
               "form": "mynne",
               "weight": 2
+            }
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "minen",
+              "inflection": "plural"
             }
           ],
           "modern_english_citations": [
@@ -122084,7 +122110,8 @@
         {
           "modern_usage": "-min",
           "modern_english": [
-            "min"
+            "min",
+            "minen"
           ],
           "modern_english_variants": [
             {
@@ -122118,6 +122145,12 @@
             {
               "form": "mynne",
               "weight": 2
+            }
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "minen",
+              "inflection": "plural"
             }
           ],
           "modern_english_citations": [
@@ -122160,7 +122193,8 @@
         {
           "modern_usage": "Min-",
           "modern_english": [
-            "min"
+            "min",
+            "minen"
           ],
           "modern_english_variants": [
             {
@@ -122194,6 +122228,12 @@
             {
               "form": "mynne",
               "weight": 2
+            }
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "minen",
+              "inflection": "plural"
             }
           ],
           "modern_english_citations": [
@@ -129837,7 +129877,8 @@
           "modern_usage": "-sel-",
           "modern_english": [
             "sel",
-            "selen"
+            "selen",
+            "Seles"
           ],
           "modern_english_variants": [
             {
@@ -129885,10 +129926,6 @@
               "weight": 1
             },
             {
-              "form": "seles",
-              "weight": 1
-            },
-            {
               "form": "selghe",
               "weight": 1
             },
@@ -129902,6 +129939,10 @@
             }
           ],
           "modern_english_inflections": [
+            {
+              "form": "Seles",
+              "inflection": "genitive_or_plural"
+            },
             {
               "form": "selen",
               "inflection": "plural"
@@ -129998,7 +130039,8 @@
           "modern_usage": "-sel",
           "modern_english": [
             "sel",
-            "selen"
+            "selen",
+            "Seles"
           ],
           "modern_english_variants": [
             {
@@ -130046,10 +130088,6 @@
               "weight": 1
             },
             {
-              "form": "seles",
-              "weight": 1
-            },
-            {
               "form": "selghe",
               "weight": 1
             },
@@ -130063,6 +130101,10 @@
             }
           ],
           "modern_english_inflections": [
+            {
+              "form": "Seles",
+              "inflection": "genitive_or_plural"
+            },
             {
               "form": "selen",
               "inflection": "plural"
@@ -130159,7 +130201,8 @@
           "modern_usage": "Sel-",
           "modern_english": [
             "sel",
-            "selen"
+            "selen",
+            "Seles"
           ],
           "modern_english_variants": [
             {
@@ -130207,10 +130250,6 @@
               "weight": 1
             },
             {
-              "form": "seles",
-              "weight": 1
-            },
-            {
               "form": "selghe",
               "weight": 1
             },
@@ -130224,6 +130263,10 @@
             }
           ],
           "modern_english_inflections": [
+            {
+              "form": "Seles",
+              "inflection": "genitive_or_plural"
+            },
             {
               "form": "selen",
               "inflection": "plural"
@@ -130668,6 +130711,24 @@
           "modern_usage": "Esk-",
           "celtic_mix": [
             "eisc"
+          ]
+        },
+        {
+          "modern_usage": "Mal-",
+          "old_scandinavian": [
+            "malgi"
+          ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "malgi",
+              "inflection": "dative_or_weak"
+            }
+          ],
+          "old_scandinavian_stratum": [
+            {
+              "form": "malgi",
+              "stratum": "native-old-norse"
+            }
           ]
         }
       ]
@@ -132191,6 +132252,44 @@
               {
                 "form": "guarde",
                 "source": "cluster"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "meaning": [
+        "Guard"
+      ],
+      "modifier_tags": [
+        "military",
+        "profession"
+      ],
+      "modifier_type": null,
+      "words": [
+        {
+          "modern_usage": "Guard-",
+          "old_english": [
+            "garde"
+          ],
+          "old_english_inflections": [
+            {
+              "form": "garde",
+              "inflection": "dative_or_pl"
+            }
+          ],
+          "old_english_stratum": [
+            {
+              "form": "garde",
+              "stratum": "native-old-english"
+            }
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "gard",
+                "source": "descent"
               }
             ]
           }
@@ -138924,6 +139023,114 @@
               {
                 "form": "mold",
                 "source": "cluster"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "meaning": [
+        "Hoarhound",
+        "Horehound"
+      ],
+      "modifier_tags": [
+        "animal",
+        "mammal",
+        "plant"
+      ],
+      "modifier_type": null,
+      "words": [
+        {
+          "modern_usage": "Arun-",
+          "old_english": [
+            "hūne",
+            "hune",
+            "Hune"
+          ],
+          "old_english_inflections": [
+            {
+              "form": "hūne",
+              "inflection": "dative_or_pl"
+            }
+          ],
+          "old_english_original_script": [
+            {
+              "form": "Hune",
+              "original_script": "Hūne"
+            }
+          ],
+          "old_english_pronunciation": [
+            {
+              "form": "hune",
+              "ipa": "/ˈxu.ne/",
+              "dialect": null
+            }
+          ],
+          "old_english_stratum": [
+            {
+              "form": "hūne",
+              "stratum": "native-old-english"
+            }
+          ],
+          "era_reflexes": {
+            "middle-english": [
+              {
+                "form": "Houn",
+                "source": "phonology-rule:v1"
+              }
+            ],
+            "modern-english": [
+              {
+                "form": "Houn",
+                "source": "phonology-rule:v1"
+              }
+            ]
+          }
+        },
+        {
+          "modern_usage": "Hound-",
+          "old_english": [
+            "hūne",
+            "hune",
+            "Hune"
+          ],
+          "old_english_inflections": [
+            {
+              "form": "hūne",
+              "inflection": "dative_or_pl"
+            }
+          ],
+          "old_english_original_script": [
+            {
+              "form": "Hune",
+              "original_script": "Hūne"
+            }
+          ],
+          "old_english_pronunciation": [
+            {
+              "form": "hune",
+              "ipa": "/ˈxu.ne/",
+              "dialect": null
+            }
+          ],
+          "old_english_stratum": [
+            {
+              "form": "hūne",
+              "stratum": "native-old-english"
+            }
+          ],
+          "era_reflexes": {
+            "middle-english": [
+              {
+                "form": "Houn",
+                "source": "phonology-rule:v1"
+              }
+            ],
+            "modern-english": [
+              {
+                "form": "Houn",
+                "source": "phonology-rule:v1"
               }
             ]
           }
@@ -165935,7 +166142,8 @@
         {
           "modern_usage": "-bel-",
           "modern_english": [
-            "bel"
+            "bel",
+            "belen"
           ],
           "modern_english_variants": [
             {
@@ -165953,6 +166161,12 @@
             {
               "form": "bele",
               "weight": 1
+            }
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "belen",
+              "inflection": "plural"
             }
           ],
           "modern_english_citations": [
@@ -165993,7 +166207,8 @@
         {
           "modern_usage": "-bel",
           "modern_english": [
-            "bel"
+            "bel",
+            "belen"
           ],
           "modern_english_variants": [
             {
@@ -166011,6 +166226,12 @@
             {
               "form": "bele",
               "weight": 1
+            }
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "belen",
+              "inflection": "plural"
             }
           ],
           "modern_english_citations": [
@@ -166051,7 +166272,8 @@
         {
           "modern_usage": "Bel-",
           "modern_english": [
-            "bel"
+            "bel",
+            "belen"
           ],
           "modern_english_variants": [
             {
@@ -166069,6 +166291,12 @@
             {
               "form": "bele",
               "weight": 1
+            }
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "belen",
+              "inflection": "plural"
             }
           ],
           "modern_english_citations": [
@@ -206290,30 +206518,26 @@
           "modern_english": [
             "routen"
           ],
+          "modern_english_inflections": [
+            {
+              "form": "routen",
+              "inflection": "plural"
+            }
+          ],
           "modern_english_citations": [
             "wiktionary-empirical"
           ],
           "era_reflexes": {
-            "middle-english": [
-              {
-                "form": "roten",
-                "source": "cluster"
-              },
-              {
-                "form": "routen",
-                "source": "cluster"
-              }
-            ],
             "modern-english": [
               {
-                "form": "rotten",
-                "source": "cluster"
+                "form": "rout",
+                "source": "descent"
               }
             ],
             "old-english": [
               {
-                "form": "hrutan",
-                "source": "cluster"
+                "form": "hrūt",
+                "source": "phonology-rule:v1"
               }
             ]
           }
@@ -237942,7 +238166,14 @@
           "modern_usage": "ella",
           "old_scandinavian": [
             "ella",
-            "Ella"
+            "Ella",
+            "ellar"
+          ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "ellar",
+              "inflection": "nominative"
+            }
           ],
           "old_scandinavian_citations": [
             "wiktionary-empirical"
@@ -237950,6 +238181,10 @@
           "old_scandinavian_stratum": [
             {
               "form": "ella",
+              "stratum": "native-old-norse"
+            },
+            {
+              "form": "ellar",
               "stratum": "native-old-norse"
             }
           ],
@@ -270150,7 +270385,64 @@
         {
           "modern_usage": "-helli-",
           "old_scandinavian": [
-            "helli"
+            "helli",
+            "hellir"
+          ],
+          "old_scandinavian_variants": [
+            {
+              "form": "hella",
+              "weight": 2
+            },
+            {
+              "form": "hellar",
+              "weight": 2
+            },
+            {
+              "form": "hellis",
+              "weight": 2
+            },
+            {
+              "form": "hellana",
+              "weight": 1
+            },
+            {
+              "form": "hellanna",
+              "weight": 1
+            },
+            {
+              "form": "hellarnir",
+              "weight": 1
+            },
+            {
+              "form": "hellinn",
+              "weight": 1
+            },
+            {
+              "form": "hellinum",
+              "weight": 1
+            },
+            {
+              "form": "hellirinn",
+              "weight": 1
+            },
+            {
+              "form": "hellisins",
+              "weight": 1
+            },
+            {
+              "form": "hellum",
+              "weight": 1
+            },
+            {
+              "form": "hellunum",
+              "weight": 1
+            }
+          ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "hellir",
+              "inflection": "nominative"
+            }
           ],
           "old_scandinavian_citations": [
             "macbain_1922_highlands_and_islands",
@@ -270166,13 +270458,74 @@
             {
               "form": "helli",
               "stratum": "native-old-norse"
+            },
+            {
+              "form": "hellir",
+              "stratum": "native-old-norse"
             }
           ]
         },
         {
           "modern_usage": "Helli-",
           "old_scandinavian": [
-            "helli"
+            "helli",
+            "hellir"
+          ],
+          "old_scandinavian_variants": [
+            {
+              "form": "hella",
+              "weight": 2
+            },
+            {
+              "form": "hellar",
+              "weight": 2
+            },
+            {
+              "form": "hellis",
+              "weight": 2
+            },
+            {
+              "form": "hellana",
+              "weight": 1
+            },
+            {
+              "form": "hellanna",
+              "weight": 1
+            },
+            {
+              "form": "hellarnir",
+              "weight": 1
+            },
+            {
+              "form": "hellinn",
+              "weight": 1
+            },
+            {
+              "form": "hellinum",
+              "weight": 1
+            },
+            {
+              "form": "hellirinn",
+              "weight": 1
+            },
+            {
+              "form": "hellisins",
+              "weight": 1
+            },
+            {
+              "form": "hellum",
+              "weight": 1
+            },
+            {
+              "form": "hellunum",
+              "weight": 1
+            }
+          ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "hellir",
+              "inflection": "nominative"
+            }
           ],
           "old_scandinavian_citations": [
             "macbain_1922_highlands_and_islands",
@@ -270187,6 +270540,10 @@
           "old_scandinavian_stratum": [
             {
               "form": "helli",
+              "stratum": "native-old-norse"
+            },
+            {
+              "form": "hellir",
               "stratum": "native-old-norse"
             }
           ]
@@ -271836,7 +272193,14 @@
         {
           "modern_usage": "Hunda-",
           "old_scandinavian": [
-            "hunda"
+            "hunda",
+            "hundar"
+          ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "hundar",
+              "inflection": "nominative"
+            }
           ],
           "old_scandinavian_citations": [
             "wiktionary-empirical"
@@ -271844,6 +272208,10 @@
           "old_scandinavian_stratum": [
             {
               "form": "hunda",
+              "stratum": "native-old-norse"
+            },
+            {
+              "form": "hundar",
               "stratum": "native-old-norse"
             }
           ]
@@ -274913,7 +275281,8 @@
         {
           "modern_usage": "-afer-",
           "modern_english": [
-            "afer"
+            "afer",
+            "aferen"
           ],
           "modern_english_variants": [
             {
@@ -274935,6 +275304,12 @@
             {
               "form": "avorre",
               "weight": 1
+            }
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "aferen",
+              "inflection": "plural"
             }
           ],
           "modern_english_citations": [
@@ -274971,7 +275346,8 @@
         {
           "modern_usage": "-afer",
           "modern_english": [
-            "afer"
+            "afer",
+            "aferen"
           ],
           "modern_english_variants": [
             {
@@ -274993,6 +275369,12 @@
             {
               "form": "avorre",
               "weight": 1
+            }
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "aferen",
+              "inflection": "plural"
             }
           ],
           "modern_english_citations": [
@@ -292834,7 +293216,14 @@
         {
           "modern_usage": "-anchor",
           "modern_english": [
-            "anchor"
+            "anchor",
+            "anchoren"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "anchoren",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -292927,7 +293316,14 @@
         {
           "modern_usage": "Anchor-",
           "modern_english": [
-            "anchor"
+            "anchor",
+            "anchoren"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "anchoren",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -298935,7 +299331,14 @@
         {
           "modern_usage": "-bound-",
           "modern_english": [
-            "bound"
+            "bound",
+            "bounden"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "bounden",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -299012,7 +299415,14 @@
         {
           "modern_usage": "Bound-",
           "modern_english": [
-            "bound"
+            "bound",
+            "bounden"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "bounden",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -301282,9 +301692,14 @@
           "modern_usage": "-batt-",
           "modern_english": [
             "batt",
-            "battes"
+            "battes",
+            "batten"
           ],
           "modern_english_inflections": [
+            {
+              "form": "batten",
+              "inflection": "plural"
+            },
             {
               "form": "battes",
               "inflection": "genitive_or_plural"
@@ -301419,9 +301834,14 @@
           "modern_usage": "Batt-",
           "modern_english": [
             "batt",
-            "battes"
+            "battes",
+            "batten"
           ],
           "modern_english_inflections": [
+            {
+              "form": "batten",
+              "inflection": "plural"
+            },
             {
               "form": "battes",
               "inflection": "genitive_or_plural"
@@ -307783,7 +308203,14 @@
         {
           "modern_usage": "Berm-",
           "modern_english": [
-            "berm"
+            "berm",
+            "bermen"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "bermen",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -321271,12 +321698,17 @@
           "modern_usage": "-bre-",
           "modern_english": [
             "bre",
+            "brees",
             "breen"
           ],
           "modern_english_inflections": [
             {
               "form": "breen",
               "inflection": "plural"
+            },
+            {
+              "form": "brees",
+              "inflection": "genitive_or_plural"
             }
           ],
           "modern_english_citations": [
@@ -321311,12 +321743,17 @@
           "modern_usage": "Bre-",
           "modern_english": [
             "bre",
+            "brees",
             "breen"
           ],
           "modern_english_inflections": [
             {
               "form": "breen",
               "inflection": "plural"
+            },
+            {
+              "form": "brees",
+              "inflection": "genitive_or_plural"
             }
           ],
           "modern_english_citations": [
@@ -321589,7 +322026,14 @@
         {
           "modern_usage": "-brewer-",
           "modern_english": [
-            "brewer"
+            "brewer",
+            "breweres"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "breweres",
+              "inflection": "genitive_or_plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -321623,7 +322067,14 @@
         {
           "modern_usage": "-brewer",
           "modern_english": [
-            "brewer"
+            "brewer",
+            "breweres"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "breweres",
+              "inflection": "genitive_or_plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -349305,70 +349756,20 @@
           "modern_english": [
             "dagen"
           ],
+          "modern_english_inflections": [
+            {
+              "form": "dagen",
+              "inflection": "plural"
+            }
+          ],
           "modern_english_citations": [
             "wiktionary-empirical"
           ],
           "era_reflexes": {
-            "middle-english": [
-              {
-                "form": "dagen",
-                "source": "cluster"
-              },
-              {
-                "form": "daiȝen",
-                "source": "cluster"
-              },
-              {
-                "form": "daw",
-                "source": "cluster"
-              },
-              {
-                "form": "dawe",
-                "source": "cluster"
-              },
-              {
-                "form": "dawei",
-                "source": "cluster"
-              },
-              {
-                "form": "dawen",
-                "source": "cluster"
-              },
-              {
-                "form": "dawy",
-                "source": "cluster"
-              },
-              {
-                "form": "dawyn",
-                "source": "cluster"
-              },
-              {
-                "form": "dayyn",
-                "source": "cluster"
-              },
-              {
-                "form": "daȝiȝen",
-                "source": "cluster"
-              }
-            ],
-            "modern-english": [
-              {
-                "form": "daw",
-                "source": "cluster"
-              },
-              {
-                "form": "jackdaw",
-                "source": "cluster"
-              }
-            ],
             "old-english": [
               {
-                "form": "dagian",
-                "source": "cluster"
-              },
-              {
-                "form": "dagiġan",
-                "source": "cluster"
+                "form": "dæg",
+                "source": "phonology-rule:v1"
               }
             ]
           }
@@ -360218,6 +360619,7 @@
           "modern_usage": "-dom-",
           "modern_english": [
             "dom",
+            "domes",
             "domen",
             "-dom"
           ],
@@ -360225,6 +360627,10 @@
             {
               "form": "domen",
               "inflection": "plural"
+            },
+            {
+              "form": "domes",
+              "inflection": "genitive_or_plural"
             }
           ],
           "modern_english_citations": [
@@ -391023,7 +391429,14 @@
         {
           "modern_usage": "-fin-",
           "modern_english": [
-            "fin"
+            "fin",
+            "finen"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "finen",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -391054,7 +391467,14 @@
         {
           "modern_usage": "-fin",
           "modern_english": [
-            "fin"
+            "fin",
+            "finen"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "finen",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -391085,7 +391505,14 @@
         {
           "modern_usage": "Fin-",
           "modern_english": [
-            "fin"
+            "fin",
+            "finen"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "finen",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -398729,7 +399156,14 @@
         {
           "modern_usage": "-gars-",
           "modern_english": [
-            "gars"
+            "gars",
+            "garsen"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "garsen",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -399268,7 +399702,14 @@
         {
           "modern_usage": "Gars-",
           "modern_english": [
-            "gars"
+            "gars",
+            "garsen"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "garsen",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -412523,7 +412964,14 @@
         {
           "modern_usage": "-hero-",
           "modern_english": [
-            "hero"
+            "hero",
+            "heroes"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "heroes",
+              "inflection": "genitive_or_plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -412540,7 +412988,14 @@
         {
           "modern_usage": "Hero-",
           "modern_english": [
-            "hero"
+            "hero",
+            "heroes"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "heroes",
+              "inflection": "genitive_or_plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -437452,7 +437907,14 @@
         {
           "modern_usage": "-knight-",
           "modern_english": [
-            "knight"
+            "knight",
+            "knighten"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "knighten",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -437475,7 +437937,14 @@
         {
           "modern_usage": "Knight-",
           "modern_english": [
-            "knight"
+            "knight",
+            "knighten"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "knighten",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -448787,6 +449256,7 @@
           "modern_usage": "-ling",
           "modern_english": [
             "-ling",
+            "-linges",
             "ling"
           ],
           "modern_english_variants": [
@@ -448805,6 +449275,12 @@
             {
               "form": "-lynge",
               "weight": 1
+            }
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "-linges",
+              "inflection": "genitive_or_plural"
             }
           ],
           "modern_english_citations": [
@@ -450832,7 +451308,14 @@
         {
           "modern_usage": "-lit-",
           "modern_english": [
-            "lit"
+            "lit",
+            "liten"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "liten",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -450917,7 +451400,14 @@
         {
           "modern_usage": "Lit-",
           "modern_english": [
-            "lit"
+            "lit",
+            "liten"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "liten",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -483810,12 +484300,17 @@
           "modern_usage": "-new-",
           "modern_english": [
             "new",
+            "newes",
             "newen"
           ],
           "modern_english_inflections": [
             {
               "form": "newen",
               "inflection": "plural"
+            },
+            {
+              "form": "newes",
+              "inflection": "genitive_or_plural"
             }
           ],
           "modern_english_citations": [
@@ -483864,12 +484359,17 @@
           "modern_usage": "New-",
           "modern_english": [
             "new",
+            "newes",
             "newen"
           ],
           "modern_english_inflections": [
             {
               "form": "newen",
               "inflection": "plural"
+            },
+            {
+              "form": "newes",
+              "inflection": "genitive_or_plural"
             }
           ],
           "modern_english_citations": [
@@ -497442,7 +497942,14 @@
         {
           "modern_usage": "-oil",
           "modern_english": [
-            "oil"
+            "oil",
+            "oilen"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "oilen",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -508597,7 +509104,14 @@
         {
           "modern_usage": "-reed-",
           "modern_english": [
-            "reed"
+            "reed",
+            "reeden"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "reeden",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -508658,7 +509172,14 @@
         {
           "modern_usage": "-reed",
           "modern_english": [
-            "reed"
+            "reed",
+            "reeden"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "reeden",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -508719,7 +509240,14 @@
         {
           "modern_usage": "Reed-",
           "modern_english": [
-            "reed"
+            "reed",
+            "reeden"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "reeden",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -535231,7 +535759,14 @@
         {
           "modern_usage": "-sand-",
           "modern_english": [
-            "sand"
+            "sand",
+            "sanden"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "sanden",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -535284,7 +535819,14 @@
         {
           "modern_usage": "-sand",
           "modern_english": [
-            "sand"
+            "sand",
+            "sanden"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "sanden",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -535337,7 +535879,14 @@
         {
           "modern_usage": "Sand-",
           "modern_english": [
-            "sand"
+            "sand",
+            "sanden"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "sanden",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -536062,9 +536611,14 @@
           "modern_english": [
             "son",
             "sones",
+            "sonen",
             "-son"
           ],
           "modern_english_inflections": [
+            {
+              "form": "sonen",
+              "inflection": "plural"
+            },
             {
               "form": "sones",
               "inflection": "genitive_or_plural"
@@ -536279,9 +536833,14 @@
           "modern_english": [
             "son",
             "sones",
+            "sonen",
             "-son"
           ],
           "modern_english_inflections": [
+            {
+              "form": "sonen",
+              "inflection": "plural"
+            },
             {
               "form": "sones",
               "inflection": "genitive_or_plural"
@@ -536496,9 +537055,14 @@
           "modern_english": [
             "son",
             "sones",
+            "sonen",
             "-son"
           ],
           "modern_english_inflections": [
+            {
+              "form": "sonen",
+              "inflection": "plural"
+            },
             {
               "form": "sones",
               "inflection": "genitive_or_plural"
@@ -539122,7 +539686,14 @@
         {
           "modern_usage": "Span-",
           "modern_english": [
-            "span"
+            "span",
+            "spanen"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "spanen",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -539843,7 +540414,14 @@
         {
           "modern_usage": "-spald-",
           "modern_english": [
-            "spald"
+            "spald",
+            "spalden"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "spalden",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -539900,7 +540478,14 @@
         {
           "modern_usage": "Spald-",
           "modern_english": [
-            "spald"
+            "spald",
+            "spalden"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "spalden",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -553457,7 +554042,14 @@
         {
           "modern_usage": "-stor-",
           "modern_english": [
-            "stor"
+            "stor",
+            "storen"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "storen",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -553517,7 +554109,14 @@
         {
           "modern_usage": "-stor",
           "modern_english": [
-            "stor"
+            "stor",
+            "storen"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "storen",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -553577,7 +554176,14 @@
         {
           "modern_usage": "Stor-",
           "modern_english": [
-            "stor"
+            "stor",
+            "storen"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "storen",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -567100,7 +567706,19 @@
           "modern_usage": "-tei-",
           "modern_english": [
             "tei",
+            "teies",
+            "teien",
             "-tei"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "teien",
+              "inflection": "plural"
+            },
+            {
+              "form": "teies",
+              "inflection": "genitive_or_plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -567582,7 +568200,19 @@
           "modern_usage": "Tei-",
           "modern_english": [
             "tei",
+            "teies",
+            "teien",
             "-tei"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "teien",
+              "inflection": "plural"
+            },
+            {
+              "form": "teies",
+              "inflection": "genitive_or_plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -570726,7 +571356,14 @@
         {
           "modern_usage": "-thol-",
           "modern_english": [
-            "thol"
+            "thol",
+            "tholen"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "tholen",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -570743,7 +571380,14 @@
         {
           "modern_usage": "Thol-",
           "modern_english": [
-            "thol"
+            "thol",
+            "tholen"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "tholen",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -574771,12 +575415,17 @@
           "modern_usage": "-trew",
           "modern_english": [
             "trew",
+            "trewes",
             "trewen"
           ],
           "modern_english_inflections": [
             {
               "form": "trewen",
               "inflection": "plural"
+            },
+            {
+              "form": "trewes",
+              "inflection": "genitive_or_plural"
             }
           ],
           "modern_english_citations": [
@@ -574811,12 +575460,17 @@
           "modern_usage": "Trew-",
           "modern_english": [
             "trew",
+            "trewes",
             "trewen"
           ],
           "modern_english_inflections": [
             {
               "form": "trewen",
               "inflection": "plural"
+            },
+            {
+              "form": "trewes",
+              "inflection": "genitive_or_plural"
             }
           ],
           "modern_english_citations": [
@@ -576121,7 +576775,14 @@
         {
           "modern_usage": "-trist-",
           "modern_english": [
-            "trist"
+            "trist",
+            "tristen"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "tristen",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -612335,7 +612996,14 @@
         {
           "modern_usage": "-gow-",
           "modern_english": [
-            "gow"
+            "gow",
+            "gowen"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "gowen",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -613701,7 +614369,14 @@
         {
           "modern_usage": "Gow-",
           "modern_english": [
-            "gow"
+            "gow",
+            "gowen"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "gowen",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -633197,6 +633872,7 @@
           "modern_usage": "-and-",
           "modern_english": [
             "and",
+            "anden",
             "and-",
             "-and"
           ],
@@ -633224,6 +633900,12 @@
             {
               "form": "⁊",
               "weight": 1
+            }
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "anden",
+              "inflection": "plural"
             }
           ],
           "modern_english_citations": [
@@ -633309,6 +633991,7 @@
           "modern_usage": "-and",
           "modern_english": [
             "and",
+            "anden",
             "and-",
             "-and"
           ],
@@ -633336,6 +634019,12 @@
             {
               "form": "⁊",
               "weight": 1
+            }
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "anden",
+              "inflection": "plural"
             }
           ],
           "modern_english_citations": [
@@ -633421,6 +634110,7 @@
           "modern_usage": "And-",
           "modern_english": [
             "and",
+            "anden",
             "and-",
             "-and"
           ],
@@ -633448,6 +634138,12 @@
             {
               "form": "⁊",
               "weight": 1
+            }
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "anden",
+              "inflection": "plural"
             }
           ],
           "modern_english_citations": [
@@ -689272,7 +689968,8 @@
           "modern_usage": "-box",
           "modern_english": [
             "box",
-            "boxes"
+            "boxes",
+            "boxen"
           ],
           "modern_english_variants": [
             {
@@ -689281,6 +689978,10 @@
             }
           ],
           "modern_english_inflections": [
+            {
+              "form": "boxen",
+              "inflection": "plural"
+            },
             {
               "form": "boxes",
               "inflection": "genitive_or_plural"
@@ -689325,7 +690026,8 @@
           "modern_usage": "Box-",
           "modern_english": [
             "box",
-            "boxes"
+            "boxes",
+            "boxen"
           ],
           "modern_english_variants": [
             {
@@ -689334,6 +690036,10 @@
             }
           ],
           "modern_english_inflections": [
+            {
+              "form": "boxen",
+              "inflection": "plural"
+            },
             {
               "form": "boxes",
               "inflection": "genitive_or_plural"
@@ -746954,7 +747660,14 @@
         {
           "modern_usage": "-birni-",
           "old_scandinavian": [
-            "Birni"
+            "Birni",
+            "birnir"
+          ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "birnir",
+              "inflection": "nominative"
+            }
           ],
           "old_scandinavian_citations": [
             "wiktionary-empirical"
@@ -746963,13 +747676,24 @@
             {
               "form": "Birni",
               "stratum": "native-old-norse"
+            },
+            {
+              "form": "birnir",
+              "stratum": "native-old-norse"
             }
           ]
         },
         {
           "modern_usage": "Birni-",
           "old_scandinavian": [
-            "Birni"
+            "Birni",
+            "birnir"
+          ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "birnir",
+              "inflection": "nominative"
+            }
           ],
           "old_scandinavian_citations": [
             "wiktionary-empirical"
@@ -746977,6 +747701,10 @@
           "old_scandinavian_stratum": [
             {
               "form": "Birni",
+              "stratum": "native-old-norse"
+            },
+            {
+              "form": "birnir",
               "stratum": "native-old-norse"
             }
           ]
@@ -749621,7 +750349,14 @@
         {
           "modern_usage": "-dali-",
           "old_scandinavian": [
-            "dali"
+            "dali",
+            "dalir"
+          ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "dalir",
+              "inflection": "nominative"
+            }
           ],
           "old_scandinavian_citations": [
             "wiktionary-empirical"
@@ -749630,13 +750365,24 @@
             {
               "form": "dali",
               "stratum": "native-old-norse"
+            },
+            {
+              "form": "dalir",
+              "stratum": "native-old-norse"
             }
           ]
         },
         {
           "modern_usage": "Dali-",
           "old_scandinavian": [
-            "dali"
+            "dali",
+            "dalir"
+          ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "dalir",
+              "inflection": "nominative"
+            }
           ],
           "old_scandinavian_citations": [
             "wiktionary-empirical"
@@ -749644,6 +750390,10 @@
           "old_scandinavian_stratum": [
             {
               "form": "dali",
+              "stratum": "native-old-norse"
+            },
+            {
+              "form": "dalir",
               "stratum": "native-old-norse"
             }
           ]
@@ -798350,7 +799100,14 @@
         {
           "modern_usage": "haga",
           "old_scandinavian": [
-            "haga"
+            "haga",
+            "hagar"
+          ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "hagar",
+              "inflection": "nominative"
+            }
           ],
           "old_scandinavian_citations": [
             "watson_1904_ross_and_cromarty",
@@ -798359,6 +799116,10 @@
           "old_scandinavian_stratum": [
             {
               "form": "haga",
+              "stratum": "native-old-norse"
+            },
+            {
+              "form": "hagar",
               "stratum": "native-old-norse"
             }
           ],
@@ -824953,7 +825714,14 @@
         {
           "modern_usage": "-leit-",
           "old_scandinavian": [
-            "leit"
+            "leit",
+            "leiti"
+          ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "leiti",
+              "inflection": "dative_or_weak"
+            }
           ],
           "old_scandinavian_citations": [
             "wiktionary-empirical"
@@ -824968,7 +825736,14 @@
         {
           "modern_usage": "Leit-",
           "old_scandinavian": [
-            "leit"
+            "leit",
+            "leiti"
+          ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "leiti",
+              "inflection": "dative_or_weak"
+            }
           ],
           "old_scandinavian_citations": [
             "wiktionary-empirical"
@@ -825684,7 +826459,14 @@
         {
           "modern_usage": "-stal-",
           "modern_english": [
-            "stal"
+            "stal",
+            "stalen"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "stalen",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -826297,7 +827079,14 @@
         {
           "modern_usage": "-stal",
           "modern_english": [
-            "stal"
+            "stal",
+            "stalen"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "stalen",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -826910,7 +827699,14 @@
         {
           "modern_usage": "Stal-",
           "modern_english": [
-            "stal"
+            "stal",
+            "stalen"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "stalen",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -834332,7 +835128,8 @@
         {
           "modern_usage": "Fist-",
           "modern_english": [
-            "fist"
+            "fist",
+            "fisten"
           ],
           "modern_english_variants": [
             {
@@ -834354,6 +835151,12 @@
             {
               "form": "vest",
               "weight": 1
+            }
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "fisten",
+              "inflection": "plural"
             }
           ],
           "modern_english_citations": [
@@ -858691,7 +859494,20 @@
         {
           "modern_usage": "Malla-",
           "old_scandinavian": [
-            "Malla"
+            "Malla",
+            "Mallar"
+          ],
+          "old_scandinavian_variants": [
+            {
+              "form": "Mǫllum",
+              "weight": 1
+            }
+          ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "Mallar",
+              "inflection": "nominative"
+            }
           ],
           "old_scandinavian_citations": [
             "wiktionary-empirical"
@@ -858699,6 +859515,10 @@
           "old_scandinavian_stratum": [
             {
               "form": "Malla",
+              "stratum": "native-old-norse"
+            },
+            {
+              "form": "Mallar",
               "stratum": "native-old-norse"
             }
           ]
@@ -860895,7 +861715,14 @@
         {
           "modern_usage": "Tanna-",
           "old_scandinavian": [
-            "tanna"
+            "tanna",
+            "tannar"
+          ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "tannar",
+              "inflection": "nominative"
+            }
           ],
           "old_scandinavian_citations": [
             "wiktionary-empirical"
@@ -860903,6 +861730,10 @@
           "old_scandinavian_stratum": [
             {
               "form": "tanna",
+              "stratum": "native-old-norse"
+            },
+            {
+              "form": "tannar",
               "stratum": "native-old-norse"
             }
           ]
@@ -929444,7 +930275,68 @@
         {
           "modern_usage": "-stilli-",
           "old_scandinavian": [
-            "stilli"
+            "stilli",
+            "stillir"
+          ],
+          "old_scandinavian_variants": [
+            {
+              "form": "stilla",
+              "weight": 2
+            },
+            {
+              "form": "stillis",
+              "weight": 2
+            },
+            {
+              "form": "stillana",
+              "weight": 1
+            },
+            {
+              "form": "stillanna",
+              "weight": 1
+            },
+            {
+              "form": "stillar",
+              "weight": 1
+            },
+            {
+              "form": "stillarnir",
+              "weight": 1
+            },
+            {
+              "form": "stillinn",
+              "weight": 1
+            },
+            {
+              "form": "stillinum",
+              "weight": 1
+            },
+            {
+              "form": "stillirinn",
+              "weight": 1
+            },
+            {
+              "form": "stillisins",
+              "weight": 1
+            },
+            {
+              "form": "stillum",
+              "weight": 1
+            },
+            {
+              "form": "stillunum",
+              "weight": 1
+            },
+            {
+              "form": "ᛌᛐᛁᛚᛁᛧ",
+              "weight": 1
+            }
+          ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "stillir",
+              "inflection": "nominative"
+            }
           ],
           "old_scandinavian_citations": [
             "wiktionary-empirical"
@@ -929453,13 +930345,78 @@
             {
               "form": "stilli",
               "stratum": "native-old-norse"
+            },
+            {
+              "form": "stillir",
+              "stratum": "native-old-norse"
             }
           ]
         },
         {
           "modern_usage": "Stilli-",
           "old_scandinavian": [
-            "stilli"
+            "stilli",
+            "stillir"
+          ],
+          "old_scandinavian_variants": [
+            {
+              "form": "stilla",
+              "weight": 2
+            },
+            {
+              "form": "stillis",
+              "weight": 2
+            },
+            {
+              "form": "stillana",
+              "weight": 1
+            },
+            {
+              "form": "stillanna",
+              "weight": 1
+            },
+            {
+              "form": "stillar",
+              "weight": 1
+            },
+            {
+              "form": "stillarnir",
+              "weight": 1
+            },
+            {
+              "form": "stillinn",
+              "weight": 1
+            },
+            {
+              "form": "stillinum",
+              "weight": 1
+            },
+            {
+              "form": "stillirinn",
+              "weight": 1
+            },
+            {
+              "form": "stillisins",
+              "weight": 1
+            },
+            {
+              "form": "stillum",
+              "weight": 1
+            },
+            {
+              "form": "stillunum",
+              "weight": 1
+            },
+            {
+              "form": "ᛌᛐᛁᛚᛁᛧ",
+              "weight": 1
+            }
+          ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "stillir",
+              "inflection": "nominative"
+            }
           ],
           "old_scandinavian_citations": [
             "wiktionary-empirical"
@@ -929467,6 +930424,10 @@
           "old_scandinavian_stratum": [
             {
               "form": "stilli",
+              "stratum": "native-old-norse"
+            },
+            {
+              "form": "stillir",
               "stratum": "native-old-norse"
             }
           ]
@@ -929484,7 +930445,15 @@
           "modern_usage": "-arna-",
           "old_scandinavian": [
             "arna",
+            "arnar",
+            "Arnar",
             "Arna"
+          ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "arnar",
+              "inflection": "nominative"
+            }
           ],
           "old_scandinavian_citations": [
             "wiktionary-empirical"
@@ -929493,6 +930462,10 @@
             {
               "form": "arna",
               "stratum": "native-old-norse"
+            },
+            {
+              "form": "arnar",
+              "stratum": "native-old-norse"
             }
           ]
         },
@@ -929500,7 +930473,15 @@
           "modern_usage": "Arna-",
           "old_scandinavian": [
             "arna",
+            "arnar",
+            "Arnar",
             "Arna"
+          ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "arnar",
+              "inflection": "nominative"
+            }
           ],
           "old_scandinavian_citations": [
             "wiktionary-empirical"
@@ -929508,6 +930489,10 @@
           "old_scandinavian_stratum": [
             {
               "form": "arna",
+              "stratum": "native-old-norse"
+            },
+            {
+              "form": "arnar",
               "stratum": "native-old-norse"
             }
           ]
@@ -929524,7 +930509,14 @@
         {
           "modern_usage": "-belli-",
           "old_scandinavian": [
-            "belli"
+            "belli",
+            "bellir"
+          ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "bellir",
+              "inflection": "nominative"
+            }
           ],
           "old_scandinavian_citations": [
             "wiktionary-empirical"
@@ -929533,13 +930525,24 @@
             {
               "form": "belli",
               "stratum": "native-old-norse"
+            },
+            {
+              "form": "bellir",
+              "stratum": "native-old-norse"
             }
           ]
         },
         {
           "modern_usage": "Belli-",
           "old_scandinavian": [
-            "belli"
+            "belli",
+            "bellir"
+          ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "bellir",
+              "inflection": "nominative"
+            }
           ],
           "old_scandinavian_citations": [
             "wiktionary-empirical"
@@ -929547,6 +930550,10 @@
           "old_scandinavian_stratum": [
             {
               "form": "belli",
+              "stratum": "native-old-norse"
+            },
+            {
+              "form": "bellir",
               "stratum": "native-old-norse"
             }
           ]
@@ -930696,7 +931703,14 @@
         {
           "modern_usage": "-alla-",
           "old_scandinavian": [
-            "alla"
+            "alla",
+            "allar"
+          ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "allar",
+              "inflection": "nominative"
+            }
           ],
           "old_scandinavian_citations": [
             "wiktionary-empirical"
@@ -930704,6 +931718,10 @@
           "old_scandinavian_stratum": [
             {
               "form": "alla",
+              "stratum": "native-old-norse"
+            },
+            {
+              "form": "allar",
               "stratum": "native-old-norse"
             }
           ]
@@ -930734,7 +931752,14 @@
         {
           "modern_usage": "-alla",
           "old_scandinavian": [
-            "alla"
+            "alla",
+            "allar"
+          ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "allar",
+              "inflection": "nominative"
+            }
           ],
           "old_scandinavian_citations": [
             "wiktionary-empirical"
@@ -930742,6 +931767,10 @@
           "old_scandinavian_stratum": [
             {
               "form": "alla",
+              "stratum": "native-old-norse"
+            },
+            {
+              "form": "allar",
               "stratum": "native-old-norse"
             }
           ]
@@ -930772,7 +931801,14 @@
         {
           "modern_usage": "Alla-",
           "old_scandinavian": [
-            "alla"
+            "alla",
+            "allar"
+          ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "allar",
+              "inflection": "nominative"
+            }
           ],
           "old_scandinavian_citations": [
             "wiktionary-empirical"
@@ -930780,6 +931816,10 @@
           "old_scandinavian_stratum": [
             {
               "form": "alla",
+              "stratum": "native-old-norse"
+            },
+            {
+              "form": "allar",
               "stratum": "native-old-norse"
             }
           ]
@@ -937108,7 +938148,14 @@
           "modern_usage": "Geri",
           "old_scandinavian": [
             "Geri",
-            "geri"
+            "geri",
+            "gerir"
+          ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "gerir",
+              "inflection": "nominative"
+            }
           ],
           "old_scandinavian_citations": [
             "wiktionary-empirical"
@@ -937116,6 +938163,10 @@
           "old_scandinavian_stratum": [
             {
               "form": "Geri",
+              "stratum": "native-old-norse"
+            },
+            {
+              "form": "gerir",
               "stratum": "native-old-norse"
             }
           ],
@@ -942168,7 +943219,8 @@
     },
     {
       "meaning": [
-        "inflection of margr:"
+        "inflection of margr:",
+        "strong feminine nominative/accusative plural of margr"
       ],
       "modifier_tags": [],
       "modifier_type": null,
@@ -942176,7 +943228,14 @@
         {
           "modern_usage": "-marga-",
           "old_scandinavian": [
-            "marga"
+            "marga",
+            "margar"
+          ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "margar",
+              "inflection": "nominative"
+            }
           ],
           "old_scandinavian_citations": [
             "wiktionary-empirical"
@@ -942185,13 +943244,45 @@
             {
               "form": "marga",
               "stratum": "native-old-norse"
+            },
+            {
+              "form": "margar",
+              "stratum": "native-old-norse"
+            }
+          ]
+        },
+        {
+          "modern_usage": "-margar-",
+          "old_scandinavian": [
+            "margar"
+          ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "margar",
+              "inflection": "nominative"
+            }
+          ],
+          "old_scandinavian_citations": [
+            "wiktionary-empirical"
+          ],
+          "old_scandinavian_stratum": [
+            {
+              "form": "margar",
+              "stratum": "native-old-norse"
             }
           ]
         },
         {
           "modern_usage": "Marga-",
           "old_scandinavian": [
-            "marga"
+            "marga",
+            "margar"
+          ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "margar",
+              "inflection": "nominative"
+            }
           ],
           "old_scandinavian_citations": [
             "wiktionary-empirical"
@@ -942199,6 +943290,31 @@
           "old_scandinavian_stratum": [
             {
               "form": "marga",
+              "stratum": "native-old-norse"
+            },
+            {
+              "form": "margar",
+              "stratum": "native-old-norse"
+            }
+          ]
+        },
+        {
+          "modern_usage": "Margar-",
+          "old_scandinavian": [
+            "margar"
+          ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "margar",
+              "inflection": "nominative"
+            }
+          ],
+          "old_scandinavian_citations": [
+            "wiktionary-empirical"
+          ],
+          "old_scandinavian_stratum": [
+            {
+              "form": "margar",
               "stratum": "native-old-norse"
             }
           ]
@@ -966959,7 +968075,8 @@
           "modern_usage": "-gal-",
           "modern_english": [
             "gal",
-            "galen"
+            "galen",
+            "Galen"
           ],
           "modern_english_variants": [
             {
@@ -966968,6 +968085,10 @@
             }
           ],
           "modern_english_inflections": [
+            {
+              "form": "Galen",
+              "inflection": "plural"
+            },
             {
               "form": "galen",
               "inflection": "plural"
@@ -966995,7 +968116,8 @@
           "modern_usage": "Gal-",
           "modern_english": [
             "gal",
-            "galen"
+            "galen",
+            "Galen"
           ],
           "modern_english_variants": [
             {
@@ -967004,6 +968126,10 @@
             }
           ],
           "modern_english_inflections": [
+            {
+              "form": "Galen",
+              "inflection": "plural"
+            },
             {
               "form": "galen",
               "inflection": "plural"
@@ -985788,7 +986914,8 @@
         {
           "modern_usage": "-ram-",
           "modern_english": [
-            "ram"
+            "ram",
+            "ramen"
           ],
           "modern_english_variants": [
             {
@@ -985810,6 +986937,12 @@
             {
               "form": "rom",
               "weight": 1
+            }
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "ramen",
+              "inflection": "plural"
             }
           ],
           "modern_english_citations": [
@@ -985866,7 +986999,8 @@
         {
           "modern_usage": "-ram",
           "modern_english": [
-            "ram"
+            "ram",
+            "ramen"
           ],
           "modern_english_variants": [
             {
@@ -985888,6 +987022,12 @@
             {
               "form": "rom",
               "weight": 1
+            }
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "ramen",
+              "inflection": "plural"
             }
           ],
           "modern_english_citations": [
@@ -985944,7 +987084,8 @@
         {
           "modern_usage": "Ram-",
           "modern_english": [
-            "ram"
+            "ram",
+            "ramen"
           ],
           "modern_english_variants": [
             {
@@ -985966,6 +987107,12 @@
             {
               "form": "rom",
               "weight": 1
+            }
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "ramen",
+              "inflection": "plural"
             }
           ],
           "modern_english_citations": [
@@ -995403,7 +996550,8 @@
           "old_english": [
             "liss",
             "lissum",
-            "lisse"
+            "lisse",
+            "lissan"
           ],
           "old_english_variants": [
             {
@@ -995420,6 +996568,10 @@
             }
           ],
           "old_english_inflections": [
+            {
+              "form": "lissan",
+              "inflection": "weak_oblique"
+            },
             {
               "form": "lisse",
               "inflection": "dative_or_pl"
@@ -995477,7 +996629,8 @@
           "old_english": [
             "liss",
             "lissum",
-            "lisse"
+            "lisse",
+            "lissan"
           ],
           "old_english_variants": [
             {
@@ -995494,6 +996647,10 @@
             }
           ],
           "old_english_inflections": [
+            {
+              "form": "lissan",
+              "inflection": "weak_oblique"
+            },
             {
               "form": "lisse",
               "inflection": "dative_or_pl"
@@ -995551,7 +996708,8 @@
           "old_english": [
             "liss",
             "lissum",
-            "lisse"
+            "lisse",
+            "lissan"
           ],
           "old_english_variants": [
             {
@@ -995568,6 +996726,10 @@
             }
           ],
           "old_english_inflections": [
+            {
+              "form": "lissan",
+              "inflection": "weak_oblique"
+            },
             {
               "form": "lisse",
               "inflection": "dative_or_pl"
@@ -1002828,7 +1003990,8 @@
           "modern_usage": "-mouth-",
           "modern_english": [
             "mouth",
-            "mouþ"
+            "mouþ",
+            "mouthen"
           ],
           "modern_english_variants": [
             {
@@ -1002858,6 +1004021,12 @@
             {
               "form": "muþ",
               "weight": 1
+            }
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "mouthen",
+              "inflection": "plural"
             }
           ],
           "modern_english_citations": [
@@ -1003195,7 +1004364,8 @@
           "modern_usage": "-mouth",
           "modern_english": [
             "mouth",
-            "mouþ"
+            "mouþ",
+            "mouthen"
           ],
           "modern_english_variants": [
             {
@@ -1003225,6 +1004395,12 @@
             {
               "form": "muþ",
               "weight": 1
+            }
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "mouthen",
+              "inflection": "plural"
             }
           ],
           "modern_english_citations": [
@@ -1044367,6 +1045543,154 @@
     },
     {
       "meaning": [
+        "pebbles",
+        "to grind"
+      ],
+      "modifier_tags": [
+        "animal",
+        "plant",
+        "tree"
+      ],
+      "modifier_type": null,
+      "words": [
+        {
+          "modern_usage": "-mala-",
+          "old_scandinavian": [
+            "mala",
+            "malar"
+          ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "malar",
+              "inflection": "nominative"
+            }
+          ],
+          "old_scandinavian_citations": [
+            "mawer_1920_northumberland_durham",
+            "wiktionary-empirical"
+          ],
+          "old_scandinavian_stratum": [
+            {
+              "form": "mala",
+              "stratum": "native-old-norse"
+            },
+            {
+              "form": "malar",
+              "stratum": "native-old-norse"
+            }
+          ],
+          "era_reflexes": {
+            "old-norse": [
+              {
+                "form": "Mallar",
+                "source": "cluster"
+              },
+              {
+                "form": "mala",
+                "source": "cluster"
+              },
+              {
+                "form": "malmr",
+                "source": "cluster"
+              },
+              {
+                "form": "mildr",
+                "source": "cluster"
+              },
+              {
+                "form": "mjǫl",
+                "source": "cluster"
+              },
+              {
+                "form": "mylja",
+                "source": "cluster"
+              },
+              {
+                "form": "mylna",
+                "source": "cluster"
+              },
+              {
+                "form": "mylnari",
+                "source": "cluster"
+              },
+              {
+                "form": "mǫl",
+                "source": "cluster"
+              }
+            ]
+          }
+        },
+        {
+          "modern_usage": "Mala-",
+          "old_scandinavian": [
+            "mala",
+            "malar"
+          ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "malar",
+              "inflection": "nominative"
+            }
+          ],
+          "old_scandinavian_citations": [
+            "mawer_1920_northumberland_durham",
+            "wiktionary-empirical"
+          ],
+          "old_scandinavian_stratum": [
+            {
+              "form": "mala",
+              "stratum": "native-old-norse"
+            },
+            {
+              "form": "malar",
+              "stratum": "native-old-norse"
+            }
+          ],
+          "era_reflexes": {
+            "old-norse": [
+              {
+                "form": "Mallar",
+                "source": "cluster"
+              },
+              {
+                "form": "mala",
+                "source": "cluster"
+              },
+              {
+                "form": "malmr",
+                "source": "cluster"
+              },
+              {
+                "form": "mildr",
+                "source": "cluster"
+              },
+              {
+                "form": "mjǫl",
+                "source": "cluster"
+              },
+              {
+                "form": "mylja",
+                "source": "cluster"
+              },
+              {
+                "form": "mylna",
+                "source": "cluster"
+              },
+              {
+                "form": "mylnari",
+                "source": "cluster"
+              },
+              {
+                "form": "mǫl",
+                "source": "cluster"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "meaning": [
         "peep, glance"
       ],
       "modifier_tags": [
@@ -1051889,7 +1053213,14 @@
         {
           "modern_usage": "-plat-",
           "modern_english": [
-            "plat"
+            "plat",
+            "platen"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "platen",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -1051912,7 +1053243,14 @@
         {
           "modern_usage": "-plat",
           "modern_english": [
-            "plat"
+            "plat",
+            "platen"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "platen",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -1051935,7 +1053273,14 @@
         {
           "modern_usage": "Plat-",
           "modern_english": [
-            "plat"
+            "plat",
+            "platen"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "platen",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -1056293,7 +1057638,14 @@
         {
           "modern_usage": "-apes",
           "modern_english": [
-            "apes"
+            "apes",
+            "apesen"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "apesen",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -1056310,7 +1057662,14 @@
         {
           "modern_usage": "Apes-",
           "modern_english": [
-            "apes"
+            "apes",
+            "apesen"
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "apesen",
+              "inflection": "plural"
+            }
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
@@ -1057905,13 +1059264,25 @@
           "modern_english": [
             "groves"
           ],
+          "modern_english_inflections": [
+            {
+              "form": "groves",
+              "inflection": "genitive_or_plural"
+            }
+          ],
           "modern_english_citations": [
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "groove",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
-                "form": "ghrōvēs",
+                "form": "ghrōv",
                 "source": "phonology-rule:v1"
               }
             ]
@@ -1089227,7 +1090598,8 @@
         {
           "modern_usage": "-cok-",
           "modern_english": [
-            "cok"
+            "cok",
+            "coken"
           ],
           "modern_english_variants": [
             {
@@ -1089261,6 +1090633,12 @@
             {
               "form": "kok",
               "weight": 1
+            }
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "coken",
+              "inflection": "plural"
             }
           ],
           "modern_english_citations": [
@@ -1103993,12 +1105371,19 @@
         {
           "modern_usage": "-hast-",
           "modern_english": [
-            "hast"
+            "hast",
+            "hasten"
           ],
           "modern_english_variants": [
             {
               "form": "havest",
               "weight": 1
+            }
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "hasten",
+              "inflection": "plural"
             }
           ],
           "modern_english_citations": [
@@ -1104032,12 +1105417,19 @@
         {
           "modern_usage": "Hast-",
           "modern_english": [
-            "hast"
+            "hast",
+            "hasten"
           ],
           "modern_english_variants": [
             {
               "form": "havest",
               "weight": 1
+            }
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "hasten",
+              "inflection": "plural"
             }
           ],
           "modern_english_citations": [
@@ -1136080,12 +1137472,19 @@
         {
           "modern_usage": "Spet-",
           "modern_english": [
-            "spet"
+            "spet",
+            "speten"
           ],
           "modern_english_variants": [
             {
               "form": "spets",
               "weight": 1
+            }
+          ],
+          "modern_english_inflections": [
+            {
+              "form": "speten",
+              "inflection": "plural"
             }
           ],
           "modern_english_citations": [
@@ -1145682,6 +1147081,12 @@
           "old_scandinavian": [
             "etlar"
           ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "etlar",
+              "inflection": "nominative"
+            }
+          ],
           "old_scandinavian_citations": [
             "wiktionary-empirical"
           ],
@@ -1145783,45 +1147188,6 @@
             },
             {
               "form": "villr",
-              "stratum": "native-old-norse"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "meaning": [
-        "strong feminine nominative/accusative plural of margr"
-      ],
-      "modifier_tags": [],
-      "modifier_type": null,
-      "words": [
-        {
-          "modern_usage": "-margar-",
-          "old_scandinavian": [
-            "margar"
-          ],
-          "old_scandinavian_citations": [
-            "wiktionary-empirical"
-          ],
-          "old_scandinavian_stratum": [
-            {
-              "form": "margar",
-              "stratum": "native-old-norse"
-            }
-          ]
-        },
-        {
-          "modern_usage": "Margar-",
-          "old_scandinavian": [
-            "margar"
-          ],
-          "old_scandinavian_citations": [
-            "wiktionary-empirical"
-          ],
-          "old_scandinavian_stratum": [
-            {
-              "form": "margar",
               "stratum": "native-old-norse"
             }
           ]
@@ -1150339,7 +1151705,8 @@
           "modern_usage": "-cop-",
           "modern_english": [
             "cop",
-            "copes"
+            "copes",
+            "copen"
           ],
           "modern_english_variants": [
             {
@@ -1150356,6 +1151723,10 @@
             }
           ],
           "modern_english_inflections": [
+            {
+              "form": "copen",
+              "inflection": "plural"
+            },
             {
               "form": "copes",
               "inflection": "genitive_or_plural"
@@ -1150400,7 +1151771,8 @@
           "modern_usage": "-cop",
           "modern_english": [
             "cop",
-            "copes"
+            "copes",
+            "copen"
           ],
           "modern_english_variants": [
             {
@@ -1150417,6 +1151789,10 @@
             }
           ],
           "modern_english_inflections": [
+            {
+              "form": "copen",
+              "inflection": "plural"
+            },
             {
               "form": "copes",
               "inflection": "genitive_or_plural"
@@ -1150461,7 +1151837,8 @@
           "modern_usage": "Cop-",
           "modern_english": [
             "cop",
-            "copes"
+            "copes",
+            "copen"
           ],
           "modern_english_variants": [
             {
@@ -1150478,6 +1151855,10 @@
             }
           ],
           "modern_english_inflections": [
+            {
+              "form": "copen",
+              "inflection": "plural"
+            },
             {
               "form": "copes",
               "inflection": "genitive_or_plural"
@@ -1178048,7 +1179429,8 @@
         {
           "modern_usage": "Bora-",
           "old_scandinavian": [
-            "bora"
+            "bora",
+            "borar"
           ],
           "old_scandinavian_variants": [
             {
@@ -1178096,12 +1179478,22 @@
               "weight": 1
             }
           ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "borar",
+              "inflection": "nominative"
+            }
+          ],
           "old_scandinavian_citations": [
             "wiktionary-empirical"
           ],
           "old_scandinavian_stratum": [
             {
               "form": "bora",
+              "stratum": "native-old-norse"
+            },
+            {
+              "form": "borar",
               "stratum": "native-old-norse"
             }
           ],
@@ -1183549,57 +1184941,7 @@
           "celtic_mix_citations": [
             "wiktionary-empirical"
           ],
-          "old_scandinavian": [
-            "mala"
-          ],
-          "old_scandinavian_citations": [
-            "wiktionary-empirical"
-          ],
-          "old_scandinavian_stratum": [
-            {
-              "form": "mala",
-              "stratum": "native-old-norse"
-            }
-          ],
           "era_reflexes": {
-            "old-norse": [
-              {
-                "form": "Mallar",
-                "source": "cluster"
-              },
-              {
-                "form": "mala",
-                "source": "cluster"
-              },
-              {
-                "form": "malmr",
-                "source": "cluster"
-              },
-              {
-                "form": "mildr",
-                "source": "cluster"
-              },
-              {
-                "form": "mjǫl",
-                "source": "cluster"
-              },
-              {
-                "form": "mylja",
-                "source": "cluster"
-              },
-              {
-                "form": "mylna",
-                "source": "cluster"
-              },
-              {
-                "form": "mylnari",
-                "source": "cluster"
-              },
-              {
-                "form": "mǫl",
-                "source": "cluster"
-              }
-            ],
             "old-welsh": [
               {
                 "form": "blawd",
@@ -1183622,57 +1184964,7 @@
           "celtic_mix_citations": [
             "wiktionary-empirical"
           ],
-          "old_scandinavian": [
-            "mala"
-          ],
-          "old_scandinavian_citations": [
-            "wiktionary-empirical"
-          ],
-          "old_scandinavian_stratum": [
-            {
-              "form": "mala",
-              "stratum": "native-old-norse"
-            }
-          ],
           "era_reflexes": {
-            "old-norse": [
-              {
-                "form": "Mallar",
-                "source": "cluster"
-              },
-              {
-                "form": "mala",
-                "source": "cluster"
-              },
-              {
-                "form": "malmr",
-                "source": "cluster"
-              },
-              {
-                "form": "mildr",
-                "source": "cluster"
-              },
-              {
-                "form": "mjǫl",
-                "source": "cluster"
-              },
-              {
-                "form": "mylja",
-                "source": "cluster"
-              },
-              {
-                "form": "mylna",
-                "source": "cluster"
-              },
-              {
-                "form": "mylnari",
-                "source": "cluster"
-              },
-              {
-                "form": "mǫl",
-                "source": "cluster"
-              }
-            ],
             "old-welsh": [
               {
                 "form": "blawd",
@@ -1186481,7 +1187773,8 @@
         {
           "modern_usage": "-langa-",
           "old_scandinavian": [
-            "langa"
+            "langa",
+            "langar"
           ],
           "old_scandinavian_variants": [
             {
@@ -1186529,12 +1187822,22 @@
               "weight": 1
             }
           ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "langar",
+              "inflection": "nominative"
+            }
+          ],
           "old_scandinavian_citations": [
             "wiktionary-empirical"
           ],
           "old_scandinavian_stratum": [
             {
               "form": "langa",
+              "stratum": "native-old-norse"
+            },
+            {
+              "form": "langar",
               "stratum": "native-old-norse"
             }
           ],
@@ -1186550,7 +1187853,8 @@
         {
           "modern_usage": "Langa-",
           "old_scandinavian": [
-            "langa"
+            "langa",
+            "langar"
           ],
           "old_scandinavian_variants": [
             {
@@ -1186598,12 +1187902,22 @@
               "weight": 1
             }
           ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "langar",
+              "inflection": "nominative"
+            }
+          ],
           "old_scandinavian_citations": [
             "wiktionary-empirical"
           ],
           "old_scandinavian_stratum": [
             {
               "form": "langa",
+              "stratum": "native-old-norse"
+            },
+            {
+              "form": "langar",
               "stratum": "native-old-norse"
             }
           ],
@@ -1196854,7 +1198168,8 @@
           "modern_usage": "-tour-",
           "modern_english": [
             "tour",
-            "toures"
+            "toures",
+            "touren"
           ],
           "modern_english_variants": [
             {
@@ -1196887,6 +1198202,10 @@
             }
           ],
           "modern_english_inflections": [
+            {
+              "form": "touren",
+              "inflection": "plural"
+            },
             {
               "form": "toures",
               "inflection": "genitive_or_plural"
@@ -1196983,7 +1198302,8 @@
           "modern_usage": "-tour",
           "modern_english": [
             "tour",
-            "toures"
+            "toures",
+            "touren"
           ],
           "modern_english_variants": [
             {
@@ -1197016,6 +1198336,10 @@
             }
           ],
           "modern_english_inflections": [
+            {
+              "form": "touren",
+              "inflection": "plural"
+            },
             {
               "form": "toures",
               "inflection": "genitive_or_plural"
@@ -1220362,7 +1221686,14 @@
         {
           "modern_usage": "Gamli-",
           "old_scandinavian": [
-            "gamli"
+            "gamli",
+            "gamlir"
+          ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "gamlir",
+              "inflection": "nominative"
+            }
           ],
           "old_scandinavian_citations": [
             "wiktionary-empirical"
@@ -1220370,6 +1221701,10 @@
           "old_scandinavian_stratum": [
             {
               "form": "gamli",
+              "stratum": "native-old-norse"
+            },
+            {
+              "form": "gamlir",
               "stratum": "native-old-norse"
             }
           ]
@@ -1259186,6 +1260521,7 @@
           "modern_usage": "-swin-",
           "old_english": [
             "swīn",
+            "swīnes",
             "swine",
             "swin"
           ],
@@ -1259199,6 +1260535,10 @@
             {
               "form": "swine",
               "inflection": "dative_or_pl"
+            },
+            {
+              "form": "swīnes",
+              "inflection": "genitive_strong"
             }
           ],
           "old_english_citations": [
@@ -1259416,6 +1260756,7 @@
           "modern_usage": "Som-",
           "old_english": [
             "swīn",
+            "swīnes",
             "swine",
             "swin"
           ],
@@ -1259429,6 +1260770,10 @@
             {
               "form": "swine",
               "inflection": "dative_or_pl"
+            },
+            {
+              "form": "swīnes",
+              "inflection": "genitive_strong"
             }
           ],
           "old_english_citations": [
@@ -1259542,6 +1260887,7 @@
           "modern_usage": "Sw-",
           "old_english": [
             "swīn",
+            "swīnes",
             "swine",
             "swin"
           ],
@@ -1259555,6 +1260901,10 @@
             {
               "form": "swine",
               "inflection": "dative_or_pl"
+            },
+            {
+              "form": "swīnes",
+              "inflection": "genitive_strong"
             }
           ],
           "old_english_citations": [
@@ -1259668,6 +1261018,7 @@
           "modern_usage": "Swin-",
           "old_english": [
             "swīn",
+            "swīnes",
             "swine",
             "swin"
           ],
@@ -1259681,6 +1261032,10 @@
             {
               "form": "swine",
               "inflection": "dative_or_pl"
+            },
+            {
+              "form": "swīnes",
+              "inflection": "genitive_strong"
             }
           ],
           "old_english_citations": [
@@ -1259794,6 +1261149,7 @@
           "modern_usage": "Swine-",
           "old_english": [
             "swīn",
+            "swīnes",
             "swine",
             "swin"
           ],
@@ -1259807,6 +1261163,10 @@
             {
               "form": "swine",
               "inflection": "dative_or_pl"
+            },
+            {
+              "form": "swīnes",
+              "inflection": "genitive_strong"
             }
           ],
           "old_english_citations": [
@@ -1259920,6 +1261280,7 @@
           "modern_usage": "Swyn-",
           "old_english": [
             "swīn",
+            "swīnes",
             "swine",
             "swin"
           ],
@@ -1259933,6 +1261294,10 @@
             {
               "form": "swine",
               "inflection": "dative_or_pl"
+            },
+            {
+              "form": "swīnes",
+              "inflection": "genitive_strong"
             }
           ],
           "old_english_citations": [
@@ -1302040,7 +1303405,6 @@
         {
           "modern_usage": "Guard-",
           "old_english": [
-            "garde",
             "garder",
             "guarder"
           ],
@@ -1302055,10 +1303419,6 @@
             }
           ],
           "old_english_stratum": [
-            {
-              "form": "garde",
-              "stratum": "native-old-english"
-            },
             {
               "form": "garder",
               "stratum": "native-old-english"
@@ -1317591,7 +1318951,14 @@
           "modern_usage": "Need-",
           "old_english": [
             "nēd",
+            "nēdes",
             "ned"
+          ],
+          "old_english_inflections": [
+            {
+              "form": "nēdes",
+              "inflection": "genitive_strong"
+            }
           ],
           "old_english_citations": [
             "wiktionary-empirical"
@@ -1334007,6 +1335374,7 @@
           "modern_usage": "When-",
           "old_scandinavian": [
             "kona",
+            "konar",
             "kvenna"
           ],
           "old_scandinavian_variants": [
@@ -1334063,9 +1335431,19 @@
               "weight": 1
             }
           ],
+          "old_scandinavian_inflections": [
+            {
+              "form": "konar",
+              "inflection": "nominative"
+            }
+          ],
           "old_scandinavian_stratum": [
             {
               "form": "kona",
+              "stratum": "native-old-norse"
+            },
+            {
+              "form": "konar",
               "stratum": "native-old-norse"
             },
             {
@@ -1336649,6 +1338027,7 @@
           "old_english": [
             "sīd",
             "sīde",
+            "sīdan",
             "side",
             "sid"
           ],
@@ -1336656,6 +1338035,10 @@
             {
               "form": "side",
               "inflection": "dative_or_pl"
+            },
+            {
+              "form": "sīdan",
+              "inflection": "weak_oblique"
             },
             {
               "form": "sīde",
@@ -1336836,15 +1338219,10 @@
           "modern_usage": "Bra-",
           "old_english": [
             "brād",
+            "brādan",
             "brade",
             "bradan",
             "brad"
-          ],
-          "old_english_variants": [
-            {
-              "form": "brādan",
-              "weight": 1
-            }
           ],
           "old_english_inflections": [
             {
@@ -1336854,6 +1338232,10 @@
             {
               "form": "brade",
               "inflection": "dative_or_pl"
+            },
+            {
+              "form": "brādan",
+              "inflection": "weak_oblique"
             }
           ],
           "old_english_citations": [
@@ -1336948,15 +1338330,10 @@
           "modern_usage": "Brad-",
           "old_english": [
             "brād",
+            "brādan",
             "brade",
             "bradan",
             "brad"
-          ],
-          "old_english_variants": [
-            {
-              "form": "brādan",
-              "weight": 1
-            }
           ],
           "old_english_inflections": [
             {
@@ -1336966,6 +1338343,10 @@
             {
               "form": "brade",
               "inflection": "dative_or_pl"
+            },
+            {
+              "form": "brādan",
+              "inflection": "weak_oblique"
             }
           ],
           "old_english_citations": [
@@ -1337060,15 +1338441,10 @@
           "modern_usage": "Braith-",
           "old_english": [
             "brād",
+            "brādan",
             "brade",
             "bradan",
             "brad"
-          ],
-          "old_english_variants": [
-            {
-              "form": "brādan",
-              "weight": 1
-            }
           ],
           "old_english_inflections": [
             {
@@ -1337078,6 +1338454,10 @@
             {
               "form": "brade",
               "inflection": "dative_or_pl"
+            },
+            {
+              "form": "brādan",
+              "inflection": "weak_oblique"
             }
           ],
           "old_english_citations": [
@@ -1346877,23 +1348257,48 @@
         {
           "modern_usage": "-ant",
           "old_scandinavian": [
-            "endi"
+            "endi",
+            "endir"
           ],
           "old_scandinavian_variants": [
             {
               "form": "enda",
-              "weight": 5
+              "weight": 7
+            },
+            {
+              "form": "endar",
+              "weight": 3
             },
             {
               "form": "endana",
-              "weight": 1
-            },
-            {
-              "form": "endann",
-              "weight": 1
+              "weight": 2
             },
             {
               "form": "endanna",
+              "weight": 2
+            },
+            {
+              "form": "endarnir",
+              "weight": 2
+            },
+            {
+              "form": "endinn",
+              "weight": 2
+            },
+            {
+              "form": "endis",
+              "weight": 2
+            },
+            {
+              "form": "endum",
+              "weight": 2
+            },
+            {
+              "form": "endunum",
+              "weight": 2
+            },
+            {
+              "form": "endann",
               "weight": 1
             },
             {
@@ -1346905,33 +1348310,31 @@
               "weight": 1
             },
             {
-              "form": "endar",
+              "form": "endinum",
               "weight": 1
             },
             {
-              "form": "endarnir",
+              "form": "endirinn",
               "weight": 1
             },
             {
-              "form": "endinn",
+              "form": "endisins",
               "weight": 1
-            },
+            }
+          ],
+          "old_scandinavian_inflections": [
             {
               "form": "endir",
-              "weight": 1
-            },
-            {
-              "form": "endum",
-              "weight": 1
-            },
-            {
-              "form": "endunum",
-              "weight": 1
+              "inflection": "nominative"
             }
           ],
           "old_scandinavian_stratum": [
             {
               "form": "endi",
+              "stratum": "native-old-norse"
+            },
+            {
+              "form": "endir",
               "stratum": "native-old-norse"
             }
           ],
@@ -1346951,23 +1348354,48 @@
         {
           "modern_usage": "-end",
           "old_scandinavian": [
-            "endi"
+            "endi",
+            "endir"
           ],
           "old_scandinavian_variants": [
             {
               "form": "enda",
-              "weight": 5
+              "weight": 7
+            },
+            {
+              "form": "endar",
+              "weight": 3
             },
             {
               "form": "endana",
-              "weight": 1
-            },
-            {
-              "form": "endann",
-              "weight": 1
+              "weight": 2
             },
             {
               "form": "endanna",
+              "weight": 2
+            },
+            {
+              "form": "endarnir",
+              "weight": 2
+            },
+            {
+              "form": "endinn",
+              "weight": 2
+            },
+            {
+              "form": "endis",
+              "weight": 2
+            },
+            {
+              "form": "endum",
+              "weight": 2
+            },
+            {
+              "form": "endunum",
+              "weight": 2
+            },
+            {
+              "form": "endann",
               "weight": 1
             },
             {
@@ -1346979,33 +1348407,31 @@
               "weight": 1
             },
             {
-              "form": "endar",
+              "form": "endinum",
               "weight": 1
             },
             {
-              "form": "endarnir",
+              "form": "endirinn",
               "weight": 1
             },
             {
-              "form": "endinn",
+              "form": "endisins",
               "weight": 1
-            },
+            }
+          ],
+          "old_scandinavian_inflections": [
             {
               "form": "endir",
-              "weight": 1
-            },
-            {
-              "form": "endum",
-              "weight": 1
-            },
-            {
-              "form": "endunum",
-              "weight": 1
+              "inflection": "nominative"
             }
           ],
           "old_scandinavian_stratum": [
             {
               "form": "endi",
+              "stratum": "native-old-norse"
+            },
+            {
+              "form": "endir",
               "stratum": "native-old-norse"
             }
           ],
@@ -1347025,23 +1348451,48 @@
         {
           "modern_usage": "Lost-",
           "old_scandinavian": [
-            "endi"
+            "endi",
+            "endir"
           ],
           "old_scandinavian_variants": [
             {
               "form": "enda",
-              "weight": 5
+              "weight": 7
+            },
+            {
+              "form": "endar",
+              "weight": 3
             },
             {
               "form": "endana",
-              "weight": 1
-            },
-            {
-              "form": "endann",
-              "weight": 1
+              "weight": 2
             },
             {
               "form": "endanna",
+              "weight": 2
+            },
+            {
+              "form": "endarnir",
+              "weight": 2
+            },
+            {
+              "form": "endinn",
+              "weight": 2
+            },
+            {
+              "form": "endis",
+              "weight": 2
+            },
+            {
+              "form": "endum",
+              "weight": 2
+            },
+            {
+              "form": "endunum",
+              "weight": 2
+            },
+            {
+              "form": "endann",
               "weight": 1
             },
             {
@@ -1347053,33 +1348504,31 @@
               "weight": 1
             },
             {
-              "form": "endar",
+              "form": "endinum",
               "weight": 1
             },
             {
-              "form": "endarnir",
+              "form": "endirinn",
               "weight": 1
             },
             {
-              "form": "endinn",
+              "form": "endisins",
               "weight": 1
-            },
+            }
+          ],
+          "old_scandinavian_inflections": [
             {
               "form": "endir",
-              "weight": 1
-            },
-            {
-              "form": "endum",
-              "weight": 1
-            },
-            {
-              "form": "endunum",
-              "weight": 1
+              "inflection": "nominative"
             }
           ],
           "old_scandinavian_stratum": [
             {
               "form": "endi",
+              "stratum": "native-old-norse"
+            },
+            {
+              "form": "endir",
               "stratum": "native-old-norse"
             }
           ],
@@ -1360938,7 +1362387,14 @@
           "old_english": [
             "slicu",
             "slīc",
+            "slīcan",
             "slic"
+          ],
+          "old_english_inflections": [
+            {
+              "form": "slīcan",
+              "inflection": "weak_oblique"
+            }
           ],
           "old_english_original_script": [
             {
@@ -1367811,9 +1369267,16 @@
           "modern_usage": "Rom-",
           "old_english": [
             "rūm",
+            "rūme",
             "rum",
             "Rūm",
             "-rum"
+          ],
+          "old_english_inflections": [
+            {
+              "form": "rūme",
+              "inflection": "dative_or_pl"
+            }
           ],
           "old_english_citations": [
             "wiktionary-empirical"
@@ -1416969,18 +1418432,6 @@
               }
             ]
           }
-        },
-        {
-          "modern_usage": "Mal-",
-          "old_scandinavian": [
-            "malgi"
-          ],
-          "old_scandinavian_stratum": [
-            {
-              "form": "malgi",
-              "stratum": "native-old-norse"
-            }
-          ]
         }
       ]
     },
@@ -1424292,102 +1425743,6 @@
               {
                 "form": "toppa",
                 "source": "cluster"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "meaning": [
-        "Hoarhound",
-        "Horehound"
-      ],
-      "modifier_tags": [
-        "animal",
-        "mammal",
-        "plant"
-      ],
-      "modifier_type": "Topographical",
-      "words": [
-        {
-          "modern_usage": "Arun-",
-          "old_english": [
-            "hūne",
-            "hune",
-            "Hune"
-          ],
-          "old_english_original_script": [
-            {
-              "form": "Hune",
-              "original_script": "Hūne"
-            }
-          ],
-          "old_english_pronunciation": [
-            {
-              "form": "hune",
-              "ipa": "/ˈxu.ne/",
-              "dialect": null
-            }
-          ],
-          "old_english_stratum": [
-            {
-              "form": "hūne",
-              "stratum": "native-old-english"
-            }
-          ],
-          "era_reflexes": {
-            "middle-english": [
-              {
-                "form": "houne",
-                "source": "phonology-rule:v1"
-              }
-            ],
-            "modern-english": [
-              {
-                "form": "houne",
-                "source": "phonology-rule:v1"
-              }
-            ]
-          }
-        },
-        {
-          "modern_usage": "Hound-",
-          "old_english": [
-            "hūne",
-            "hune",
-            "Hune"
-          ],
-          "old_english_original_script": [
-            {
-              "form": "Hune",
-              "original_script": "Hūne"
-            }
-          ],
-          "old_english_pronunciation": [
-            {
-              "form": "hune",
-              "ipa": "/ˈxu.ne/",
-              "dialect": null
-            }
-          ],
-          "old_english_stratum": [
-            {
-              "form": "hūne",
-              "stratum": "native-old-english"
-            }
-          ],
-          "era_reflexes": {
-            "middle-english": [
-              {
-                "form": "houne",
-                "source": "phonology-rule:v1"
-              }
-            ],
-            "modern-english": [
-              {
-                "form": "houne",
-                "source": "phonology-rule:v1"
               }
             ]
           }
@@ -1433164,16 +1434519,13 @@
           "modern_usage": "-stone-",
           "old_english": [
             "stān",
+            "stānas",
             "stone",
             "stane",
             "stanas",
             "stan"
           ],
           "old_english_variants": [
-            {
-              "form": "stānas",
-              "weight": 1
-            },
             {
               "form": "stāne",
               "weight": 1
@@ -1433187,6 +1434539,10 @@
             {
               "form": "stane",
               "inflection": "dative_or_pl"
+            },
+            {
+              "form": "stānas",
+              "inflection": "plural_strong"
             }
           ],
           "old_english_citations": [
@@ -1433309,16 +1434665,13 @@
           "modern_usage": "-stone",
           "old_english": [
             "stān",
+            "stānas",
             "stone",
             "stane",
             "stanas",
             "stan"
           ],
           "old_english_variants": [
-            {
-              "form": "stānas",
-              "weight": 1
-            },
             {
               "form": "stāne",
               "weight": 1
@@ -1433332,6 +1434685,10 @@
             {
               "form": "stane",
               "inflection": "dative_or_pl"
+            },
+            {
+              "form": "stānas",
+              "inflection": "plural_strong"
             }
           ],
           "old_english_citations": [
@@ -1433454,16 +1434811,13 @@
           "modern_usage": "Sta-",
           "old_english": [
             "stān",
+            "stānas",
             "stone",
             "stane",
             "stanas",
             "stan"
           ],
           "old_english_variants": [
-            {
-              "form": "stānas",
-              "weight": 1
-            },
             {
               "form": "stāne",
               "weight": 1
@@ -1433477,6 +1434831,10 @@
             {
               "form": "stane",
               "inflection": "dative_or_pl"
+            },
+            {
+              "form": "stānas",
+              "inflection": "plural_strong"
             }
           ],
           "old_english_citations": [
@@ -1433599,16 +1434957,13 @@
           "modern_usage": "Stain-",
           "old_english": [
             "stān",
+            "stānas",
             "stone",
             "stane",
             "stanas",
             "stan"
           ],
           "old_english_variants": [
-            {
-              "form": "stānas",
-              "weight": 1
-            },
             {
               "form": "stāne",
               "weight": 1
@@ -1433622,6 +1434977,10 @@
             {
               "form": "stane",
               "inflection": "dative_or_pl"
+            },
+            {
+              "form": "stānas",
+              "inflection": "plural_strong"
             }
           ],
           "old_english_citations": [
@@ -1433744,16 +1435103,13 @@
           "modern_usage": "Stam-",
           "old_english": [
             "stān",
+            "stānas",
             "stone",
             "stane",
             "stanas",
             "stan"
           ],
           "old_english_variants": [
-            {
-              "form": "stānas",
-              "weight": 1
-            },
             {
               "form": "stāne",
               "weight": 1
@@ -1433767,6 +1435123,10 @@
             {
               "form": "stane",
               "inflection": "dative_or_pl"
+            },
+            {
+              "form": "stānas",
+              "inflection": "plural_strong"
             }
           ],
           "old_english_citations": [
@@ -1433889,16 +1435249,13 @@
           "modern_usage": "Stan-",
           "old_english": [
             "stān",
+            "stānas",
             "stone",
             "stane",
             "stanas",
             "stan"
           ],
           "old_english_variants": [
-            {
-              "form": "stānas",
-              "weight": 1
-            },
             {
               "form": "stāne",
               "weight": 1
@@ -1433912,6 +1435269,10 @@
             {
               "form": "stane",
               "inflection": "dative_or_pl"
+            },
+            {
+              "form": "stānas",
+              "inflection": "plural_strong"
             }
           ],
           "old_english_citations": [
@@ -1434123,16 +1435484,13 @@
           "modern_usage": "Staun-",
           "old_english": [
             "stān",
+            "stānas",
             "stone",
             "stane",
             "stanas",
             "stan"
           ],
           "old_english_variants": [
-            {
-              "form": "stānas",
-              "weight": 1
-            },
             {
               "form": "stāne",
               "weight": 1
@@ -1434146,6 +1435504,10 @@
             {
               "form": "stane",
               "inflection": "dative_or_pl"
+            },
+            {
+              "form": "stānas",
+              "inflection": "plural_strong"
             }
           ],
           "old_english_citations": [
@@ -1434268,16 +1435630,13 @@
           "modern_usage": "Steyn-",
           "old_english": [
             "stān",
+            "stānas",
             "stone",
             "stane",
             "stanas",
             "stan"
           ],
           "old_english_variants": [
-            {
-              "form": "stānas",
-              "weight": 1
-            },
             {
               "form": "stāne",
               "weight": 1
@@ -1434291,6 +1435650,10 @@
             {
               "form": "stane",
               "inflection": "dative_or_pl"
+            },
+            {
+              "form": "stānas",
+              "inflection": "plural_strong"
             }
           ],
           "old_english_citations": [
@@ -1434413,16 +1435776,13 @@
           "modern_usage": "Stonie-",
           "old_english": [
             "stān",
+            "stānas",
             "stone",
             "stane",
             "stanas",
             "stan"
           ],
           "old_english_variants": [
-            {
-              "form": "stānas",
-              "weight": 1
-            },
             {
               "form": "stāne",
               "weight": 1
@@ -1434436,6 +1435796,10 @@
             {
               "form": "stane",
               "inflection": "dative_or_pl"
+            },
+            {
+              "form": "stānas",
+              "inflection": "plural_strong"
             }
           ],
           "old_english_citations": [
