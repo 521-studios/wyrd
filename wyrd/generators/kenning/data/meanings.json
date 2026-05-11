@@ -147945,7 +147945,15 @@
               "form": "Lewes",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "Lewes",
+                "source": "descent"
+              }
+            ]
+          }
         },
         {
           "modern_usage": "-lewes",
@@ -147960,7 +147968,15 @@
               "form": "Lewes",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "Lewes",
+                "source": "descent"
+              }
+            ]
+          }
         },
         {
           "modern_usage": "Lewes-",
@@ -147975,7 +147991,15 @@
               "form": "Lewes",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "Lewes",
+                "source": "descent"
+              }
+            ]
+          }
         }
       ]
     },
@@ -165637,6 +165661,13 @@
             "joyce_1875_irish_names_vol1",
             "morgan_1912_wales"
           ],
+          "modern_english_pronunciation": [
+            {
+              "form": "Owen",
+              "ipa": "/ˈoʊɪn/",
+              "dialect": "General-American"
+            }
+          ],
           "era_reflexes": {
             "middle-english": [
               {
@@ -177106,7 +177137,19 @@
               "form": "sticelum",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "stickle",
+                "source": "descent"
+              },
+              {
+                "form": "stickleback",
+                "source": "descent"
+              }
+            ]
+          }
         },
         {
           "modern_usage": "Stick-",
@@ -177124,7 +177167,19 @@
               "form": "sticelum",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "stickle",
+                "source": "descent"
+              },
+              {
+                "form": "stickleback",
+                "source": "descent"
+              }
+            ]
+          }
         },
         {
           "modern_usage": "Stil-",
@@ -177142,7 +177197,19 @@
               "form": "sticelum",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "stickle",
+                "source": "descent"
+              },
+              {
+                "form": "stickleback",
+                "source": "descent"
+              }
+            ]
+          }
         },
         {
           "modern_usage": "Stitten-",
@@ -177160,7 +177227,19 @@
               "form": "sticelum",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "stickle",
+                "source": "descent"
+              },
+              {
+                "form": "stickleback",
+                "source": "descent"
+              }
+            ]
+          }
         }
       ]
     },
@@ -179360,6 +179439,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "scare",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "skēhr",
@@ -179387,6 +179472,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "scare",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "skēhr",
@@ -220403,6 +220494,13 @@
               "year": 1269
             }
           ],
+          "modern_english_pronunciation": [
+            {
+              "form": "mill",
+              "ipa": "/mɪl/",
+              "dialect": null
+            }
+          ],
           "era_reflexes": {
             "middle-english": [
               {
@@ -223152,6 +223250,13 @@
             {
               "form": "bank",
               "year": 1220
+            }
+          ],
+          "modern_english_pronunciation": [
+            {
+              "form": "bank",
+              "ipa": "/ˈbæŋk/",
+              "dialect": null
             }
           ],
           "era_reflexes": {
@@ -226733,6 +226838,13 @@
               "year": 1501
             }
           ],
+          "modern_english_pronunciation": [
+            {
+              "form": "hall",
+              "ipa": "/hɔːl/",
+              "dialect": "UK"
+            }
+          ],
           "era_reflexes": {
             "middle-english": [
               {
@@ -227892,7 +228004,15 @@
               "form": "Acca",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "Axton",
+                "source": "descent"
+              }
+            ]
+          }
         },
         {
           "modern_usage": "-alain-",
@@ -228466,7 +228586,15 @@
               "form": "Acca",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "Axton",
+                "source": "descent"
+              }
+            ]
+          }
         },
         {
           "modern_usage": "-alain",
@@ -236141,6 +236269,18 @@
             "joyce_1898_irish_names_vol3",
             "joyce_1913_irish_names_of_places"
           ],
+          "modern_english_pronunciation": [
+            {
+              "form": "Tate",
+              "ipa": "/teɪt/",
+              "dialect": null
+            },
+            {
+              "form": "tate",
+              "ipa": "/tɔːteɪ/",
+              "dialect": null
+            }
+          ],
           "era_reflexes": {
             "modern-english": [
               {
@@ -241788,6 +241928,13 @@
               "year": 1086
             }
           ],
+          "modern_english_pronunciation": [
+            {
+              "form": "stank",
+              "ipa": "/ˈstæŋk/",
+              "dialect": null
+            }
+          ],
           "era_reflexes": {
             "old-english": [
               {
@@ -247268,6 +247415,13 @@
             {
               "form": "bridge",
               "year": 1403
+            }
+          ],
+          "modern_english_pronunciation": [
+            {
+              "form": "bridge",
+              "ipa": "/bɹɪd͡ʒ/",
+              "dialect": null
             }
           ],
           "era_reflexes": {
@@ -269257,6 +269411,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "Arthur",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "Ahrðuhrē",
@@ -271169,7 +271329,15 @@
               "form": "India",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "India",
+                "source": "descent"
+              }
+            ]
+          }
         }
       ]
     },
@@ -271834,6 +272002,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "Michael",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "Mġċæēhl",
@@ -271858,6 +272032,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "Michael",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "Mġċæēhl",
@@ -271882,6 +272062,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "Michael",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "Mġċæēhl",
@@ -276636,6 +276822,12 @@
               {
                 "form": "amiral",
                 "source": "cluster"
+              }
+            ],
+            "modern-english": [
+              {
+                "form": "admiral",
+                "source": "descent"
               }
             ],
             "old-english": [
@@ -304941,6 +305133,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "brinded",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "bhrēhnd",
@@ -317980,6 +318178,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "childer",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "ċġhldēhr",
@@ -330731,7 +330935,15 @@
           ],
           "modern_english_citations": [
             "wiktionary-empirical"
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "crud",
+                "source": "descent"
+              }
+            ]
+          }
         },
         {
           "modern_usage": "Curd-",
@@ -330742,6 +330954,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "curd",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "cuhrd",
@@ -353696,7 +353914,15 @@
               "form": "ederum",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "edder",
+                "source": "descent"
+              }
+            ]
+          }
         },
         {
           "modern_usage": "-eder",
@@ -353748,7 +353974,15 @@
               "form": "ederum",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "edder",
+                "source": "descent"
+              }
+            ]
+          }
         }
       ]
     },
@@ -364162,7 +364396,15 @@
               "form": "font",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "font",
+                "source": "descent"
+              }
+            ]
+          }
         },
         {
           "modern_usage": "-font",
@@ -364184,7 +364426,15 @@
               "form": "font",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "font",
+                "source": "descent"
+              }
+            ]
+          }
         },
         {
           "modern_usage": "Font-",
@@ -364206,7 +364456,15 @@
               "form": "font",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "font",
+                "source": "descent"
+              }
+            ]
+          }
         }
       ]
     },
@@ -367858,6 +368116,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "far",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "fēhrhrē",
@@ -370343,6 +370607,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "fling",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "fhlġhng",
@@ -399690,6 +399960,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "hin",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "hġhn",
@@ -399707,6 +399983,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "hin",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "hġhn",
@@ -399724,6 +400006,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "hin",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "hġhn",
@@ -410024,6 +410312,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "hie",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "hġēhn",
@@ -418750,6 +419044,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "jib",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "gġbbē",
@@ -420377,6 +420677,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "knotty",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "khnōttġ",
@@ -420445,6 +420751,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "knight",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "khnġght",
@@ -420462,6 +420774,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "knight",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "khnġght",
@@ -426482,6 +426800,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "lace",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "hlæcē",
@@ -426499,6 +426823,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "lace",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "hlæcē",
@@ -434536,6 +434866,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "lande",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "hlæhndē",
@@ -434635,6 +434971,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "lande",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "hlæhndē",
@@ -442905,7 +443247,15 @@
               "form": "litling",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "littling",
+                "source": "descent"
+              }
+            ]
+          }
         }
       ]
     },
@@ -443211,6 +443561,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "made",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "mædē",
@@ -443671,6 +444027,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "maul",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "mæhlhlē",
@@ -443705,6 +444067,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "maul",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "mæhlhlē",
@@ -466504,6 +466872,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "naught",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "hnæught",
@@ -477823,6 +478197,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "ourn",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "ūhrhn",
@@ -477840,6 +478220,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "ourn",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "ūhrhn",
@@ -479917,6 +480303,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "paternoster",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "pætēhrhnōstēhr",
@@ -484262,7 +484654,19 @@
               "form": "poc",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "pock",
+                "source": "descent"
+              },
+              {
+                "form": "pouk",
+                "source": "descent"
+              }
+            ]
+          }
         },
         {
           "modern_usage": "Poc-",
@@ -484277,7 +484681,19 @@
               "form": "poc",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "pock",
+                "source": "descent"
+              },
+              {
+                "form": "pouk",
+                "source": "descent"
+              }
+            ]
+          }
         }
       ]
     },
@@ -486375,6 +486791,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "pulse",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "pōhls",
@@ -488624,6 +489046,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "rame",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "hræmē",
@@ -488641,6 +489069,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "rame",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "hræmē",
@@ -488658,6 +489092,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "rame",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "hræmē",
@@ -498277,6 +498717,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "Rowen",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "hrōwhn",
@@ -498548,6 +498994,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "Rowen",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "hrōwhn",
@@ -511866,8 +512318,8 @@
           "era_reflexes": {
             "modern-english": [
               {
-                "form": "saynt",
-                "source": "phonology-rule:v1"
+                "form": "saint",
+                "source": "descent"
               }
             ],
             "old-english": [
@@ -511904,6 +512356,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "scent",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "sēhnt",
@@ -511938,6 +512396,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "scent",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "sēhnt",
@@ -511957,8 +512421,8 @@
           "era_reflexes": {
             "modern-english": [
               {
-                "form": "saynt",
-                "source": "phonology-rule:v1"
+                "form": "saint",
+                "source": "descent"
               }
             ],
             "old-english": [
@@ -516737,6 +517201,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "son",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "sōhnhn",
@@ -520061,6 +520531,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "span",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "spæhn",
@@ -537606,6 +538082,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "strand",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "stræhnd",
@@ -539079,6 +539561,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "sewer",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "sēwēhr",
@@ -541190,6 +541678,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "swoll",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "swæhlhl",
@@ -541214,6 +541708,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "swoll",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "swæhlhl",
@@ -541238,6 +541738,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "swoll",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "swæhlhl",
@@ -541940,6 +542446,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "sign",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "sġghnē",
@@ -545132,6 +545644,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "tap",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "tæp",
@@ -545156,6 +545674,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "tap",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "tæp",
@@ -546478,6 +547002,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "tent",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "tēhnt",
@@ -549287,6 +549817,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "thunder",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "ðuhndēhr",
@@ -550394,7 +550930,15 @@
               "form": "tit",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "tit",
+                "source": "descent"
+              }
+            ]
+          }
         },
         {
           "modern_usage": "Tit-",
@@ -550416,7 +550960,15 @@
               "form": "tit",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "tit",
+                "source": "descent"
+              }
+            ]
+          }
         }
       ]
     },
@@ -556161,6 +556713,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "treaty",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "trētē",
@@ -580245,6 +580803,12 @@
             }
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "win",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "wġhnhn",
@@ -580366,6 +580930,12 @@
             }
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "win",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "wġhnhn",
@@ -585256,6 +585826,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "wring",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "whrġhng",
@@ -585280,6 +585856,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "wring",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "whrġhng",
@@ -595958,6 +596540,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "yar",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "ġæhr",
@@ -595982,6 +596570,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "yar",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "ġæhr",
@@ -599871,7 +600465,15 @@
               "form": "geldum",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "geld",
+                "source": "descent"
+              }
+            ]
+          }
         },
         {
           "modern_usage": "Gelde-",
@@ -599905,7 +600507,15 @@
               "form": "gelde",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "geld",
+                "source": "descent"
+              }
+            ]
+          }
         },
         {
           "modern_usage": "Geldes-",
@@ -599939,7 +600549,15 @@
               "form": "geldes",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "geld",
+                "source": "descent"
+              }
+            ]
+          }
         }
       ]
     },
@@ -605905,6 +606523,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "thame",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "ðæmē",
@@ -605923,6 +606547,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "thame",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "ðæmē",
@@ -605941,6 +606571,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "thame",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "ðæmē",
@@ -634967,6 +635603,13 @@
           "modern_english_citations": [
             "joyce_1875_irish_names_vol1",
             "joyce_1875_irish_names_vol2"
+          ],
+          "modern_english_pronunciation": [
+            {
+              "form": "bean",
+              "ipa": "/ˈbi(ː)n/",
+              "dialect": null
+            }
           ],
           "era_reflexes": {
             "middle-english": [
@@ -682144,6 +682787,13 @@
               "year": 1279
             }
           ],
+          "modern_english_pronunciation": [
+            {
+              "form": "castle",
+              "ipa": "/ˈkæsəl/",
+              "dialect": null
+            }
+          ],
           "era_reflexes": {
             "middle-english": [
               {
@@ -695506,6 +696156,13 @@
             {
               "form": "close",
               "year": 1255
+            }
+          ],
+          "modern_english_pronunciation": [
+            {
+              "form": "close",
+              "ipa": "/ˈkləʊz/",
+              "dialect": "Received-Pronunciation"
             }
           ],
           "era_reflexes": {
@@ -709318,6 +709975,13 @@
               "year": 1290
             }
           ],
+          "modern_english_pronunciation": [
+            {
+              "form": "cow",
+              "ipa": "/kaʊ/",
+              "dialect": "General-American"
+            }
+          ],
           "era_reflexes": {
             "middle-english": [
               {
@@ -709688,6 +710352,13 @@
             {
               "form": "crag",
               "year": 1291
+            }
+          ],
+          "modern_english_pronunciation": [
+            {
+              "form": "crag",
+              "ipa": "/ˈkɹæɡ/",
+              "dialect": null
             }
           ],
           "era_reflexes": {
@@ -756309,6 +756980,13 @@
               "year": 1457
             }
           ],
+          "modern_english_pronunciation": [
+            {
+              "form": "east",
+              "ipa": "/iːst/",
+              "dialect": null
+            }
+          ],
           "era_reflexes": {
             "middle-english": [
               {
@@ -761909,6 +762587,13 @@
               "year": 1125
             }
           ],
+          "modern_english_pronunciation": [
+            {
+              "form": "hill",
+              "ipa": "/hɪl/",
+              "dialect": null
+            }
+          ],
           "era_reflexes": {
             "middle-english": [
               {
@@ -764959,6 +765644,13 @@
             {
               "form": "park",
               "year": 1050
+            }
+          ],
+          "modern_english_pronunciation": [
+            {
+              "form": "park",
+              "ipa": "/pɑɹk/",
+              "dialect": null
             }
           ],
           "era_reflexes": {
@@ -800693,6 +801385,13 @@
               "year": 1271
             }
           ],
+          "modern_english_pronunciation": [
+            {
+              "form": "flat",
+              "ipa": "/flæt/",
+              "dialect": null
+            }
+          ],
           "era_reflexes": {
             "middle-english": [
               {
@@ -805767,6 +806466,13 @@
             {
               "form": "ford",
               "year": 1271
+            }
+          ],
+          "modern_english_pronunciation": [
+            {
+              "form": "ford",
+              "ipa": "/fo(ː)ɹd/",
+              "dialect": null
             }
           ],
           "era_reflexes": {
@@ -822272,7 +822978,15 @@
               "form": "cola",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "Colton",
+                "source": "descent"
+              }
+            ]
+          }
         }
       ]
     },
@@ -822387,7 +823101,15 @@
               "form": "crana",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "Cornwell",
+                "source": "descent"
+              }
+            ]
+          }
         }
       ]
     },
@@ -825677,7 +826399,15 @@
               "form": "meres",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "Mersea",
+                "source": "descent"
+              }
+            ]
+          }
         }
       ]
     },
@@ -841906,6 +842636,13 @@
               "year": 1562
             }
           ],
+          "modern_english_pronunciation": [
+            {
+              "form": "grey",
+              "ipa": "/ɡɹeɪ/",
+              "dialect": "UK"
+            }
+          ],
           "era_reflexes": {
             "middle-english": [
               {
@@ -854638,6 +855375,13 @@
               "year": 1190
             }
           ],
+          "modern_english_pronunciation": [
+            {
+              "form": "haugh",
+              "ipa": "/hɔː/",
+              "dialect": "Northern-England"
+            }
+          ],
           "era_reflexes": {
             "middle-english": [
               {
@@ -856258,6 +857002,13 @@
             {
               "form": "head",
               "year": 1592
+            }
+          ],
+          "modern_english_pronunciation": [
+            {
+              "form": "head",
+              "ipa": "/hiːd/",
+              "dialect": null
             }
           ],
           "era_reflexes": {
@@ -860671,7 +861422,15 @@
               "form": "hem",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "hem",
+                "source": "descent"
+              }
+            ]
+          }
         },
         {
           "modern_usage": "Hem-",
@@ -860693,7 +861452,15 @@
               "form": "hem",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "hem",
+                "source": "descent"
+              }
+            ]
+          }
         }
       ]
     },
@@ -875555,6 +876322,13 @@
             {
               "form": "hope",
               "year": 1260
+            }
+          ],
+          "modern_english_pronunciation": [
+            {
+              "form": "hope",
+              "ipa": "/ˈhəʊ̯p/",
+              "dialect": "Received-Pronunciation"
             }
           ],
           "era_reflexes": {
@@ -920842,6 +921616,13 @@
               "year": 1160
             }
           ],
+          "modern_english_pronunciation": [
+            {
+              "form": "land",
+              "ipa": "/lænd/",
+              "dialect": null
+            }
+          ],
           "era_reflexes": {
             "middle-english": [
               {
@@ -948979,7 +949760,15 @@
               "form": "lissum",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "liss",
+                "source": "descent"
+              }
+            ]
+          }
         },
         {
           "modern_usage": "-liss",
@@ -949031,7 +949820,15 @@
               "form": "lissum",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "liss",
+                "source": "descent"
+              }
+            ]
+          }
         },
         {
           "modern_usage": "Liss-",
@@ -949083,7 +949880,15 @@
               "form": "lissum",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "liss",
+                "source": "descent"
+              }
+            ]
+          }
         }
       ]
     },
@@ -953334,6 +954139,13 @@
               "year": 1244
             }
           ],
+          "modern_english_pronunciation": [
+            {
+              "form": "moor",
+              "ipa": "/mʊə/",
+              "dialect": null
+            }
+          ],
           "era_reflexes": {
             "middle-english": [
               {
@@ -956559,6 +957371,13 @@
             {
               "form": "mouth",
               "year": 1278
+            }
+          ],
+          "modern_english_pronunciation": [
+            {
+              "form": "mouth",
+              "ipa": "/maʊθ/",
+              "dialect": null
             }
           ],
           "era_reflexes": {
@@ -966579,6 +967398,13 @@
               "year": 1219
             }
           ],
+          "modern_english_pronunciation": [
+            {
+              "form": "new",
+              "ipa": "/nu/",
+              "dialect": null
+            }
+          ],
           "era_reflexes": {
             "middle-english": [
               {
@@ -968553,6 +969379,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "gent",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "gēhnt",
@@ -968570,6 +969402,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "gent",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "gēhnt",
@@ -1007233,6 +1008071,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "delves",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "dēhlvēs",
@@ -1007250,6 +1008094,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "delves",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "dēhlvēs",
@@ -1017436,6 +1018286,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "twelve",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "twēhlvē",
@@ -1036855,6 +1037711,13 @@
               "year": 1250
             }
           ],
+          "modern_english_pronunciation": [
+            {
+              "form": "stones",
+              "ipa": "/stoʊnz/",
+              "dialect": "General-American"
+            }
+          ],
           "era_reflexes": {
             "old-english": [
               {
@@ -1046855,6 +1047718,13 @@
               "year": 1269
             }
           ],
+          "modern_english_pronunciation": [
+            {
+              "form": "sea",
+              "ipa": "/siː/",
+              "dialect": null
+            }
+          ],
           "era_reflexes": {
             "middle-english": [
               {
@@ -1052554,7 +1053424,15 @@
               "form": "wiltan",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "wilt",
+                "source": "descent"
+              }
+            ]
+          }
         },
         {
           "modern_usage": "Wilt-",
@@ -1052587,7 +1053465,15 @@
               "form": "wiltan",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "wilt",
+                "source": "descent"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1061064,7 +1061950,15 @@
               "form": "stonde",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "stound",
+                "source": "descent"
+              }
+            ]
+          }
         },
         {
           "modern_usage": "Stond-",
@@ -1061116,7 +1062010,15 @@
               "form": "stonde",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "stound",
+                "source": "descent"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1086990,6 +1087892,13 @@
               "year": 1255
             }
           ],
+          "modern_english_pronunciation": [
+            {
+              "form": "stone",
+              "ipa": "/stəʊ̯n/",
+              "dialect": "Received-Pronunciation"
+            }
+          ],
           "era_reflexes": {
             "middle-english": [
               {
@@ -1106980,6 +1107889,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "tone",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "tōhnē",
@@ -1106997,6 +1107912,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "tone",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "tōhnē",
@@ -1107672,7 +1108593,15 @@
               "form": "princ",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "prink",
+                "source": "descent"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1114307,6 +1115236,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "hath",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "hæð",
@@ -1114332,6 +1115267,12 @@
             "wiktionary-empirical"
           ],
           "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "hath",
+                "source": "descent"
+              }
+            ],
             "old-english": [
               {
                 "form": "hæð",
@@ -1151481,6 +1152422,13 @@
               "year": 1050
             }
           ],
+          "modern_english_pronunciation": [
+            {
+              "form": "valley",
+              "ipa": "/ˈvæli/",
+              "dialect": "General-American"
+            }
+          ],
           "era_reflexes": {
             "middle-english": [
               {
@@ -1166211,6 +1167159,13 @@
               "year": 1197
             }
           ],
+          "modern_english_pronunciation": [
+            {
+              "form": "well",
+              "ipa": "/ˈwɛʊ̯/",
+              "dialect": null
+            }
+          ],
           "era_reflexes": {
             "middle-english": [
               {
@@ -1166290,6 +1167245,13 @@
             {
               "form": "west",
               "year": 1416
+            }
+          ],
+          "modern_english_pronunciation": [
+            {
+              "form": "west",
+              "ipa": "/wɛst/",
+              "dialect": null
             }
           ],
           "era_reflexes": {
@@ -1190226,6 +1191188,13 @@
           "modern_english": [
             "baker"
           ],
+          "modern_english_pronunciation": [
+            {
+              "form": "baker",
+              "ipa": "/ˈbeɪ.kə/",
+              "dialect": "Received-Pronunciation"
+            }
+          ],
           "era_reflexes": {
             "middle-english": [
               {
@@ -1195467,6 +1196436,13 @@
           "modern_english": [
             "beacon"
           ],
+          "modern_english_pronunciation": [
+            {
+              "form": "beacon",
+              "ipa": "/ˈbiːkən/",
+              "dialect": "UK"
+            }
+          ],
           "era_reflexes": {
             "middle-english": [
               {
@@ -1198630,6 +1199606,13 @@
           "modern_usage": "Bishop-",
           "modern_english": [
             "bishop"
+          ],
+          "modern_english_pronunciation": [
+            {
+              "form": "bishop",
+              "ipa": "/ˈbɪʃəp/",
+              "dialect": null
+            }
           ],
           "era_reflexes": {
             "middle-english": [
@@ -1214635,6 +1215618,13 @@
           "modern_english": [
             "stag"
           ],
+          "modern_english_pronunciation": [
+            {
+              "form": "stag",
+              "ipa": "/stæɡ/",
+              "dialect": null
+            }
+          ],
           "era_reflexes": {
             "middle-english": [
               {
@@ -1216931,6 +1217921,13 @@
           "modern_usage": "Dog-",
           "modern_english": [
             "dog"
+          ],
+          "modern_english_pronunciation": [
+            {
+              "form": "dog",
+              "ipa": "/dɔɡ/",
+              "dialect": null
+            }
           ],
           "era_reflexes": {
             "middle-english": [
@@ -1243839,8 +1244836,8 @@
             ],
             "modern-english": [
               {
-                "form": "ciln",
-                "source": "phonology-rule:v1"
+                "form": "kiln",
+                "source": "descent"
               }
             ]
           }
@@ -1243885,8 +1244882,8 @@
             ],
             "modern-english": [
               {
-                "form": "ciln",
-                "source": "phonology-rule:v1"
+                "form": "kiln",
+                "source": "descent"
               }
             ]
           }
@@ -1293256,8 +1294253,16 @@
             ],
             "modern-english": [
               {
-                "form": "ippe",
-                "source": "phonology-rule:v1"
+                "form": "Epping",
+                "source": "descent"
+              },
+              {
+                "form": "Eppridge",
+                "source": "descent"
+              },
+              {
+                "form": "Mendip Hills",
+                "source": "descent"
               }
             ],
             "old-norse": [
@@ -1293320,8 +1294325,16 @@
             ],
             "modern-english": [
               {
-                "form": "ippe",
-                "source": "phonology-rule:v1"
+                "form": "Epping",
+                "source": "descent"
+              },
+              {
+                "form": "Eppridge",
+                "source": "descent"
+              },
+              {
+                "form": "Mendip Hills",
+                "source": "descent"
               }
             ],
             "old-norse": [
@@ -1293384,8 +1294397,16 @@
             ],
             "modern-english": [
               {
-                "form": "ippe",
-                "source": "phonology-rule:v1"
+                "form": "Epping",
+                "source": "descent"
+              },
+              {
+                "form": "Eppridge",
+                "source": "descent"
+              },
+              {
+                "form": "Mendip Hills",
+                "source": "descent"
               }
             ],
             "old-norse": [
@@ -1293448,8 +1294469,16 @@
             ],
             "modern-english": [
               {
-                "form": "ippe",
-                "source": "phonology-rule:v1"
+                "form": "Epping",
+                "source": "descent"
+              },
+              {
+                "form": "Eppridge",
+                "source": "descent"
+              },
+              {
+                "form": "Mendip Hills",
+                "source": "descent"
               }
             ],
             "old-norse": [
@@ -1293512,8 +1294541,16 @@
             ],
             "modern-english": [
               {
-                "form": "ippe",
-                "source": "phonology-rule:v1"
+                "form": "Epping",
+                "source": "descent"
+              },
+              {
+                "form": "Eppridge",
+                "source": "descent"
+              },
+              {
+                "form": "Mendip Hills",
+                "source": "descent"
               }
             ],
             "old-norse": [
@@ -1293576,8 +1294613,16 @@
             ],
             "modern-english": [
               {
-                "form": "ippe",
-                "source": "phonology-rule:v1"
+                "form": "Epping",
+                "source": "descent"
+              },
+              {
+                "form": "Eppridge",
+                "source": "descent"
+              },
+              {
+                "form": "Mendip Hills",
+                "source": "descent"
               }
             ],
             "old-norse": [
@@ -1293640,8 +1294685,16 @@
             ],
             "modern-english": [
               {
-                "form": "ippe",
-                "source": "phonology-rule:v1"
+                "form": "Epping",
+                "source": "descent"
+              },
+              {
+                "form": "Eppridge",
+                "source": "descent"
+              },
+              {
+                "form": "Mendip Hills",
+                "source": "descent"
               }
             ],
             "old-norse": [
@@ -1293704,8 +1294757,16 @@
             ],
             "modern-english": [
               {
-                "form": "ippe",
-                "source": "phonology-rule:v1"
+                "form": "Epping",
+                "source": "descent"
+              },
+              {
+                "form": "Eppridge",
+                "source": "descent"
+              },
+              {
+                "form": "Mendip Hills",
+                "source": "descent"
               }
             ],
             "old-norse": [
@@ -1354143,7 +1355204,15 @@
               "form": "hals",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "Halsey",
+                "source": "descent"
+              }
+            ]
+          }
         },
         {
           "modern_usage": "Halse-",
@@ -1354155,7 +1355224,15 @@
               "form": "hals",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "Halsey",
+                "source": "descent"
+              }
+            ]
+          }
         },
         {
           "modern_usage": "Hawes-",
@@ -1354167,7 +1355244,15 @@
               "form": "hals",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "Halsey",
+                "source": "descent"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1365652,7 +1366737,15 @@
               "form": "wende",
               "stratum": "native-old-english"
             }
-          ]
+          ],
+          "era_reflexes": {
+            "modern-english": [
+              {
+                "form": "Wendy",
+                "source": "descent"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1366644,6 +1367737,14 @@
             ],
             "modern-english": [
               {
+                "form": "Rushford",
+                "source": "descent"
+              },
+              {
+                "form": "Rushmere",
+                "source": "descent"
+              },
+              {
                 "form": "risc",
                 "source": "phonology-rule:v1"
               }
@@ -1366707,6 +1367808,14 @@
             ],
             "modern-english": [
               {
+                "form": "Rushford",
+                "source": "descent"
+              },
+              {
+                "form": "Rushmere",
+                "source": "descent"
+              },
+              {
                 "form": "risc",
                 "source": "phonology-rule:v1"
               }
@@ -1366769,6 +1367878,14 @@
               }
             ],
             "modern-english": [
+              {
+                "form": "Rushford",
+                "source": "descent"
+              },
+              {
+                "form": "Rushmere",
+                "source": "descent"
+              },
               {
                 "form": "risc",
                 "source": "phonology-rule:v1"
@@ -1379489,7 +1380606,14 @@
       "english_shaped": "",
       "glosses": [],
       "citation": "wiktionary-descent-chain",
-      "era_reflexes": {}
+      "era_reflexes": {
+        "modern-english": [
+          {
+            "form": "Grendel",
+            "source": "descent"
+          }
+        ]
+      }
     },
     "Griffon": {
       "input_name": "Griffon",
