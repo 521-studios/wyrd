@@ -84,6 +84,7 @@ def _judge_with_retry(client, c):
             v = parse_verdict(client.chat_json(system, user, {}))
             if v is not None:
                 return v
+            last_err = "unparseable verdict"  # reflect THIS attempt, not a stale prior exception
         except Exception as exc:  # transient LLM/transport noise: skip, don't crash the batch
             last_err = str(exc) or exc.__class__.__name__
     click.echo(f"  skip (judge failed for {c.reflex_ref}): {last_err}", err=True)
@@ -205,6 +206,13 @@ def _emit_detaches(log, min_confidence, collapse_state, existing_pairs, collapse
 )
 @click.option("--limit", type=int, default=None, help="Cap reflexes judged this run.")
 @click.option("--limit-clusters", type=int, default=None, help="Cap clusters screened.")
+@click.option(
+    "--broad",
+    is_flag=True,
+    default=False,
+    help="Judge EVERY modern member (no gloss-token auto-keep) — catches noise "
+    "over-grouped into the dominant sense via an incidental shared token.",
+)
 @click.option("--dry-run", is_flag=True, default=False, help="Judge + print; write nothing.")
 def lexicon_audit_cluster_reflexes(
     db_path,
@@ -215,6 +223,7 @@ def lexicon_audit_cluster_reflexes(
     min_confidence,
     limit,
     limit_clusters,
+    broad,
     dry_run,
 ):
     """LLM-audit modern reflexes vs their cluster's dominant sense and detach the
@@ -235,7 +244,9 @@ def lexicon_audit_cluster_reflexes(
 
     click.echo(f"Detecting cluster-reflex candidates in {db_path}...", err=True)
     with _readonly_lexicon(db_path) as conn:
-        candidates = detect_cluster_reflex_candidates(conn, limit_clusters=limit_clusters)
+        candidates = detect_cluster_reflex_candidates(
+            conn, limit_clusters=limit_clusters, prescreen=not broad
+        )
 
     log = _load_log(audit_file)
     collapse_state = collect_collapses([collapse_file]) if collapse_file.exists() else {}
