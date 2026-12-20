@@ -69,7 +69,7 @@ jobs:
       - uses: opentofu/setup-opentofu@v2
         with:
           tofu_version: ${{ env.TF_VERSION }}
-          terraform_wrapper: false
+          tofu_wrapper: false
 
       - name: Terraform init
         working-directory: terraform
@@ -193,7 +193,7 @@ jobs:
       - uses: opentofu/setup-opentofu@v2
         with:
           tofu_version: ${{ env.TF_VERSION }}
-          terraform_wrapper: false
+          tofu_wrapper: false
 
       - name: Terraform init
         working-directory: terraform
