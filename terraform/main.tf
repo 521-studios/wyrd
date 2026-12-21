@@ -106,10 +106,14 @@ data "aws_iam_policy_document" "lambda_assume" {
   }
 }
 
+data "aws_caller_identity" "current" {}
+
 resource "aws_iam_role" "lambda" {
   name               = "${local.name}-${var.env}-lambda"
   assume_role_policy = data.aws_iam_policy_document.lambda_assume.json
-  tags               = local.tags
+  # Owned by infra (5bgu): the deploy role can only modify Lambda roles that carry it.
+  permissions_boundary = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy/${local.name}-${var.env}-runtime-boundary"
+  tags                 = local.tags
 }
 
 resource "aws_iam_role_policy_attachment" "lambda_basic" {
