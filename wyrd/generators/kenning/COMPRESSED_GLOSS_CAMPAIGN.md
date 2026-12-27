@@ -96,7 +96,7 @@ PER FIRE:
 INVARIANTS (don't relax): remainder is computed from the COMMITTED ledger, never the live DB
 (wyrd-1rw4) — next-slice already does this. Grounding: every gloss in a sense must be a REAL row of
 that morpheme's wall (validate enforces). Bias to monosemy. Park, don't guess. ONE PR, never merge.
-Stay on data/mining/canonicalization/** + data/mining/_sense_parked.jsonl + .beads/issues.jsonl —
+Stay on data/mining/canonicalization/** + data/mining/_sense_parked.jsonl —
 do NOT touch _curation.jsonl / _reflexes.jsonl / _tags.jsonl (the eni4 loop owns those; collision-free).
 ```
 
