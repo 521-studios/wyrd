@@ -168,7 +168,7 @@ Empirically:
 
 | Content shape | Tier 1 (bulk) | Approximate cost |
 | --- | --- | --- |
-| English dictionary (Mawer, Skeat 1906+, Ekwall, Wyld-Hirst, EPNS) | **Ollama / Qwen 3.5** at `http://10.5.2.31:11434` | Free |
+| English dictionary (Mawer, Skeat 1906+, Ekwall, Wyld-Hirst, EPNS) | **Ollama** at `http://10.5.2.22:11434` | Free |
 | Celtic, Irish, Welsh, Manx, Pictish (Joyce, Moore, Johnston Scotland, Gillies, Macbain, Watson, Morgan) | **Anthropic Haiku 4.5** | ~$0.60 per 200-entry book |
 | Old Norse content (Lindkvist) | Try Ollama first; if Qwen yield < 30% switch to Haiku | Variable |
 | Anything Sonnet-tier | **Don't.** Per `DECISIONS.md` D19, Sonnet doesn't lift over Gemini Flash for this task and reserve API budget for runtime user features (explainer, register-shift, MCP) | — |
@@ -296,7 +296,7 @@ content. Optional Tier 3: `--provider anthropic` for whatever stays
 uncertain after Gemini. Per D19 don't reach for Sonnet here.
 
 **The Ollama instance only runs one inference at a time.** If you queue
-two parallel mining batches against `10.5.2.31`, total throughput
+two parallel mining batches against `10.5.2.22`, total throughput
 doesn't change — the books just complete in interleaved order. Haiku
 runs entirely independently of Ollama, so a Qwen batch and a Haiku
 batch can run in parallel and double the throughput.
@@ -304,7 +304,8 @@ batch can run in parallel and double the throughput.
 **Required env (Ollama):**
 
 ```bash
-WYRD_OLLAMA_URL=http://10.5.2.31:11434  # operator's macbook (Ollama host)
+WYRD_OLLAMA_URL=http://10.5.2.22:11434  # athena (Ollama host)
+WYRD_OLLAMA_MODEL=gemma4:26b            # mine-llm's built-in default isn't pulled there
 ```
 
 **Required env (Haiku):**
@@ -325,7 +326,7 @@ otherwise.
 For a single book:
 
 ```bash
-WYRD_OLLAMA_URL=http://10.5.2.31:11434 \
+WYRD_OLLAMA_URL=http://10.5.2.22:11434 WYRD_OLLAMA_MODEL=gemma4:26b \
   .venv/bin/wyrd kenning lexicon mine-llm sources/<id>.txt
 # or
 .venv/bin/wyrd kenning lexicon mine-llm sources/<id>.txt --provider anthropic

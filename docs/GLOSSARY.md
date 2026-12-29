@@ -308,9 +308,9 @@ Anthropic budget is reserved for user-facing runtime features (explainer,
 register-shift).
 
 ### Ollama
-The local inference server hosting Qwen for free bulk mining, run on the
-operator's macbook at `http://10.5.2.31:11434` (`WYRD_OLLAMA_URL`). Runs
-one inference at a time, so parallel batches against it don't speed up.
+The local inference server for free bulk mining, run on athena, the home
+container host, at `http://10.5.2.22:11434` (`WYRD_OLLAMA_URL`). Runs one
+inference at a time, so parallel batches against it don't speed up.
 
 ---
 

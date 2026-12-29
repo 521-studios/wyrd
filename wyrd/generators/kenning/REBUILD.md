@@ -455,7 +455,7 @@ suite 4584 passed / 6 skipped.
   commit per-resolution.
 - **The shell working directory resets between Bash calls** in agent
   sessions — use absolute paths or `cd` every command.
-- **Ollama runs one inference at a time** (`10.5.2.31`); parallel mining
+- **Ollama runs one inference at a time** (`10.5.2.22`); parallel mining
   batches against it don't speed up. Not relevant to a pure replay, only
   if you re-mine LLM sources.
 

@@ -23,12 +23,10 @@ Why: keeps the runtime path stable while we churn on the data layer.
 
 Three roles, three providers:
 
-- **Bulk mining**: Ollama on the operator's MacBook (Qwen 3.5 9B) at
-  `http://10.5.2.31:11434` (set `WYRD_OLLAMA_URL`). Free, fast enough, no
-  rate limits. Used for first-pass extraction across thousands of entries.
-  (Hades is *not* used for mining — its GPU is too weak, capped at
-  ~qwen2.5:7b — per the parent-workspace `521Studios/CLAUDE.md`, one level
-  above this repo.)
+- **Bulk mining**: Ollama on athena at `http://10.5.2.22:11434` (set
+  `WYRD_OLLAMA_URL`). Free, no rate limits. Used for first-pass extraction
+  across thousands of entries. (Moved 2026-12-29 from the operator's work
+  MacBook, which must not be used for mining; it ran Qwen 3.5 9B.)
 - **Quality review**: Gemini 2.5 Flash. Cheap per-call, native JSON-schema
   enforcement, stronger on hedge-recognition and OE-form OCR. Used for the
   `lexicon review` second-pass on questionable Ollama rows.
