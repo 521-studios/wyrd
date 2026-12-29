@@ -71,8 +71,8 @@ PER FIRE:
       "senses":[{"label":"town","glosses":["enclosure","farmstead","town"]}],
       "confidence":"high","method":"opus-gloss-sense-v1","model":"opus","rationale":"<one clause>"}
    You may instead use the shared gemma4:26b on athena (setup: INGESTION.md, "Required env
-   (local LLM)"). A/B different prompts
-   and keep what reads best; stamp method + model honestly. Then:
+   (local LLM)"). A/B different prompts and keep what reads best; stamp method +
+   model honestly. Then:
      wyrd kenning lexicon gloss-campaign validate --candidates /tmp/gloss_cand.jsonl   # exit 0 or FIX/DROP
      wyrd kenning lexicon gloss-campaign author   --candidates /tmp/gloss_cand.jsonl
      git add data/mining/canonicalization && git commit -m "gloss-sense: <n> morphemes" && git pull --rebase && git push
