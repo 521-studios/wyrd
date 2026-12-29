@@ -168,9 +168,9 @@ Empirically:
 
 | Content shape | Tier 1 (bulk) | Approximate cost |
 | --- | --- | --- |
-| English dictionary (Mawer, Skeat 1906+, Ekwall, Wyld-Hirst, EPNS) | **Ollama / Qwen 3.5** at `http://10.5.2.31:11434` | Free |
+| English dictionary (Mawer, Skeat 1906+, Ekwall, Wyld-Hirst, EPNS) | **`gemma4:26b` on athena** (`--provider ollama`) | Free |
 | Celtic, Irish, Welsh, Manx, Pictish (Joyce, Moore, Johnston Scotland, Gillies, Macbain, Watson, Morgan) | **Anthropic Haiku 4.5** | ~$0.60 per 200-entry book |
-| Old Norse content (Lindkvist) | Try Ollama first; if Qwen yield < 30% switch to Haiku | Variable |
+| Old Norse content (Lindkvist) | Try Ollama first; if yield < 30% switch to Haiku | Variable |
 | Anything Sonnet-tier | **Don't.** Per `DECISIONS.md` D19, Sonnet doesn't lift over Gemini Flash for this task and reserve API budget for runtime user features (explainer, register-shift, MCP) | — |
 
 **Watson 1904 is a low-yield book regardless of provider** (~7% accept
@@ -295,17 +295,23 @@ two-pass recipe; Haiku is already a strong-enough Tier 1 for that
 content. Optional Tier 3: `--provider anthropic` for whatever stays
 uncertain after Gemini. Per D19 don't reach for Sonnet here.
 
-**The Ollama instance only runs one inference at a time.** If you queue
-two parallel mining batches against `10.5.2.31`, total throughput
+**Athena's gemma only runs one inference at a time**, and other services
+share it. If you queue two parallel mining batches against it, total throughput
 doesn't change — the books just complete in interleaved order. Haiku
-runs entirely independently of Ollama, so a Qwen batch and a Haiku
+runs entirely independently of it, so a gemma batch and a Haiku
 batch can run in parallel and double the throughput.
 
-**Required env (Ollama):**
+**Required env (local LLM):**
 
 ```bash
-WYRD_OLLAMA_URL=http://10.5.2.31:11434  # operator's macbook (Ollama host)
+export WYRD_OLLAMA_URL=http://10.5.2.22:4000/v1  # LiteLLM on athena; /v1 selects the OpenAI-compatible API
+export WYRD_OLLAMA_MODEL=gemma4:26b
+export WYRD_LLM_API_KEY_FILE=<path to wyrd's LiteLLM key>  # or WYRD_LLM_API_KEY; never commit it
 ```
+
+Don't use athena's own Ollama (port 11434): it would load a second copy of
+the model, which athena has no memory for. Other commands pick their own
+default model, so pass `--model gemma4:26b`.
 
 **Required env (Haiku):**
 
@@ -313,7 +319,7 @@ WYRD_OLLAMA_URL=http://10.5.2.31:11434  # operator's macbook (Ollama host)
 ANTHROPIC_API_KEY=...
 ```
 
-Qwen requires `"think": false` in the chat payload — already wired
+On Ollama's native API, Qwen requires `"think": false` in the chat payload — already wired
 into `OllamaClient` in `extractors/llm.py`. The thinking variant
 consumes all tokens in the reasoning channel and emits empty content
 otherwise.
@@ -325,8 +331,8 @@ otherwise.
 For a single book:
 
 ```bash
-WYRD_OLLAMA_URL=http://10.5.2.31:11434 \
-  .venv/bin/wyrd kenning lexicon mine-llm sources/<id>.txt
+# with the local-LLM env above exported
+.venv/bin/wyrd kenning lexicon mine-llm sources/<id>.txt
 # or
 .venv/bin/wyrd kenning lexicon mine-llm sources/<id>.txt --provider anthropic
 ```

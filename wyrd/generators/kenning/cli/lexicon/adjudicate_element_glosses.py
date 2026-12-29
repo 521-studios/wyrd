@@ -57,10 +57,7 @@ def lexicon_adjudicate_element_glosses(
     timeout: float,
 ) -> None:
     """LLM-adjudicate the weak tail (PICK among grounded candidates)."""
-    import os
-
-    import requests
-
+    from wyrd.generators.kenning.extractors.llm import DEFAULT_OLLAMA_URL, OllamaClient
     from wyrd.generators.kenning.lexicon.element_gloss_backfill import (
         ADJUDICATION_SYS,
         accept_adjudication,
@@ -69,7 +66,13 @@ def lexicon_adjudicate_element_glosses(
         toponym_context,
     )
 
-    url = (ollama_url or os.environ.get("WYRD_OLLAMA_URL", "http://localhost:11434")) + "/api/chat"
+    client = OllamaClient(
+        base_url=ollama_url or DEFAULT_OLLAMA_URL,
+        model=model,
+        timeout_s=timeout,
+        temperature=0.1,
+        keep_alive="5m",
+    )
     toponym_lowers = load_toponym_lowers(str(db_path))
 
     with open(consensus_path, encoding="utf-8") as fh:
@@ -87,28 +90,13 @@ def lexicon_adjudicate_element_glosses(
         with open(output_path, encoding="utf-8") as fh:
             for line in fh:
                 with contextlib.suppress(json.JSONDecodeError, KeyError):
-                    done.add(json.loads(line)["surface"])
+                    row = json.loads(line)
+                    if "error" not in row:  # failed rows are retried
+                        done.add(row["surface"])
     todo = [r for r in weak if r["surface"] not in done]
 
-    def ask(system: str, user: str) -> dict:
-        resp = requests.post(
-            url,
-            json={
-                "model": model,
-                "messages": [
-                    {"role": "system", "content": system},
-                    {"role": "user", "content": user},
-                ],
-                "stream": False,
-                "format": "json",
-                "options": {"temperature": 0.1},
-            },
-            timeout=timeout,
-        )
-        return json.loads(resp.json()["message"]["content"])
-
     t0 = time.time()
-    accepted = 0
+    accepted = errors = 0
     with open(output_path, "a", encoding="utf-8") as out:
         for n, r in enumerate(todo, 1):
             ctx = toponym_context(r["surface"], r["position"], toponym_lowers)
@@ -119,9 +107,10 @@ def lexicon_adjudicate_element_glosses(
                 "model": model,
             }
             try:
-                response = ask(
+                response = client.chat_json(
                     ADJUDICATION_SYS,
                     build_adjudication_user(r["surface"], r["position"], ctx, r["candidates"]),
+                    {},
                 )
                 cand = accept_adjudication(r, response)
                 rec.update(
@@ -135,17 +124,18 @@ def lexicon_adjudicate_element_glosses(
                     accepted += 1
             except Exception as exc:  # noqa: BLE001 — record + continue, don't abort the batch
                 rec["error"] = str(exc)[:120]
+                errors += 1
             out.write(json.dumps(rec, ensure_ascii=False) + "\n")
             out.flush()
             if n % 25 == 0:
                 rate = (time.time() - t0) / n
                 click.echo(
-                    f"  [{n}/{len(todo)}]  accepted={accepted} ({rate:.1f}s/each, "
+                    f"  [{n}/{len(todo)}]  accepted={accepted} errors={errors} ({rate:.1f}s/each, "
                     f"ETA {rate * (len(todo) - n) / 60:.0f}m)",
                     err=True,
                 )
     click.echo(
-        f"[{len(todo)}/{len(todo)}]  accepted={accepted} -> {output_path} "
+        f"[{len(todo)}/{len(todo)}]  accepted={accepted} errors={errors} -> {output_path} "
         f"({(time.time() - t0) / 60:.0f}m). Replayed by run_full_enrichment.",
         err=True,
     )

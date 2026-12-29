@@ -112,3 +112,13 @@ def test_ollama_embed_404_model_not_found_message(monkeypatch) -> None:
         _mod._ollama_embed("http://host:11434", "m", ["x"])
     assert "not available at http://host:11434" in str(exc.value)
     assert "ollama pull m" in str(exc.value)
+
+
+def test_audit_rejects_an_openai_compatible_url(tmp_path: Path) -> None:
+    result = CliRunner().invoke(
+        _mod.lexicon_audit_semantic_coherence,
+        ["--output-dir", str(tmp_path / "audit"), "--ollama-url", "http://llm.test/v1/"],
+    )
+    assert result.exit_code == 1
+    assert "embedding API" in result.output
+    assert not (tmp_path / "audit").exists()

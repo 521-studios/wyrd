@@ -17,8 +17,11 @@ is the worst direction). wyrd-pe4g rounds 4-5.
 
 from __future__ import annotations
 
+import http.client
+import io
 import json
 import re
+import urllib.error
 from unittest.mock import patch
 
 import pytest
@@ -1062,3 +1065,179 @@ def test_ollama_chat_json_respects_custom_num_ctx_and_keep_alive() -> None:
     # contract because Ollama silently ignores keep_alive nested
     # under options).
     assert "keep_alive" not in payload["options"]
+
+
+# --- OpenAI-compatible endpoint (base_url ending in /v1) -----------------
+
+
+@pytest.fixture
+def _v1_requests(monkeypatch):
+    """Capture requests; answer with a valid chat-completions envelope."""
+    monkeypatch.delenv("WYRD_LLM_API_KEY", raising=False)
+    monkeypatch.delenv("WYRD_LLM_API_KEY_FILE", raising=False)
+    seen = []
+
+    def _urlopen(req, timeout=None):
+        seen.append(req)
+        return _RawBytesResp(
+            json.dumps({"choices": [{"message": {"content": '{"ok": 1}'}}]}).encode("utf-8")
+        )
+
+    monkeypatch.setattr("urllib.request.urlopen", _urlopen)
+    return seen
+
+
+@pytest.mark.parametrize("base_url", ["http://llm.test:4000/v1", "http://llm.test:4000/v1/"])
+def test_v1_base_url_uses_chat_completions(_v1_requests, base_url) -> None:
+    client = OllamaClient(base_url=base_url, model="m", temperature=0.1, num_ctx=100)
+    assert client.chat_json("sys", "usr", {}) == {"ok": 1}
+    (req,) = _v1_requests
+    assert req.full_url == "http://llm.test:4000/v1/chat/completions"
+    assert json.loads(req.data) == {
+        "model": "m",
+        "messages": [
+            {"role": "system", "content": "sys"},
+            {"role": "user", "content": "usr"},
+        ],
+        "stream": False,
+        "response_format": {"type": "json_object"},
+        "temperature": 0.1,
+        "max_tokens": 100,
+    }
+    assert req.get_header("Authorization") is None
+
+
+def test_v1_key_from_env_wins_over_file(_v1_requests, monkeypatch, tmp_path) -> None:
+    (tmp_path / "key").write_text("from-file\n")
+    monkeypatch.setenv("WYRD_LLM_API_KEY_FILE", str(tmp_path / "key"))
+    OllamaClient(base_url="http://llm.test/v1").chat_json("s", "u", {})
+    monkeypatch.setenv("WYRD_LLM_API_KEY", " from-env\n")
+    OllamaClient(base_url="http://llm.test/v1").chat_json("s", "u", {})
+    assert [r.get_header("Authorization") for r in _v1_requests] == [
+        "Bearer from-file",
+        "Bearer from-env",
+    ]
+
+
+@pytest.mark.parametrize(
+    "content", [None, b" \n", b"\xff\xfe", b"sekrit\nsecond", "sekrit\u2019".encode()]
+)
+def test_v1_unusable_key_file_fails_at_construction_without_quoting_it(
+    _v1_requests, monkeypatch, tmp_path, content
+) -> None:
+    path = tmp_path / "key"
+    if content is not None:
+        path.write_bytes(content)
+    monkeypatch.setenv("WYRD_LLM_API_KEY_FILE", str(path))
+    with pytest.raises(RuntimeError, match="WYRD_LLM_API_KEY_FILE") as exc:
+        OllamaClient(base_url="http://llm.test/v1")
+    assert "sekrit" not in str(exc.value)
+
+
+def test_v1_multiline_env_key_is_rejected_without_quoting_it(_v1_requests, monkeypatch) -> None:
+    monkeypatch.setenv("WYRD_LLM_API_KEY", "sekrit\nsecond")
+    with pytest.raises(RuntimeError, match="WYRD_LLM_API_KEY must be") as exc:
+        OllamaClient(base_url="http://llm.test/v1")
+    assert "sekrit" not in str(exc.value)
+
+
+def test_v1_key_file_expands_home_and_stays_out_of_repr(
+    _v1_requests, monkeypatch, tmp_path
+) -> None:
+    (tmp_path / "key").write_text("sekrit")
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("WYRD_LLM_API_KEY_FILE", "~/key")
+    client = OllamaClient(base_url="http://llm.test/v1")
+    assert "sekrit" not in repr(client)
+    client.chat_json("s", "u", {})
+    assert _v1_requests[0].get_header("Authorization") == "Bearer sekrit"
+
+
+@pytest.mark.parametrize(("code", "shown"), [(400, True), (401, False), (403, False), (500, True)])
+def test_http_error_is_runtimeerror_with_body_except_on_auth(monkeypatch, code, shown) -> None:
+    def _urlopen(req, timeout=None):
+        raise urllib.error.HTTPError(req.full_url, code, "Nope", {}, io.BytesIO(b"the detail"))
+
+    monkeypatch.setattr("urllib.request.urlopen", _urlopen)
+    with pytest.raises(RuntimeError, match=f"^Ollama HTTP {code} Nope") as exc:
+        OllamaClient(base_url="http://ollama.test").chat_json("s", "u", {})
+    assert ("the detail" in str(exc.value)) is shown
+
+
+@pytest.mark.parametrize(
+    "error",
+    [
+        urllib.error.URLError("refused"),
+        TimeoutError("slow"),
+        ConnectionResetError("reset"),
+        http.client.IncompleteRead(b""),
+    ],
+)
+def test_transport_errors_are_runtimeerror(monkeypatch, error) -> None:
+    seen = []
+
+    def _urlopen(req, timeout=None):
+        seen.append(timeout)
+        raise error
+
+    monkeypatch.setattr("urllib.request.urlopen", _urlopen)
+    with pytest.raises(RuntimeError, match="unreachable"):
+        OllamaClient(base_url="http://ollama.test", timeout_s=7).chat_json("s", "u", {})
+    assert seen == [7]
+
+
+class _ResetOnRead(io.BytesIO):
+    def read(self, *args):
+        raise ConnectionResetError("reset")
+
+
+@pytest.mark.parametrize(
+    ("fp", "detail"),
+    [(io.BytesIO(b"\xff" + b"x" * 400), ": \ufffd" + "x" * 299), (_ResetOnRead(), "")],
+)
+def test_http_error_body_is_truncated_and_never_masks_the_status(monkeypatch, fp, detail) -> None:
+    def _urlopen(req, timeout=None):
+        raise urllib.error.HTTPError(req.full_url, 500, "Nope", {}, fp)
+
+    monkeypatch.setattr("urllib.request.urlopen", _urlopen)
+    with pytest.raises(RuntimeError) as exc:
+        OllamaClient(base_url="http://ollama.test").chat_json("s", "u", {})
+    assert str(exc.value) == f"Ollama HTTP 500 Nope{detail} (http://ollama.test/api/chat)"
+
+
+def test_native_ollama_url_ignores_a_bad_key_setting(monkeypatch, tmp_path) -> None:
+    monkeypatch.delenv("WYRD_LLM_API_KEY", raising=False)
+    monkeypatch.setenv("WYRD_LLM_API_KEY_FILE", str(tmp_path / "missing"))
+    OllamaClient(base_url="http://ollama.test")
+
+
+def test_native_ollama_url_never_gets_the_key(_v1_requests, monkeypatch) -> None:
+    monkeypatch.setenv("WYRD_LLM_API_KEY", "secret")
+    with pytest.raises(RuntimeError, match="empty content"):  # native envelope differs
+        OllamaClient(base_url="http://ollama.test:11434").chat_json("s", "u", {})
+    (req,) = _v1_requests
+    assert req.full_url == "http://ollama.test:11434/api/chat"
+    assert req.get_header("Authorization") is None
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        [],
+        {},
+        {"choices": []},
+        {"choices": {}},
+        {"choices": [None]},
+        {"choices": [{"message": None}]},
+        {"choices": [{"message": {}}]},
+        {"choices": [{"message": {"content": ["x"]}}]},
+        {"message": None},
+        {"message": {"content": ["x"]}},
+    ],
+)
+@pytest.mark.parametrize("base_url", ["http://llm.test/v1", "http://ollama.test"])
+def test_malformed_envelope_raises_runtimeerror(monkeypatch, body, base_url) -> None:
+    raw = json.dumps(body).encode("utf-8")
+    monkeypatch.setattr("urllib.request.urlopen", lambda req, timeout=None: _RawBytesResp(raw))
+    with pytest.raises(RuntimeError, match="empty content"):
+        OllamaClient(base_url=base_url).chat_json("s", "u", {})

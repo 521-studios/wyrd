@@ -13,12 +13,14 @@ distinguish LLM-derived rows from regex-derived ones in the lexicon.
 
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import re
 import urllib.error
 import urllib.request
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Literal
 
 from wyrd.generators.kenning.parsers.skeat import (
@@ -313,8 +315,7 @@ def parse_transport_json(
     bucketing the chunk into chunks_failed where it belongs.
 
     All three transport clients (Anthropic, Gemini, Ollama) call this at
-    both the outer envelope parse and the inner content parse — six sites,
-    one invariant.
+    both the outer envelope parse and the inner content parse.
     """
     try:
         return json.loads(payload)
@@ -329,11 +330,39 @@ def parse_transport_json(
 # --- HTTP client ----------------------------------------------------------
 
 
+def _llm_api_key() -> str | None:
+    """Bearer key for a ``/v1`` endpoint: ``$WYRD_LLM_API_KEY``, else the contents
+    of the file named by ``$WYRD_LLM_API_KEY_FILE``. None when neither is set."""
+    source = "WYRD_LLM_API_KEY"
+    key = os.environ.get(source, "").strip()
+    if not key:
+        path = os.environ.get("WYRD_LLM_API_KEY_FILE")
+        if not path:
+            return None
+        source = f"WYRD_LLM_API_KEY_FILE {path}"
+        try:
+            key = Path(path).expanduser().read_text(encoding="utf-8").strip()
+        except (OSError, UnicodeDecodeError) as e:
+            raise RuntimeError(f"Cannot read {source}: {type(e).__name__}") from e
+        if not key:
+            raise RuntimeError(f"{source} is empty")
+    # http.client quotes an invalid header value in its error, and the miners
+    # write error text to committed ledgers.
+    if not (key.isascii() and key.isprintable()):
+        raise RuntimeError(f"{source} must be a single line of printable ASCII")
+    return key
+
+
 @dataclass
 class OllamaClient:
     """Minimal Ollama chat client. No retries, single-shot per call.
 
-    ``num_ctx`` and ``keep_alive`` are sent explicitly on every request
+    A ``base_url`` ending in ``/v1`` selects the OpenAI-compatible API instead
+    (e.g. a LiteLLM proxy), authenticated by :func:`_llm_api_key`. That server
+    owns model loading and context size, so ``keep_alive`` is not sent and
+    ``num_ctx`` only caps the response length.
+
+    On the native API, ``num_ctx`` and ``keep_alive`` are sent on every request
     because Ollama's per-model defaults are environment-dependent
     (Ollama version, env vars, prior requests) and silently drift —
     wyrd-dyf8 documents a concrete incident where a macbook reboot
@@ -371,9 +400,19 @@ class OllamaClient:
     # batch mining where we want the model warm for the duration
     # of the run.
     keep_alive: int | str = -1
+    _api_key: str | None = field(init=False, repr=False, default=None)
+
+    def __post_init__(self) -> None:
+        # Resolved here, not per request, so a bad key stops a miner before its
+        # per-record error handling starts.
+        if self._is_openai_api():
+            self._api_key = _llm_api_key()
+
+    def _is_openai_api(self) -> bool:
+        return self.base_url.rstrip("/").endswith("/v1")
 
     def chat_json(self, system: str, user: str, schema: dict) -> dict:
-        """POST /api/chat with format='json', return parsed JSON content.
+        """Send one JSON-mode chat request, return the parsed JSON content.
 
         Raises RuntimeError with a useful message on transport / parse error.
 
@@ -390,13 +429,17 @@ class OllamaClient:
         """
         # ``schema`` deliberately unused — see docstring (wyrd-sj50).
         del schema
-        url = f"{self.base_url.rstrip('/')}/api/chat"
+        messages = [
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ]
+        base_url = self.base_url.rstrip("/")
+        if self._is_openai_api():
+            return self._chat_json_openai(f"{base_url}/chat/completions", messages)
+        url = f"{base_url}/api/chat"
         payload = {
             "model": self.model,
-            "messages": [
-                {"role": "system", "content": system},
-                {"role": "user", "content": user},
-            ],
+            "messages": messages,
             "stream": False,
             "format": "json",
             # Qwen3.5 et al. are reasoning models with a separate `thinking`
@@ -413,20 +456,56 @@ class OllamaClient:
                 "num_ctx": self.num_ctx,
             },
         }
-        data = json.dumps(payload).encode("utf-8")
+        envelope, body = self._post(url, payload)
+        try:
+            content = envelope["message"]["content"]
+        except (KeyError, TypeError):
+            content = None
+        if not content or not isinstance(content, str):
+            raise RuntimeError(f"Ollama returned empty content. Raw: {body[:500]}")
+        return parse_transport_json(content, provider="Ollama", kind="content")
+
+    def _chat_json_openai(self, url: str, messages: list[dict[str, str]]) -> dict:
+        payload = {
+            "model": self.model,
+            "messages": messages,
+            "stream": False,
+            "response_format": {"type": "json_object"},
+            "temperature": self.temperature,
+            # JSON mode can loop on whitespace; uncapped, that would hold a shared
+            # single-slot server long after our timeout.
+            "max_tokens": self.num_ctx,
+        }
+        headers = {"Authorization": f"Bearer {self._api_key}"} if self._api_key else {}
+        envelope, body = self._post(url, payload, headers)
+        try:
+            content = envelope["choices"][0]["message"]["content"]
+        except (KeyError, IndexError, TypeError):
+            content = None
+        if not content or not isinstance(content, str):
+            raise RuntimeError(f"Ollama returned empty content. Raw: {body[:500]}")
+        return parse_transport_json(content, provider="Ollama", kind="content")
+
+    def _post(
+        self, url: str, payload: dict, headers: dict[str, str] | None = None
+    ) -> tuple[dict, str]:
+        """POST ``payload``; return the parsed envelope and the raw body."""
         req = urllib.request.Request(
             url,
-            data=data,
-            headers={"Content-Type": "application/json"},
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json", **(headers or {})},
             method="POST",
         )
         try:
             with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
                 body = resp.read().decode("utf-8")
-        except (TimeoutError, urllib.error.URLError) as e:
-            # TimeoutError can be raised directly (Python 3.10+ aliased
-            # socket.timeout to TimeoutError) and isn't a subclass of
-            # URLError, so it needs explicit handling.
+        except urllib.error.HTTPError as e:
+            with e:
+                # LiteLLM's auth errors echo part of the key and its hash.
+                detail = "" if e.code in (401, 403) else self._error_body(e)
+            raise RuntimeError(f"Ollama HTTP {e.code} {e.reason}{detail} ({url})") from e
+        except (OSError, http.client.HTTPException) as e:
+            # OSError covers URLError, timeouts and resets while reading.
             raise RuntimeError(f"Ollama unreachable at {url}: {e}") from e
         except UnicodeDecodeError as e:
             # Non-UTF-8 body on a 2xx response — corrupted upstream,
@@ -436,11 +515,14 @@ class OllamaClient:
             # re-raise (wyrd-pe4g) and abort the whole multi-source run.
             raise RuntimeError(f"Ollama returned non-UTF-8 body: {e}") from e
 
-        envelope = parse_transport_json(body, provider="Ollama", kind="envelope")
-        content = envelope.get("message", {}).get("content")
-        if not content:
-            raise RuntimeError(f"Ollama returned empty content. Raw: {body[:500]}")
-        return parse_transport_json(content, provider="Ollama", kind="content")
+        return parse_transport_json(body, provider="Ollama", kind="envelope"), body
+
+    @staticmethod
+    def _error_body(e: urllib.error.HTTPError) -> str:
+        try:
+            return ": " + e.read().decode("utf-8", errors="replace")[:300]
+        except (OSError, http.client.HTTPException):
+            return ""
 
 
 # --- validation -----------------------------------------------------------
