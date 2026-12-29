@@ -610,13 +610,12 @@
 {"_type": "pronunciation", "language": "celtic", "form": "sròn", "ref": "celtic:sròn", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ʃɾˠoːn/", "confidence": "high"}
 {"_type": "pronunciation", "language": "celtic", "form": "srón", "ref": "celtic:srón", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ʃɾˠoːn/", "confidence": "high"}
 {"_type": "pronunciation", "language": "celtic", "form": "tam", "ref": "celtic:tam", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/t̪am/", "confidence": "medium"}
-{"_type": "pronunciation", "language": "celtic", "form": "tamhnaigh", "ref": "celtic:tamhnaigh", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "celtic", "form": "ti", "ref": "celtic:ti", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/tʲi/", "confidence": "high"}
 {"_type": "pronunciation", "language": "celtic", "form": "trani", "ref": "celtic:trani", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/t̪ɾˠanʲi/", "confidence": "medium"}
 {"_type": "pronunciation", "language": "celtic", "form": "trasna", "ref": "celtic:trasna", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈt̪ɾˠas̪nə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "celtic", "form": "trá", "ref": "celtic:trá", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/t̪ɾˠaː/", "confidence": "high"}
-{"_type": "pronunciation", "language": "celtic", "form": "tsalainn", "ref": "celtic:tsalainn", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/t͡sˠalʲən/", "confidence": "medium"}
-{"_type": "pronunciation", "language": "celtic", "form": "tsamhaid", "ref": "celtic:tsamhaid", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/t͡samˠə/", "confidence": "high"}
+{"_type": "pronunciation", "language": "celtic", "form": "tsalainn", "ref": "celtic:tsalainn", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/tsˠalʲən/", "confidence": "medium"}
+{"_type": "pronunciation", "language": "celtic", "form": "tsamhaid", "ref": "celtic:tsamhaid", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/tsamˠə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "celtic", "form": "tír", "ref": "celtic:tír", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/tʲiːɾˠ/", "confidence": "high"}
 {"_type": "pronunciation", "language": "celtic", "form": "tóin", "ref": "celtic:tóin", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/t̪ˠoːnʲ/", "confidence": "high"}
 {"_type": "pronunciation", "language": "celtic", "form": "álainn", "ref": "celtic:álainn", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈaːlʲənˠnʲ/", "confidence": "high"}
@@ -937,7 +936,6 @@
 {"_type": "pronunciation", "language": "middle-english", "form": "Burghild", "ref": "middle-english:Burghild", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈburxildə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "middle-english", "form": "Cak", "ref": "middle-english:Cak", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/kaːk/", "confidence": "high"}
 {"_type": "pronunciation", "language": "middle-english", "form": "Caxton", "ref": "middle-english:Caxton", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈkæxtən/", "confidence": "high"}
-{"_type": "pronunciation", "language": "middle-english", "form": "Clement", "ref": "middle-english:Clement", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "middle-english", "form": "Colle", "ref": "middle-english:Colle", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/kɔːlə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "middle-english", "form": "Cylli", "ref": "middle-english:Cylli", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈkili/", "confidence": "high"}
 {"_type": "pronunciation", "language": "middle-english", "form": "David", "ref": "middle-english:David", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈdaːvid/", "confidence": "high"}
@@ -969,7 +967,6 @@
 {"_type": "pronunciation", "language": "middle-english", "form": "Hick", "ref": "middle-english:Hick", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/xik/", "confidence": "high"}
 {"_type": "pronunciation", "language": "middle-english", "form": "Hroc", "ref": "middle-english:Hroc", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/xrɔːk/", "confidence": "high"}
 {"_type": "pronunciation", "language": "middle-english", "form": "Hudd", "ref": "middle-english:Hudd", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/hud/", "confidence": "high"}
-{"_type": "pronunciation", "language": "middle-english", "form": "Humber", "ref": "middle-english:Humber", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "middle-english", "form": "Inard", "ref": "middle-english:Inard", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈinard/", "confidence": "high"}
 {"_type": "pronunciation", "language": "middle-english", "form": "Ingrith", "ref": "middle-english:Ingrith", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/iŋɡriθ/", "confidence": "high"}
 {"_type": "pronunciation", "language": "middle-english", "form": "Ivo", "ref": "middle-english:Ivo", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈivoː/", "confidence": "high"}
@@ -1033,7 +1030,6 @@
 {"_type": "pronunciation", "language": "middle-english", "form": "Ulling", "ref": "middle-english:Ulling", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈulːiŋ/", "confidence": "high"}
 {"_type": "pronunciation", "language": "middle-english", "form": "Walt", "ref": "middle-english:Walt", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/walt/", "confidence": "high"}
 {"_type": "pronunciation", "language": "middle-english", "form": "Walter", "ref": "middle-english:Walter", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈwalːtər/", "confidence": "high"}
-{"_type": "pronunciation", "language": "middle-english", "form": "Welisc", "ref": "middle-english:Welisc", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "middle-english", "form": "White", "ref": "middle-english:White", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/wiːtə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "middle-english", "form": "William", "ref": "middle-english:William", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈwiljam/", "confidence": "high"}
 {"_type": "pronunciation", "language": "middle-english", "form": "Willin", "ref": "middle-english:Willin", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈwilin/", "confidence": "medium"}
@@ -1073,7 +1069,7 @@
 {"_type": "pronunciation", "language": "middle-english", "form": "caple", "ref": "middle-english:caple", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈkaplə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "middle-english", "form": "cas", "ref": "middle-english:cas", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/kas/", "confidence": "high"}
 {"_type": "pronunciation", "language": "middle-english", "form": "cause", "ref": "middle-english:cause", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/kaːzə/", "confidence": "high"}
-{"_type": "pronunciation", "language": "middle-english", "form": "chace", "ref": "middle-english:chace", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/t͡ʃaːsə/", "confidence": "high"}
+{"_type": "pronunciation", "language": "middle-english", "form": "chace", "ref": "middle-english:chace", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/tʃaːsə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "middle-english", "form": "chad", "ref": "middle-english:chad", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/tʃad/", "confidence": "high"}
 {"_type": "pronunciation", "language": "middle-english", "form": "cham", "ref": "middle-english:cham", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/xɑːm/", "confidence": "medium"}
 {"_type": "pronunciation", "language": "middle-english", "form": "chapel", "ref": "middle-english:chapel", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈtʃapəl/", "confidence": "high"}
@@ -1131,7 +1127,6 @@
 {"_type": "pronunciation", "language": "middle-english", "form": "hange", "ref": "middle-english:hange", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/xaŋɡə/", "confidence": "medium"}
 {"_type": "pronunciation", "language": "middle-english", "form": "hap", "ref": "middle-english:hap", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/hap/", "confidence": "high"}
 {"_type": "pronunciation", "language": "middle-english", "form": "harm", "ref": "middle-english:harm", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/harm/", "confidence": "high"}
-{"_type": "pronunciation", "language": "middle-english", "form": "harpe", "ref": "middle-english:harpe", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "middle-english", "form": "haye", "ref": "middle-english:haye", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/haːjə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "middle-english", "form": "heme", "ref": "middle-english:heme", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/hɛːmə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "middle-english", "form": "hide", "ref": "middle-english:hide", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/hiːdə/", "confidence": "high"}
@@ -1214,7 +1209,7 @@
 {"_type": "pronunciation", "language": "middle-english", "form": "sniteren", "ref": "middle-english:sniteren", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "failed-review"}
 {"_type": "pronunciation", "language": "middle-english", "form": "sogh", "ref": "middle-english:sogh", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/sɔːx/", "confidence": "high"}
 {"_type": "pronunciation", "language": "middle-english", "form": "sol", "ref": "middle-english:sol", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/sol/", "confidence": "high"}
-{"_type": "pronunciation", "language": "middle-english", "form": "spencer", "ref": "middle-english:spencer", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/spɛnt͡sər/", "confidence": "high"}
+{"_type": "pronunciation", "language": "middle-english", "form": "spencer", "ref": "middle-english:spencer", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/spɛntsər/", "confidence": "high"}
 {"_type": "pronunciation", "language": "middle-english", "form": "stable", "ref": "middle-english:stable", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈstablə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "middle-english", "form": "staple", "ref": "middle-english:staple", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈstapl̩ə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "middle-english", "form": "sterne", "ref": "middle-english:sterne", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/stɛːrnə/", "confidence": "high"}
@@ -1271,18 +1266,13 @@
 {"_type": "pronunciation", "language": "norman-french", "form": "berk", "ref": "norman-french:berk", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/bɛrk/", "confidence": "high"}
 {"_type": "pronunciation", "language": "norman-french", "form": "bernard", "ref": "norman-french:bernard", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/bɛrˈnard/", "confidence": "high"}
 {"_type": "pronunciation", "language": "norman-french", "form": "besils", "ref": "norman-french:besils", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/beˈsilz/", "confidence": "medium"}
-{"_type": "pronunciation", "language": "norman-french", "form": "blanche", "ref": "norman-french:blanche", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
-{"_type": "pronunciation", "language": "norman-french", "form": "blanco", "ref": "norman-french:blanco", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "norman-french", "form": "boisil", "ref": "norman-french:boisil", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈbɔisəl/", "confidence": "high"}
 {"_type": "pronunciation", "language": "norman-french", "form": "boist", "ref": "norman-french:boist", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/bois/", "confidence": "high"}
 {"_type": "pronunciation", "language": "norman-french", "form": "borde", "ref": "norman-french:borde", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈbɔrdə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "norman-french", "form": "breuil", "ref": "norman-french:breuil", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "failed-review"}
 {"_type": "pronunciation", "language": "norman-french", "form": "brieuc", "ref": "norman-french:brieuc", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/briˈwɛk/", "confidence": "medium"}
 {"_type": "pronunciation", "language": "norman-french", "form": "budeaux", "ref": "norman-french:budeaux", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "failed-review"}
-{"_type": "pronunciation", "language": "norman-french", "form": "buisson", "ref": "norman-french:buisson", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
-{"_type": "pronunciation", "language": "norman-french", "form": "caboche", "ref": "norman-french:caboche", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "norman-french", "form": "carite(dh)", "ref": "norman-french:carite(dh)", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/kaˈritə/", "confidence": "medium"}
-{"_type": "pronunciation", "language": "norman-french", "form": "castel", "ref": "norman-french:castel", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "norman-french", "form": "castl", "ref": "norman-french:castl", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/tʃasˈtɛl/", "confidence": "high"}
 {"_type": "pronunciation", "language": "norman-french", "form": "catherine", "ref": "norman-french:catherine", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/katrinə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "norman-french", "form": "charite", "ref": "norman-french:charite", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/tʃaˈritə/", "confidence": "high"}
@@ -1292,20 +1282,14 @@
 {"_type": "pronunciation", "language": "norman-french", "form": "clarus", "ref": "norman-french:clarus", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "failed-review"}
 {"_type": "pronunciation", "language": "norman-french", "form": "cornell", "ref": "norman-french:cornell", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/kɔrˈnɛl/", "confidence": "high"}
 {"_type": "pronunciation", "language": "norman-french", "form": "court", "ref": "norman-french:court", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/kuːrt/", "confidence": "high"}
-{"_type": "pronunciation", "language": "norman-french", "form": "courtenay", "ref": "norman-french:courtenay", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "norman-french", "form": "denis", "ref": "norman-french:denis", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/dənˈis/", "confidence": "high"}
 {"_type": "pronunciation", "language": "norman-french", "form": "e", "ref": "norman-french:e", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ə/", "confidence": "high"}
-{"_type": "pronunciation", "language": "norman-french", "form": "echelles", "ref": "norman-french:echelles", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
-{"_type": "pronunciation", "language": "norman-french", "form": "emprise", "ref": "norman-french:emprise", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
-{"_type": "pronunciation", "language": "norman-french", "form": "espinei", "ref": "norman-french:espinei", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "norman-french", "form": "ette", "ref": "norman-french:ette", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈɛtə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "norman-french", "form": "fense", "ref": "norman-french:fense", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/fɛnsə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "norman-french", "form": "feugers", "ref": "norman-french:feugers", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/fœɡərs/", "confidence": "medium"}
 {"_type": "pronunciation", "language": "norman-french", "form": "fflynt", "ref": "norman-french:fflynt", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/flint/", "confidence": "medium"}
 {"_type": "pronunciation", "language": "norman-french", "form": "flemyng", "ref": "norman-french:flemyng", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈflɛmɪŋ/", "confidence": "high"}
 {"_type": "pronunciation", "language": "norman-french", "form": "forester", "ref": "norman-french:forester", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/fɔrɛstˈər/", "confidence": "high"}
-{"_type": "pronunciation", "language": "norman-french", "form": "fougeres", "ref": "norman-french:fougeres", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
-{"_type": "pronunciation", "language": "norman-french", "form": "fraunche", "ref": "norman-french:fraunche", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "norman-french", "form": "freer", "ref": "norman-french:freer", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/frɛːr/", "confidence": "medium"}
 {"_type": "pronunciation", "language": "norman-french", "form": "frere", "ref": "norman-french:frere", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/frɛːrə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "norman-french", "form": "front", "ref": "norman-french:front", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/frɔnt/", "confidence": "high"}
@@ -1318,7 +1302,6 @@
 {"_type": "pronunciation", "language": "norman-french", "form": "harvey", "ref": "norman-french:harvey", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈharvəi/", "confidence": "medium"}
 {"_type": "pronunciation", "language": "norman-french", "form": "haut", "ref": "norman-french:haut", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "failed-review"}
 {"_type": "pronunciation", "language": "norman-french", "form": "heme", "ref": "norman-french:heme", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈɛmə/", "confidence": "high"}
-{"_type": "pronunciation", "language": "norman-french", "form": "jardin", "ref": "norman-french:jardin", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "norman-french", "form": "kaynes", "ref": "norman-french:kaynes", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/kɛːnz/", "confidence": "medium"}
 {"_type": "pronunciation", "language": "norman-french", "form": "landa", "ref": "norman-french:landa", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈlandə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "norman-french", "form": "lande", "ref": "norman-french:lande", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈlandə/", "confidence": "high"}
@@ -1326,7 +1309,6 @@
 {"_type": "pronunciation", "language": "norman-french", "form": "livel", "ref": "norman-french:livel", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈlivəl/", "confidence": "low"}
 {"_type": "pronunciation", "language": "norman-french", "form": "lès", "ref": "norman-french:lès", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/lɛz/", "confidence": "high"}
 {"_type": "pronunciation", "language": "norman-french", "form": "lāch", "ref": "norman-french:lāch", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/laːtʃ/", "confidence": "medium"}
-{"_type": "pronunciation", "language": "norman-french", "form": "mains", "ref": "norman-french:mains", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "norman-french", "form": "mal", "ref": "norman-french:mal", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/mal/", "confidence": "high"}
 {"_type": "pronunciation", "language": "norman-french", "form": "marais", "ref": "norman-french:marais", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "failed-review"}
 {"_type": "pronunciation", "language": "norman-french", "form": "mareis", "ref": "norman-french:mareis", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/maˈrɛis/", "confidence": "high"}
@@ -1344,7 +1326,6 @@
 {"_type": "pronunciation", "language": "norman-french", "form": "plover", "ref": "norman-french:plover", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/plɔvˈɛr/", "confidence": "low"}
 {"_type": "pronunciation", "language": "norman-french", "form": "plovier", "ref": "norman-french:plovier", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/plɔviˈer/", "confidence": "high"}
 {"_type": "pronunciation", "language": "norman-french", "form": "pluvier", "ref": "norman-french:pluvier", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "failed-review"}
-{"_type": "pronunciation", "language": "norman-french", "form": "pomme", "ref": "norman-french:pomme", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "norman-french", "form": "pont", "ref": "norman-french:pont", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/pɔnt/", "confidence": "high"}
 {"_type": "pronunciation", "language": "norman-french", "form": "porte", "ref": "norman-french:porte", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈpɔrtə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "norman-french", "form": "pui", "ref": "norman-french:pui", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/pɥi/", "confidence": "high"}
@@ -1355,7 +1336,6 @@
 {"_type": "pronunciation", "language": "norman-french", "form": "roche", "ref": "norman-french:roche", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/rɔtʃə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "norman-french", "form": "roese", "ref": "norman-french:roese", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈrɔːzə/", "confidence": "medium"}
 {"_type": "pronunciation", "language": "norman-french", "form": "roial", "ref": "norman-french:roial", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/rɔˈjal/", "confidence": "high"}
-{"_type": "pronunciation", "language": "norman-french", "form": "rouge", "ref": "norman-french:rouge", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "norman-french", "form": "stable", "ref": "norman-french:stable", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈstabl̩ə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "norman-french", "form": "t", "ref": "norman-french:t", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/t/", "confidence": "high"}
 {"_type": "pronunciation", "language": "norman-french", "form": "trestel", "ref": "norman-french:trestel", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈtrɛstɛl/", "confidence": "high"}
@@ -1371,12 +1351,10 @@
 {"_type": "pronunciation", "language": "old-english", "form": "stán", "ref": "old-english:stán", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/stɑːn/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-english", "form": "swæð", "ref": "old-english:swæð", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/swæð/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-english", "form": "thyrs", "ref": "old-english:thyrs", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/θyrs/", "confidence": "high"}
-{"_type": "pronunciation", "language": "old-french", "form": "Alain", "ref": "old-french:Alain", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "old-french", "form": "Alan", "ref": "old-french:Alan", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈalan/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "Blund", "ref": "old-french:Blund", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/blund/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "Blundel", "ref": "old-french:Blundel", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/blunˈdɛl/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "Charlet", "ref": "old-french:Charlet", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈtʃarlet/", "confidence": "high"}
-{"_type": "pronunciation", "language": "old-french", "form": "Constable", "ref": "old-french:Constable", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "old-french", "form": "Guer", "ref": "old-french:Guer", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "failed-review"}
 {"_type": "pronunciation", "language": "old-french", "form": "Hames", "ref": "old-french:Hames", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈaməz/", "confidence": "medium"}
 {"_type": "pronunciation", "language": "old-french", "form": "Herbert", "ref": "old-french:Herbert", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈhɛrˌbɛrt/", "confidence": "high"}
@@ -1387,13 +1365,11 @@
 {"_type": "pronunciation", "language": "old-french", "form": "Marie", "ref": "old-french:Marie", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈmaɾiə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "Martin", "ref": "old-french:Martin", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/marˈtin/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "Nicholas", "ref": "old-french:Nicholas", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/nikolaːs/", "confidence": "high"}
-{"_type": "pronunciation", "language": "old-french", "form": "Norman", "ref": "old-french:Norman", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "old-french", "form": "Oliver", "ref": "old-french:Oliver", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ɔlivˈɛr/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "Poy", "ref": "old-french:Poy", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/pɔi/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "Robert", "ref": "old-french:Robert", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/roˈbɛrt/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "Rome", "ref": "old-french:Rome", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/romə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "Terri", "ref": "old-french:Terri", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈtɛri/", "confidence": "high"}
-{"_type": "pronunciation", "language": "old-french", "form": "Walbert", "ref": "old-french:Walbert", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "old-french", "form": "abit", "ref": "old-french:abit", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/aˈbit/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "abé", "ref": "old-french:abé", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "failed-review"}
 {"_type": "pronunciation", "language": "old-french", "form": "ahan", "ref": "old-french:ahan", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈaːan/", "confidence": "medium"}
@@ -1411,9 +1387,7 @@
 {"_type": "pronunciation", "language": "old-french", "form": "arche", "ref": "old-french:arche", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈartʃə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "arme", "ref": "old-french:arme", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈarmə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "armer", "ref": "old-french:armer", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈarmər/", "confidence": "high"}
-{"_type": "pronunciation", "language": "old-french", "form": "arson", "ref": "old-french:arson", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "old-french", "form": "art", "ref": "old-french:art", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/art/", "confidence": "high"}
-{"_type": "pronunciation", "language": "old-french", "form": "avant", "ref": "old-french:avant", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "old-french", "form": "avis", "ref": "old-french:avis", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/aˈvis/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "bacon", "ref": "old-french:bacon", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈbakɔn/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "barbour", "ref": "old-french:barbour", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈbarbur/", "confidence": "high"}
@@ -1434,7 +1408,6 @@
 {"_type": "pronunciation", "language": "old-french", "form": "boul", "ref": "old-french:boul", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/bul/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "bout", "ref": "old-french:bout", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/buːt/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "brace", "ref": "old-french:brace", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/bratsə/", "confidence": "high"}
-{"_type": "pronunciation", "language": "old-french", "form": "branc", "ref": "old-french:branc", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "old-french", "form": "bras", "ref": "old-french:bras", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/bras/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "bray", "ref": "old-french:bray", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/brai/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "bren", "ref": "old-french:bren", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/brɛn/", "confidence": "high"}
@@ -1452,7 +1425,6 @@
 {"_type": "pronunciation", "language": "old-french", "form": "chapel", "ref": "old-french:chapel", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/tʃapəl/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "chartre", "ref": "old-french:chartre", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈtʃartrə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "chef", "ref": "old-french:chef", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/tʃɛf/", "confidence": "high"}
-{"_type": "pronunciation", "language": "old-french", "form": "chever", "ref": "old-french:chever", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "old-french", "form": "chiche", "ref": "old-french:chiche", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈtʃitʃə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "chippe", "ref": "old-french:chippe", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈtʃipə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "cist", "ref": "old-french:cist", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/tsist/", "confidence": "high"}
@@ -1479,23 +1451,18 @@
 {"_type": "pronunciation", "language": "old-french", "form": "de", "ref": "old-french:de", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/də/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "devise", "ref": "old-french:devise", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/dəˈvisə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "dit", "ref": "old-french:dit", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/dit/", "confidence": "high"}
-{"_type": "pronunciation", "language": "old-french", "form": "doi", "ref": "old-french:doi", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "old-french", "form": "donna", "ref": "old-french:donna", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈdɔnə/", "confidence": "high"}
-{"_type": "pronunciation", "language": "old-french", "form": "dragon", "ref": "old-french:dragon", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "old-french", "form": "duc", "ref": "old-french:duc", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/duk/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "dum", "ref": "old-french:dum", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/dum/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "dunc", "ref": "old-french:dunc", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/dũnk/", "confidence": "medium"}
 {"_type": "pronunciation", "language": "old-french", "form": "eir", "ref": "old-french:eir", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ɛir/", "confidence": "high"}
-{"_type": "pronunciation", "language": "old-french", "form": "emprise", "ref": "old-french:emprise", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "old-french", "form": "eslan", "ref": "old-french:eslan", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/esˈlan/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "ewer", "ref": "old-french:ewer", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈewər/", "confidence": "medium"}
 {"_type": "pronunciation", "language": "old-french", "form": "face", "ref": "old-french:face", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/fasə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "fare", "ref": "old-french:fare", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/farə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "fein", "ref": "old-french:fein", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/fɛin/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "fer", "ref": "old-french:fer", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/fɛr/", "confidence": "high"}
-{"_type": "pronunciation", "language": "old-french", "form": "fin", "ref": "old-french:fin", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "old-french", "form": "flavel", "ref": "old-french:flavel", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈflavəl/", "confidence": "high"}
-{"_type": "pronunciation", "language": "old-french", "form": "fontaine", "ref": "old-french:fontaine", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "old-french", "form": "forge", "ref": "old-french:forge", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈfɔrdʒə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "fosse", "ref": "old-french:fosse", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/fosə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "fou", "ref": "old-french:fou", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/fu/", "confidence": "high"}
@@ -1507,9 +1474,7 @@
 {"_type": "pronunciation", "language": "old-french", "form": "gast", "ref": "old-french:gast", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ɡast/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "gastel", "ref": "old-french:gastel", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ɡasˈtɛl/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "gaut", "ref": "old-french:gaut", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ɡaut/", "confidence": "high"}
-{"_type": "pronunciation", "language": "old-french", "form": "gorge", "ref": "old-french:gorge", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "old-french", "form": "grace", "ref": "old-french:grace", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ɡɾasə/", "confidence": "high"}
-{"_type": "pronunciation", "language": "old-french", "form": "grain", "ref": "old-french:grain", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "old-french", "form": "grange", "ref": "old-french:grange", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈɡrandʒə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "grant", "ref": "old-french:grant", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ɡrand/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "grave", "ref": "old-french:grave", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈɡravə/", "confidence": "high"}
@@ -1531,7 +1496,6 @@
 {"_type": "pronunciation", "language": "old-french", "form": "ire", "ref": "old-french:ire", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈirə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "isle", "ref": "old-french:isle", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/islə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "iver", "ref": "old-french:iver", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈivər/", "confidence": "high"}
-{"_type": "pronunciation", "language": "old-french", "form": "jet", "ref": "old-french:jet", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "old-french", "form": "ker", "ref": "old-french:ker", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/kɛr/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "lac", "ref": "old-french:lac", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/lak/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "laire", "ref": "old-french:laire", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/lɛrə/", "confidence": "high"}
@@ -1548,14 +1512,11 @@
 {"_type": "pronunciation", "language": "old-french", "form": "lien", "ref": "old-french:lien", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ljɛn/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "lier", "ref": "old-french:lier", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ljɛr/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "limer", "ref": "old-french:limer", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/liˈmɛr/", "confidence": "high"}
-{"_type": "pronunciation", "language": "old-french", "form": "lin", "ref": "old-french:lin", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
-{"_type": "pronunciation", "language": "old-french", "form": "lion", "ref": "old-french:lion", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "old-french", "form": "loc", "ref": "old-french:loc", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/lɔk/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "loi", "ref": "old-french:loi", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/lɔi/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "los", "ref": "old-french:los", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/los/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "lus", "ref": "old-french:lus", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/lus/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "lymon", "ref": "old-french:lymon", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈlimɔn/", "confidence": "high"}
-{"_type": "pronunciation", "language": "old-french", "form": "main", "ref": "old-french:main", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "old-french", "form": "male", "ref": "old-french:male", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/mɑːlə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "malle", "ref": "old-french:malle", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈmalə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "marc", "ref": "old-french:marc", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/mark/", "confidence": "high"}
@@ -1585,7 +1546,6 @@
 {"_type": "pronunciation", "language": "old-french", "form": "noble", "ref": "old-french:noble", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈnɔblə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "nom", "ref": "old-french:nom", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/nɔm/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "nort", "ref": "old-french:nort", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/nɔrt/", "confidence": "high"}
-{"_type": "pronunciation", "language": "old-french", "form": "oan", "ref": "old-french:oan", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "old-french", "form": "olive", "ref": "old-french:olive", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/oˈlivə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "ore", "ref": "old-french:ore", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈɔrə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "orle", "ref": "old-french:orle", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈɔrlə/", "confidence": "high"}
@@ -1643,19 +1603,14 @@
 {"_type": "pronunciation", "language": "old-french", "form": "rocher", "ref": "old-french:rocher", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈrɔtʃər/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "roe", "ref": "old-french:roe", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/rɔə/", "confidence": "medium"}
 {"_type": "pronunciation", "language": "old-french", "form": "roit", "ref": "old-french:roit", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/rɔit/", "confidence": "high"}
-{"_type": "pronunciation", "language": "old-french", "form": "rond", "ref": "old-french:rond", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "old-french", "form": "rose", "ref": "old-french:rose", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈrɔsə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "rosel", "ref": "old-french:rosel", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈrɔsəl/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "rouil", "ref": "old-french:rouil", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/rɔil/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "rural", "ref": "old-french:rural", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ryˈral/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "sac", "ref": "old-french:sac", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/sak/", "confidence": "high"}
-{"_type": "pronunciation", "language": "old-french", "form": "sage", "ref": "old-french:sage", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
-{"_type": "pronunciation", "language": "old-french", "form": "sain", "ref": "old-french:sain", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
-{"_type": "pronunciation", "language": "old-french", "form": "saint", "ref": "old-french:saint", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "old-french", "form": "sale", "ref": "old-french:sale", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈsalə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "sec", "ref": "old-french:sec", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/sɛk/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "sel", "ref": "old-french:sel", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/sɛl/", "confidence": "high"}
-{"_type": "pronunciation", "language": "old-french", "form": "sens", "ref": "old-french:sens", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "old-french", "form": "serre", "ref": "old-french:serre", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈsɛrə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "seve", "ref": "old-french:seve", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈsɛvə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "sien", "ref": "old-french:sien", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/sjɛn/", "confidence": "high"}
@@ -1665,19 +1620,16 @@
 {"_type": "pronunciation", "language": "old-french", "form": "supe", "ref": "old-french:supe", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈsupə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "sur", "ref": "old-french:sur", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/sur/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "table", "ref": "old-french:table", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈtablə/", "confidence": "high"}
-{"_type": "pronunciation", "language": "old-french", "form": "tans", "ref": "old-french:tans", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "old-french", "form": "tel", "ref": "old-french:tel", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/tɛl/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "temple", "ref": "old-french:temple", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈtɛmplə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "tertre", "ref": "old-french:tertre", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "failed-review"}
 {"_type": "pronunciation", "language": "old-french", "form": "test", "ref": "old-french:test", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/tɛst/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "tiers", "ref": "old-french:tiers", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/tjɛrs/", "confidence": "high"}
-{"_type": "pronunciation", "language": "old-french", "form": "timbre", "ref": "old-french:timbre", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "old-french", "form": "top", "ref": "old-french:top", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/tɔp/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "tort", "ref": "old-french:tort", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/tɔrt/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "tot", "ref": "old-french:tot", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/tɔt/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "tref", "ref": "old-french:tref", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/trɛf/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "tro", "ref": "old-french:tro", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/tro/", "confidence": "high"}
-{"_type": "pronunciation", "language": "old-french", "form": "tronchet", "ref": "old-french:tronchet", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "old-french", "form": "trop", "ref": "old-french:trop", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/tɾop/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "trut", "ref": "old-french:trut", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/trut/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "tuel", "ref": "old-french:tuel", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "failed-review"}
@@ -1690,14 +1642,11 @@
 {"_type": "pronunciation", "language": "old-french", "form": "val", "ref": "old-french:val", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/val/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "vedeir", "ref": "old-french:vedeir", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/vəˈdɛir/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "verge", "ref": "old-french:verge", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈvɛrdʒə/", "confidence": "high"}
-{"_type": "pronunciation", "language": "old-french", "form": "vergé", "ref": "old-french:vergé", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "old-french", "form": "vers", "ref": "old-french:vers", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/vɛrs/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "vie", "ref": "old-french:vie", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/vje/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "vil", "ref": "old-french:vil", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/vil/", "confidence": "high"}
-{"_type": "pronunciation", "language": "old-french", "form": "vilain", "ref": "old-french:vilain", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "old-french", "form": "ville", "ref": "old-french:ville", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/vilə/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "vis", "ref": "old-french:vis", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/vis/", "confidence": "high"}
-{"_type": "pronunciation", "language": "old-french", "form": "voir", "ref": "old-french:voir", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "old-french", "form": "west", "ref": "old-french:west", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/wɛst/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "wit", "ref": "old-french:wit", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/wit/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-french", "form": "wrek", "ref": "old-french:wrek", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/wrɛk/", "confidence": "high"}
@@ -1810,7 +1759,6 @@
 {"_type": "pronunciation", "language": "old-norse", "form": "nyr", "ref": "old-norse:nyr", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/nyːr/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-norse", "form": "salt", "ref": "old-norse:salt", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/salt/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-norse", "form": "sax", "ref": "old-norse:sax", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/sax/", "confidence": "high"}
-{"_type": "pronunciation", "language": "old-norse", "form": "skalpr", "ref": "old-norse:skalpr", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
 {"_type": "pronunciation", "language": "old-norse", "form": "skarfr", "ref": "old-norse:skarfr", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/skarfr/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-norse", "form": "skjalf", "ref": "old-norse:skjalf", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/skjalf/", "confidence": "high"}
 {"_type": "pronunciation", "language": "old-norse", "form": "stafn", "ref": "old-norse:stafn", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/stafn/", "confidence": "high"}
@@ -1852,3 +1800,55 @@
 {"_type": "pronunciation", "language": "scottish-gaelic", "form": "roth", "ref": "scottish-gaelic:roth", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ɾoːh/", "confidence": "high"}
 {"_type": "pronunciation", "language": "scottish-gaelic", "form": "son", "ref": "scottish-gaelic:son", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/s̪un/", "confidence": "high"}
 {"_type": "pronunciation", "language": "scottish-gaelic", "form": "tum", "ref": "scottish-gaelic:tum", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/tum/", "confidence": "high"}
+{"_type": "pronunciation", "language": "celtic", "form": "tamhnaigh", "ref": "celtic:tamhnaigh", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "middle-english", "form": "Clement", "ref": "middle-english:Clement", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "middle-english", "form": "Humber", "ref": "middle-english:Humber", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "middle-english", "form": "Welisc", "ref": "middle-english:Welisc", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "middle-english", "form": "harpe", "ref": "middle-english:harpe", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "norman-french", "form": "blanche", "ref": "norman-french:blanche", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "norman-french", "form": "blanco", "ref": "norman-french:blanco", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "norman-french", "form": "buisson", "ref": "norman-french:buisson", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "norman-french", "form": "caboche", "ref": "norman-french:caboche", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "norman-french", "form": "castel", "ref": "norman-french:castel", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/ˈtʃas.tɛl/", "confidence": "high"}
+{"_type": "pronunciation", "language": "norman-french", "form": "courtenay", "ref": "norman-french:courtenay", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "norman-french", "form": "echelles", "ref": "norman-french:echelles", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "norman-french", "form": "emprise", "ref": "norman-french:emprise", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "norman-french", "form": "espinei", "ref": "norman-french:espinei", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "norman-french", "form": "fougeres", "ref": "norman-french:fougeres", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "norman-french", "form": "fraunche", "ref": "norman-french:fraunche", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "norman-french", "form": "jardin", "ref": "norman-french:jardin", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "norman-french", "form": "mains", "ref": "norman-french:mains", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "norman-french", "form": "pomme", "ref": "norman-french:pomme", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "norman-french", "form": "rouge", "ref": "norman-french:rouge", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "old-french", "form": "Alain", "ref": "old-french:Alain", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "old-french", "form": "Constable", "ref": "old-french:Constable", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "old-french", "form": "Norman", "ref": "old-french:Norman", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "old-french", "form": "Walbert", "ref": "old-french:Walbert", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "old-french", "form": "arson", "ref": "old-french:arson", "model": "gemma4:26b", "method": "llm-ipa-v2", "ipa": "/arˈsɔn/", "confidence": "high"}
+{"_type": "pronunciation", "language": "old-french", "form": "avant", "ref": "old-french:avant", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "old-french", "form": "branc", "ref": "old-french:branc", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "old-french", "form": "chever", "ref": "old-french:chever", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "old-french", "form": "doi", "ref": "old-french:doi", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "old-french", "form": "dragon", "ref": "old-french:dragon", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "old-french", "form": "emprise", "ref": "old-french:emprise", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "old-french", "form": "fin", "ref": "old-french:fin", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "old-french", "form": "fontaine", "ref": "old-french:fontaine", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "old-french", "form": "gorge", "ref": "old-french:gorge", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "old-french", "form": "grain", "ref": "old-french:grain", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "old-french", "form": "jet", "ref": "old-french:jet", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "old-french", "form": "lin", "ref": "old-french:lin", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "old-french", "form": "lion", "ref": "old-french:lion", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "old-french", "form": "main", "ref": "old-french:main", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "old-french", "form": "oan", "ref": "old-french:oan", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "old-french", "form": "rond", "ref": "old-french:rond", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "old-french", "form": "sage", "ref": "old-french:sage", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "old-french", "form": "sain", "ref": "old-french:sain", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "old-french", "form": "saint", "ref": "old-french:saint", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "old-french", "form": "sens", "ref": "old-french:sens", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "old-french", "form": "tans", "ref": "old-french:tans", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "old-french", "form": "timbre", "ref": "old-french:timbre", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "old-french", "form": "tronchet", "ref": "old-french:tronchet", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "old-french", "form": "vergé", "ref": "old-french:vergé", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "old-french", "form": "vilain", "ref": "old-french:vilain", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "old-french", "form": "voir", "ref": "old-french:voir", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}
+{"_type": "pronunciation", "language": "old-norse", "form": "skalpr", "ref": "old-norse:skalpr", "model": "gemma4:26b", "method": "llm-ipa-v2", "skipped": "no-ipa"}

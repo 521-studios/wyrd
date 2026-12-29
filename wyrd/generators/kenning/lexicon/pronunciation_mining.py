@@ -174,15 +174,16 @@ def parse_response(content: str, language: str) -> tuple[str, str] | None:
     if not isinstance(data, dict):
         return None
     ipa = unicodedata.normalize("NFD", str(data.get("ipa") or "").strip())
-    ipa = ipa.replace("'", "ˈ").replace(":", "ː").replace("g", "ɡ")
-    # NFD split ç; put it back, keep nasal tildes combining for _MODERN.
-    ipa = ipa.replace("c\u0327", "ç")
-    if language == "latin":
-        ipa = re.sub("[ˈˌː\u0304]", "", ipa)
     # Models sometimes forget the slashes. Only a reply with a non-ASCII symbol is
     # safely IPA; a bare "unknown" is not.
     if "/" not in ipa and not ipa.isascii():
         ipa = f"/{ipa}/"
+    ipa = ipa.replace("'", "ˈ").replace(":", "ː").replace("g", "ɡ")
+    # NFD split ç; put it back, keep nasal tildes combining for _MODERN.
+    ipa = ipa.replace("c\u0327", "ç")
+    ipa = re.sub("[\u035c\u0361]", "", ipa)  # tie bars: t͡ʃ → tʃ, as the ledger writes it
+    if language == "latin":
+        ipa = re.sub("[ˈˌː\u0304]", "", ipa)
     if not _IPA_WORD.fullmatch(ipa) or ipa.count("ˈ") > 1 or _SPELLING_ACCENT.search(ipa):
         return None
     if language in _HISTORICAL and _MODERN.search(ipa):

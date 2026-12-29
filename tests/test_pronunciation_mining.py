@@ -33,6 +33,8 @@ def test_parse_response():
     assert parse('{"ipa":"/x/","confidence":"wild"}') == ("/x/", "low")  # bad → low
     assert parse('{"ipa":"knɔk","confidence":"high"}') == ("/knɔk/", "high")  # slashes added
     assert parse('{"ipa":"unknown"}') is None  # no slash, and could be prose
+    assert parse('{"ipa":"king"}') is None  # rewriting g as ɡ must not make it IPA
+    assert parse('{"ipa":"/iç/"}') == ("/iç/", "low")
     assert parse('{"confidence":"high"}') is None  # no ipa
     assert parse("[]") is None
     assert parse("not json") is None
@@ -68,6 +70,12 @@ def test_parse_response_rejects_garbled_ipa(ipa):
         ("norman-french", "/ʒarˈdin/", "/dʒarˈdin/"),
         ("middle-english", "/θoʊl/", "/ˈθɔːlə/"),
         ("middle-english", "/ˈsʌni/", "/ˈsuni/"),
+        ("middle-english", "/neɪm/", "/ˈnaːmə/"),
+        ("old-irish", "/ʁiː/", "/riː/"),
+        ("middle-irish", "/ʁiː/", "/riː/"),
+        ("latin", "/ʁiː/", "/riː/"),
+        ("old-english", "/stoʊn/", "/stɑːn/"),
+        ("old-norse", "/ʁiː/", "/riː/"),
     ],
 )
 def test_parse_response_rejects_modern_sounds_in_historical_languages(language, modern, period):
@@ -78,6 +86,10 @@ def test_parse_response_rejects_modern_sounds_in_historical_languages(language, 
 def test_parse_response_keeps_those_sounds_for_modern_languages():
     assert parse_response('{"ipa":"/baʁn/"}', "breton") == ("/baʁn/", "low")
     assert parse_response('{"ipa":"/kwart/"}', "old-french") == ("/kwart/", "low")
+
+
+def test_parse_response_accepts_affricates_written_with_a_tie_bar():
+    assert parse_response('{"ipa":"/ˈblant͡ʃə/"}', "old-french") == ("/ˈblantʃə/", "low")
 
 
 def test_parse_response_drops_guessed_latin_length_and_stress():
@@ -94,6 +106,10 @@ def test_build_messages_primes_language_and_period():
 def test_every_mined_language_has_a_period_guide():
     for language in LLM_LANGUAGES:
         assert "Conventions:" in build_messages(language, "x")[0]["content"], language
+
+
+def test_build_messages_describes_branch_tags():
+    assert "Irish, Scottish Gaelic or Welsh" in build_messages("celtic", "bard")[0]["content"]
 
 
 def test_record():
@@ -197,3 +213,21 @@ def test_cli_records_ipa_and_errors_through_the_shared_client(tmp_path, monkeypa
     assert failed["error"] == "down"
     assert seen == [("http://llm.test/v1", "m", 0.1, "5m", 60.0)] * 2
     assert "ipa=1 errors=1" in result.output
+
+
+def test_cli_checks_each_reply_against_its_own_language(tmp_path, monkeypatch):
+    db = tmp_path / "lex.db"
+    db.touch()
+    monkeypatch.setattr(
+        importlib.import_module(lexicon_mine_pronunciation_llm.callback.__module__),
+        "select_targets",
+        lambda path, langs: [("breton", "barn"), ("old-french", "barn")],
+    )
+    monkeypatch.setattr(OllamaClient, "chat_json", lambda *_: {"ipa": "/baʁn/"})
+    out = tmp_path / "out.jsonl"
+    result = CliRunner().invoke(
+        lexicon_mine_pronunciation_llm, ["--db", str(db), "--out", str(out)]
+    )
+    assert result.exit_code == 0, result.output
+    breton, french = (json.loads(line) for line in out.read_text().splitlines())
+    assert breton["ipa"] == "/baʁn/" and french["skipped"] == "no-ipa"
