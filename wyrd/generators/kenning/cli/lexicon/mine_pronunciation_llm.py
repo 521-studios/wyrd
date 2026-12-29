@@ -81,7 +81,7 @@ def lexicon_mine_pronunciation_llm(
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
-    ipa_n = 0
+    ipa_n = errors = 0
     with out_path.open("a", encoding="utf-8") as fh:
         for n, (lang, form) in enumerate(todo, 1):
             try:
@@ -92,6 +92,7 @@ def lexicon_mine_pronunciation_llm(
                     ipa_n += 1
             except Exception as exc:  # noqa: BLE001 — record the failure, keep going
                 rec = {**record(lang, form, None, model), "error": str(exc)[:80]}
+                errors += 1
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
             fh.flush()
             # Progress on both paths (per the mining convention; final line always fires).
@@ -99,7 +100,9 @@ def lexicon_mine_pronunciation_llm(
                 rate = (time.time() - t0) / n
                 eta = rate * (len(todo) - n) / 60
                 click.echo(
-                    f"  [{n}/{len(todo)}] ipa={ipa_n} ({rate:.1f}s/entry, ETA {eta:.0f}m)", err=True
+                    f"  [{n}/{len(todo)}] ipa={ipa_n} errors={errors} "
+                    f"({rate:.1f}s/entry, ETA {eta:.0f}m)",
+                    err=True,
                 )
 
 

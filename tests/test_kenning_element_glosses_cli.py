@@ -23,7 +23,7 @@ from wyrd.generators.kenning.cli.lexicon.adjudicate_element_glosses import (
     lexicon_adjudicate_element_glosses,
 )
 from wyrd.generators.kenning.cli.lexicon.mine_element_glosses import lexicon_mine_element_glosses
-from wyrd.generators.kenning.extractors.llm import OllamaClient
+from wyrd.generators.kenning.extractors.llm import DEFAULT_OLLAMA_URL, OllamaClient
 
 
 def _touch(p: Path) -> Path:
@@ -94,10 +94,11 @@ def _stub_adjudicate(monkeypatch):
         "accept_adjudication",
         lambda row, response: row["candidates"][0] if response.get("choice") else None,
     )
-    calls = {"n": 0}
+    calls = {"n": 0, "seen": []}
 
     def _chat(self, system, user, schema):
         calls["n"] += 1
+        calls["seen"].append((self, system, user))
         return {"choice": 1, "confidence": "high", "why": "w"}
 
     monkeypatch.setattr(OllamaClient, "chat_json", _chat)
@@ -134,6 +135,32 @@ def test_adjudicate_resume_skips_already_done(tmp_path: Path, _stub_adjudicate) 
         json.loads(line)["surface"] for line in out.read_text().splitlines() if line.strip()
     ]
     assert surfaces == ["A", "B"]  # A pre-existing, B appended
+
+
+@pytest.mark.parametrize("url_args", [[], ["--ollama-url", "http://ollama.test"]])
+def test_adjudicate_wires_the_client(tmp_path: Path, _stub_adjudicate, url_args) -> None:
+    consensus = tmp_path / "consensus.jsonl"
+    consensus.write_text(_weak_row("A", 1) + "\n")
+    args = ["--consensus", str(consensus), "--db", str(_touch(tmp_path / "lex.db"))]
+    args += ["--output", str(tmp_path / "adj.jsonl"), "--model", "m", "--timeout", "7", *url_args]
+    result = CliRunner().invoke(lexicon_adjudicate_element_glosses, args)
+    assert result.exit_code == 0, result.output
+    ((client, system, user),) = _stub_adjudicate["seen"]
+    assert (system, user) == (eg.ADJUDICATION_SYS, "user")
+    assert client.base_url == (url_args[1] if url_args else DEFAULT_OLLAMA_URL)
+    assert (client.model, client.timeout_s) == ("m", 7)
+    assert (client.temperature, client.keep_alive) == (0.1, "5m")
+
+
+def test_adjudicate_retries_error_rows(tmp_path: Path, _stub_adjudicate) -> None:
+    consensus = tmp_path / "consensus.jsonl"
+    consensus.write_text(_weak_row("A", 1) + "\n")
+    out = tmp_path / "adj.jsonl"
+    out.write_text(json.dumps({"surface": "A", "error": "HTTP 401"}) + "\n")
+    args = ["--consensus", str(consensus), "--db", str(_touch(tmp_path / "lex.db"))]
+    result = CliRunner().invoke(lexicon_adjudicate_element_glosses, [*args, "--output", str(out)])
+    assert result.exit_code == 0, result.output
+    assert _stub_adjudicate["n"] == 1
 
 
 def test_adjudicate_captures_per_record_error(

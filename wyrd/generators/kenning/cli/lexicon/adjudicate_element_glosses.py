@@ -90,11 +90,13 @@ def lexicon_adjudicate_element_glosses(
         with open(output_path, encoding="utf-8") as fh:
             for line in fh:
                 with contextlib.suppress(json.JSONDecodeError, KeyError):
-                    done.add(json.loads(line)["surface"])
+                    row = json.loads(line)
+                    if "error" not in row:  # failed rows are retried
+                        done.add(row["surface"])
     todo = [r for r in weak if r["surface"] not in done]
 
     t0 = time.time()
-    accepted = 0
+    accepted = errors = 0
     with open(output_path, "a", encoding="utf-8") as out:
         for n, r in enumerate(todo, 1):
             ctx = toponym_context(r["surface"], r["position"], toponym_lowers)
@@ -122,17 +124,18 @@ def lexicon_adjudicate_element_glosses(
                     accepted += 1
             except Exception as exc:  # noqa: BLE001 — record + continue, don't abort the batch
                 rec["error"] = str(exc)[:120]
+                errors += 1
             out.write(json.dumps(rec, ensure_ascii=False) + "\n")
             out.flush()
             if n % 25 == 0:
                 rate = (time.time() - t0) / n
                 click.echo(
-                    f"  [{n}/{len(todo)}]  accepted={accepted} ({rate:.1f}s/each, "
+                    f"  [{n}/{len(todo)}]  accepted={accepted} errors={errors} ({rate:.1f}s/each, "
                     f"ETA {rate * (len(todo) - n) / 60:.0f}m)",
                     err=True,
                 )
     click.echo(
-        f"[{len(todo)}/{len(todo)}]  accepted={accepted} -> {output_path} "
+        f"[{len(todo)}/{len(todo)}]  accepted={accepted} errors={errors} -> {output_path} "
         f"({(time.time() - t0) / 60:.0f}m). Replayed by run_full_enrichment.",
         err=True,
     )

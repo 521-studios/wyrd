@@ -117,9 +117,11 @@ def test_cli_records_ipa_and_errors_through_the_shared_client(tmp_path, monkeypa
         lambda path, langs: [("irish", "cnoc"), ("irish", "x")],
     )
     seen = []
+    forms = ["cnoc", "x"]
 
     def _chat(self, system, user, schema):
-        seen.append((self.base_url, self.model, self.temperature, self.keep_alive))
+        seen.append((self.base_url, self.model, self.temperature, self.keep_alive, self.timeout_s))
+        assert [system, user] == [m["content"] for m in build_messages("irish", forms.pop(0))]
         if len(seen) == 2:
             raise RuntimeError("down")
         return {"ipa": "/knɔk/", "confidence": "high"}
@@ -134,4 +136,5 @@ def test_cli_records_ipa_and_errors_through_the_shared_client(tmp_path, monkeypa
     ok, failed = (json.loads(line) for line in out.read_text().splitlines())
     assert ok["ipa"] == "/knɔk/" and "error" not in ok
     assert failed["error"] == "down"
-    assert seen == [("http://llm.test/v1", "m", 0.1, "5m")] * 2
+    assert seen == [("http://llm.test/v1", "m", 0.1, "5m", 60.0)] * 2
+    assert "ipa=1 errors=1" in result.output

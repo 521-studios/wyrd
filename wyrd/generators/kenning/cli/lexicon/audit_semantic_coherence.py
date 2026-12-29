@@ -592,6 +592,11 @@ def lexicon_audit_semantic_coherence(
     See module docstring for design rationale. Report-only — never
     modifies the bundle.
     """
+    if ollama_url.rstrip("/").endswith("/v1"):
+        raise click.ClickException(
+            f"This audit needs Ollama's own embedding API, which {ollama_url} doesn't serve. "
+            "Pass --ollama-url for an Ollama that has the embedding model."
+        )
     output_dir.mkdir(parents=True, exist_ok=True)
 
     known_polysemy = _load_known_polysemy(known_polysemy_path)

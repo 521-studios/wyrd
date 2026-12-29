@@ -298,15 +298,15 @@ uncertain after Gemini. Per D19 don't reach for Sonnet here.
 **Athena's gemma only runs one inference at a time**, and other services
 share it. If you queue two parallel mining batches against it, total throughput
 doesn't change — the books just complete in interleaved order. Haiku
-runs entirely independently of it, so a Qwen batch and a Haiku
+runs entirely independently of it, so a gemma batch and a Haiku
 batch can run in parallel and double the throughput.
 
 **Required env (local LLM):**
 
 ```bash
-WYRD_OLLAMA_URL=http://10.5.2.22:4000/v1  # LiteLLM on athena; /v1 selects the OpenAI-compatible API
-WYRD_OLLAMA_MODEL=gemma4:26b
-WYRD_LLM_API_KEY_FILE=<path to wyrd's LiteLLM key>  # or WYRD_LLM_API_KEY; never commit it
+export WYRD_OLLAMA_URL=http://10.5.2.22:4000/v1  # LiteLLM on athena; /v1 selects the OpenAI-compatible API
+export WYRD_OLLAMA_MODEL=gemma4:26b
+export WYRD_LLM_API_KEY_FILE=<path to wyrd's LiteLLM key>  # or WYRD_LLM_API_KEY; never commit it
 ```
 
 Don't use athena's own Ollama (port 11434): it would load a second copy of
@@ -319,7 +319,7 @@ default model, so pass `--model gemma4:26b`.
 ANTHROPIC_API_KEY=...
 ```
 
-Qwen requires `"think": false` in the chat payload — already wired
+On Ollama's native API, Qwen requires `"think": false` in the chat payload — already wired
 into `OllamaClient` in `extractors/llm.py`. The thinking variant
 consumes all tokens in the reasoning channel and emits empty content
 otherwise.

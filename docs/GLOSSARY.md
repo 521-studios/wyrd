@@ -289,8 +289,8 @@ read-only from its perspective. (D30, OVERVIEW)
 ## Providers & tiers (D2, D13, D19)
 
 ### Tier 1 (bulk extraction)
-First-pass extraction across thousands of entries. **Qwen 3.5 on Ollama**
-(free, local GPU host) for English; **Anthropic Haiku 4.5** (~$0.60/book)
+First-pass extraction across thousands of entries. **`gemma4:26b` on athena**
+(free) for English; **Anthropic Haiku 4.5** (~$0.60/book)
 for Celtic/Welsh/Irish/Manx, where Qwen underperforms (D13). The tier
 choice is per-book, not per-language.
 
