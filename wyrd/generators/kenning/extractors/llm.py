@@ -315,8 +315,7 @@ def parse_transport_json(
     bucketing the chunk into chunks_failed where it belongs.
 
     All three transport clients (Anthropic, Gemini, Ollama) call this at
-    both the outer envelope parse and the inner content parse — six sites,
-    one invariant.
+    both the outer envelope parse and the inner content parse.
     """
     try:
         return json.loads(payload)

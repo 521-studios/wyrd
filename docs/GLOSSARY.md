@@ -291,7 +291,7 @@ read-only from its perspective. (D30, OVERVIEW)
 ### Tier 1 (bulk extraction)
 First-pass extraction across thousands of entries. **`gemma4:26b` on athena**
 (free) for English; **Anthropic Haiku 4.5** (~$0.60/book)
-for Celtic/Welsh/Irish/Manx, where Qwen underperforms (D13). The tier
+for Celtic/Welsh/Irish/Manx (D13). The tier
 choice is per-book, not per-language.
 
 ### Tier 2 (review)

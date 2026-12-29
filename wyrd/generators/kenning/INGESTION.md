@@ -170,7 +170,7 @@ Empirically:
 | --- | --- | --- |
 | English dictionary (Mawer, Skeat 1906+, Ekwall, Wyld-Hirst, EPNS) | **`gemma4:26b` on athena** (`--provider ollama`) | Free |
 | Celtic, Irish, Welsh, Manx, Pictish (Joyce, Moore, Johnston Scotland, Gillies, Macbain, Watson, Morgan) | **Anthropic Haiku 4.5** | ~$0.60 per 200-entry book |
-| Old Norse content (Lindkvist) | Try Ollama first; if Qwen yield < 30% switch to Haiku | Variable |
+| Old Norse content (Lindkvist) | Try Ollama first; if yield < 30% switch to Haiku | Variable |
 | Anything Sonnet-tier | **Don't.** Per `DECISIONS.md` D19, Sonnet doesn't lift over Gemini Flash for this task and reserve API budget for runtime user features (explainer, register-shift, MCP) | — |
 
 **Watson 1904 is a low-yield book regardless of provider** (~7% accept

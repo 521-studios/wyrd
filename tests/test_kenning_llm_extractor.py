@@ -1186,6 +1186,31 @@ def test_transport_errors_are_runtimeerror(monkeypatch, error) -> None:
     assert seen == [7]
 
 
+class _ResetOnRead(io.BytesIO):
+    def read(self, *args):
+        raise ConnectionResetError("reset")
+
+
+@pytest.mark.parametrize(
+    ("fp", "detail"),
+    [(io.BytesIO(b"\xff" + b"x" * 400), ": \ufffd" + "x" * 299), (_ResetOnRead(), "")],
+)
+def test_http_error_body_is_truncated_and_never_masks_the_status(monkeypatch, fp, detail) -> None:
+    def _urlopen(req, timeout=None):
+        raise urllib.error.HTTPError(req.full_url, 500, "Nope", {}, fp)
+
+    monkeypatch.setattr("urllib.request.urlopen", _urlopen)
+    with pytest.raises(RuntimeError) as exc:
+        OllamaClient(base_url="http://ollama.test").chat_json("s", "u", {})
+    assert str(exc.value) == f"Ollama HTTP 500 Nope{detail} (http://ollama.test/api/chat)"
+
+
+def test_native_ollama_url_ignores_a_bad_key_setting(monkeypatch, tmp_path) -> None:
+    monkeypatch.delenv("WYRD_LLM_API_KEY", raising=False)
+    monkeypatch.setenv("WYRD_LLM_API_KEY_FILE", str(tmp_path / "missing"))
+    OllamaClient(base_url="http://ollama.test")
+
+
 def test_native_ollama_url_never_gets_the_key(_v1_requests, monkeypatch) -> None:
     monkeypatch.setenv("WYRD_LLM_API_KEY", "secret")
     with pytest.raises(RuntimeError, match="empty content"):  # native envelope differs

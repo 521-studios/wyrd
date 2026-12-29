@@ -342,7 +342,7 @@ into one citation count would inflate consensus and break the
 ≥3-witnesses promotion threshold. Considered the simpler "just add a
 column" path and rejected it as architectural debt.
 
-## D13. Haiku 4.5 is Tier 1 for Celtic content; Qwen stays Tier 1 for English.
+## D13. Haiku 4.5 is Tier 1 for Celtic content.
 
 Empirically, Qwen 3.5 9B on the operator's MacBook (the mining
 host at the time) produced good extraction yields on English-etymology books

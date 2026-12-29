@@ -140,12 +140,12 @@ mining run nudges that number up.
 
 Three tiers, three providers, escalating cost-per-call (D2):
 
-1. **Tier 1 (bulk extraction)** — Qwen 3.5 on Ollama for English (free,
-   our GPU host); Anthropic Haiku 4.5 for Celtic / Welsh / Irish / Manx
-   (~$0.60/book, paid because Qwen underperforms on those — D13). Tier
+1. **Tier 1 (bulk extraction)** — `gemma4:26b` on athena for English
+   (free); Anthropic Haiku 4.5 for Celtic / Welsh / Irish / Manx
+   (~$0.60/book — D13). Tier
    1 is what processes thousands of entries per book.
-2. **Tier 2 (review)** — Gemini 2.5 Flash on Qwen-mined low/medium-
-   confidence rows. Doesn't replace the Qwen row; writes a parallel
+2. **Tier 2 (review)** — Gemini 2.5 Flash on low/medium-
+   confidence rows. Doesn't replace the Tier 1 row; writes a parallel
    row tagged `extracted_by:gemini:` so the consensus view sees both.
    This is the standard second pass on English mining, not a contingency.
 3. **Tier 3 (rare review)** — Anthropic on whatever Gemini still
