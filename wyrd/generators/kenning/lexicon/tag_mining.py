@@ -11,8 +11,8 @@ outcome keeps genuinely-abstract glosses ("very", "to judge", a pronoun) blank
 
 LLM-only by directive: deterministic gloss→tag rules fail because glosses are
 noisy multi-sense concatenations with distractor words ("personal name element
-spear, arrow, dart" — 'element' is a distractor). A local LLM (gemma4:26b on
-the macbook Ollama) reads the gloss as a whole.
+spear, arrow, dart" — 'element' is a distractor). A local LLM (gemma4:26b via
+Ollama) reads the gloss as a whole.
 
 Pure, network-free pieces live here (vocab, prompt, parse, target selection) so
 they are unit-testable; the Ollama loop lives in the ``mine-tags-llm`` CLI.
