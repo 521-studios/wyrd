@@ -2,13 +2,17 @@
 
 from __future__ import annotations
 
+import importlib
+import json
 import sqlite3
+
+from click.testing import CliRunner
 
 from wyrd.generators.kenning.cli.lexicon.mine_pronunciation_llm import (
     _load_done,
     lexicon_mine_pronunciation_llm,
 )
-from wyrd.generators.kenning.extractors.llm import DEFAULT_OLLAMA_URL
+from wyrd.generators.kenning.extractors.llm import DEFAULT_OLLAMA_URL, OllamaClient
 from wyrd.generators.kenning.lexicon.pronunciation_mining import (
     METHOD,
     build_messages,
@@ -102,3 +106,35 @@ def test_ollama_url_defaults_to_the_shared_constant():
     url = next(p for p in lexicon_mine_pronunciation_llm.params if p.name == "ollama_url")
     # `is`: with WYRD_OLLAMA_URL set, == also passes for a separately hardcoded fallback.
     assert url.default is DEFAULT_OLLAMA_URL
+
+
+def test_cli_records_ipa_and_errors_through_the_shared_client(tmp_path, monkeypatch):
+    db = tmp_path / "lex.db"
+    db.touch()
+    monkeypatch.setattr(
+        importlib.import_module(lexicon_mine_pronunciation_llm.callback.__module__),
+        "select_targets",
+        lambda path, langs: [("irish", "cnoc"), ("irish", "x")],
+    )
+    seen = []
+    forms = ["cnoc", "x"]
+
+    def _chat(self, system, user, schema):
+        seen.append((self.base_url, self.model, self.temperature, self.keep_alive, self.timeout_s))
+        assert [system, user] == [m["content"] for m in build_messages("irish", forms.pop(0))]
+        if len(seen) == 2:
+            raise RuntimeError("down")
+        return {"ipa": "/knɔk/", "confidence": "high"}
+
+    monkeypatch.setattr(OllamaClient, "chat_json", _chat)
+    out = tmp_path / "out.jsonl"
+    result = CliRunner().invoke(
+        lexicon_mine_pronunciation_llm,
+        ["--db", str(db), "--out", str(out), "--ollama-url", "http://llm.test/v1", "--model", "m"],
+    )
+    assert result.exit_code == 0, result.output
+    ok, failed = (json.loads(line) for line in out.read_text().splitlines())
+    assert ok["ipa"] == "/knɔk/" and "error" not in ok
+    assert failed["error"] == "down"
+    assert seen == [("http://llm.test/v1", "m", 0.1, "5m", 60.0)] * 2
+    assert "ipa=1 errors=1" in result.output

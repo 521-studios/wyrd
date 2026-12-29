@@ -14,7 +14,8 @@
     }
   },
   "bots": {
-    "gemini": false
+    "gemini": false,
+    "cursor": false
   }
 }
 ```

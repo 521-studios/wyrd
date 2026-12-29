@@ -289,9 +289,9 @@ read-only from its perspective. (D30, OVERVIEW)
 ## Providers & tiers (D2, D13, D19)
 
 ### Tier 1 (bulk extraction)
-First-pass extraction across thousands of entries. **Qwen 3.5 on Ollama**
-(free, local GPU host) for English; **Anthropic Haiku 4.5** (~$0.60/book)
-for Celtic/Welsh/Irish/Manx, where Qwen underperforms (D13). The tier
+First-pass extraction across thousands of entries. **`gemma4:26b` on athena**
+(free) for English; **Anthropic Haiku 4.5** (~$0.60/book)
+for Celtic/Welsh/Irish/Manx (D13). The tier
 choice is per-book, not per-language.
 
 ### Tier 2 (review)
@@ -308,9 +308,11 @@ Anthropic budget is reserved for user-facing runtime features (explainer,
 register-shift).
 
 ### Ollama
-The local inference server hosting Qwen for free bulk mining, run on the
-operator's macbook at `http://10.5.2.31:11434` (`WYRD_OLLAMA_URL`). Runs
-one inference at a time, so parallel batches against it don't speed up.
+The API wyrd's bulk-mining client (`OllamaClient`) speaks by default. Mining
+itself uses the `gemma4:26b` already loaded on athena, the home container host,
+through its LiteLLM proxy at `http://10.5.2.22:4000/v1` (`WYRD_OLLAMA_URL`; a
+URL ending in `/v1` selects the OpenAI-compatible API). It runs one inference at
+a time and is shared with other services, so never run parallel batches.
 
 ---
 
