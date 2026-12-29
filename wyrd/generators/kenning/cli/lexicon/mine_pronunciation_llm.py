@@ -86,7 +86,7 @@ def lexicon_mine_pronunciation_llm(
         for n, (lang, form) in enumerate(todo, 1):
             try:
                 system, user = (m["content"] for m in build_messages(lang, form))
-                parsed = parse_response(json.dumps(client.chat_json(system, user, {})))
+                parsed = parse_response(json.dumps(client.chat_json(system, user, {})), lang)
                 rec = record(lang, form, parsed, model)
                 if parsed is not None:
                     ipa_n += 1

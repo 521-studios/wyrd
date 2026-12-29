@@ -181,7 +181,7 @@ Listed in `run_full_enrichment` execution order:
 | `cluster-cognates` | `cognate_id`, `cognate_method` | `cluster-cognates-v2` | ✅ wyrd-hidb |
 | `classify-stratum` | `stratum` | hardcoded heuristics | ✅ wyrd-hidb |
 | `derive-english-shaped` | `english_shaped` | hardcoded rules | ✅ wyrd-hidb |
-| `derive-pronunciation-ipa` | `etymon.pronunciation_ipa` (deterministic G2P fill + replays `_pronunciation.jsonl` LLM tier) | G2P + `llm-ipa-v1` | ✅ wyrd-vm8t |
+| `derive-pronunciation-ipa` | `etymon.pronunciation_ipa` (deterministic G2P fill + replays `_pronunciation.jsonl` LLM tier) | G2P + `llm-ipa-v2` | ✅ wyrd-vm8t |
 | `tag-phonological-vectors` | `phonological_vector` (JSON) | `compute-phon-vector-v1` | ✅ wyrd-kq7w.1 |
 | `project-period-forms` | (`etymon_period_form` table) | hardcoded rules | ✅ wyrd-hidb |
 | `derive-surface-in-modern` | `toponym_etymology_element.surface_in_modern` (per-element modern-name surface slice, suffix-anchored) | hardcoded rules | ✅ wyrd-ujyo |
