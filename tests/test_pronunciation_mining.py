@@ -100,4 +100,5 @@ def test_select_targets(tmp_path):
 def test_ollama_url_defaults_to_the_shared_constant():
     """This CLI once hardcoded a LAN host, so a run without WYRD_OLLAMA_URL hit it silently."""
     url = next(p for p in lexicon_mine_pronunciation_llm.params if p.name == "ollama_url")
-    assert url.default == DEFAULT_OLLAMA_URL
+    # `is`: with WYRD_OLLAMA_URL set, == also passes for a separately hardcoded fallback.
+    assert url.default is DEFAULT_OLLAMA_URL

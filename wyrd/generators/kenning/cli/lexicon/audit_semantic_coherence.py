@@ -43,7 +43,6 @@ from pathlib import Path
 
 import click
 
-# Default to localhost; a remote Ollama is opt-in via $WYRD_OLLAMA_URL.
 DEFAULT_OLLAMA_URL = os.environ.get("WYRD_OLLAMA_URL", "http://localhost:11434")
 # wyrd-a106 bug 2026-05-23: nomic-embed-text returns silently-degenerate
 # vectors (norm ~0.05 instead of 1.0) on short single-word inputs even
