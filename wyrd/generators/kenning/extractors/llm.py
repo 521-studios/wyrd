@@ -19,6 +19,7 @@ import re
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Literal
 
 from wyrd.generators.kenning.parsers.skeat import (
@@ -329,11 +330,34 @@ def parse_transport_json(
 # --- HTTP client ----------------------------------------------------------
 
 
+def _llm_api_key() -> str | None:
+    """Bearer key for a ``/v1`` endpoint: ``$WYRD_LLM_API_KEY``, else the contents
+    of the file named by ``$WYRD_LLM_API_KEY_FILE``. None when neither is set."""
+    key = os.environ.get("WYRD_LLM_API_KEY", "").strip()
+    if key:
+        return key
+    path = os.environ.get("WYRD_LLM_API_KEY_FILE")
+    if not path:
+        return None
+    try:
+        key = Path(path).expanduser().read_text(encoding="utf-8").strip()
+    except (OSError, UnicodeDecodeError) as e:
+        raise RuntimeError(f"Cannot read WYRD_LLM_API_KEY_FILE {path}: {type(e).__name__}") from e
+    if not key:
+        raise RuntimeError(f"WYRD_LLM_API_KEY_FILE {path} is empty")
+    return key
+
+
 @dataclass
 class OllamaClient:
     """Minimal Ollama chat client. No retries, single-shot per call.
 
-    ``num_ctx`` and ``keep_alive`` are sent explicitly on every request
+    A ``base_url`` ending in ``/v1`` selects the OpenAI-compatible API instead
+    (e.g. a LiteLLM proxy), authenticated by :func:`_llm_api_key`. That server
+    owns model loading and context size, so ``keep_alive`` is not sent and
+    ``num_ctx`` only caps the response length.
+
+    On the native API, ``num_ctx`` and ``keep_alive`` are sent on every request
     because Ollama's per-model defaults are environment-dependent
     (Ollama version, env vars, prior requests) and silently drift —
     wyrd-dyf8 documents a concrete incident where a macbook reboot
@@ -390,13 +414,17 @@ class OllamaClient:
         """
         # ``schema`` deliberately unused — see docstring (wyrd-sj50).
         del schema
-        url = f"{self.base_url.rstrip('/')}/api/chat"
+        messages = [
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ]
+        base_url = self.base_url.rstrip("/")
+        if base_url.endswith("/v1"):
+            return self._chat_json_openai(f"{base_url}/chat/completions", messages)
+        url = f"{base_url}/api/chat"
         payload = {
             "model": self.model,
-            "messages": [
-                {"role": "system", "content": system},
-                {"role": "user", "content": user},
-            ],
+            "messages": messages,
             "stream": False,
             "format": "json",
             # Qwen3.5 et al. are reasoning models with a separate `thinking`
@@ -413,11 +441,39 @@ class OllamaClient:
                 "num_ctx": self.num_ctx,
             },
         }
-        data = json.dumps(payload).encode("utf-8")
+        envelope, body = self._post(url, payload)
+        content = envelope.get("message", {}).get("content")
+        if not content:
+            raise RuntimeError(f"Ollama returned empty content. Raw: {body[:500]}")
+        return parse_transport_json(content, provider="Ollama", kind="content")
+
+    def _chat_json_openai(self, url: str, messages: list[dict[str, str]]) -> dict:
+        key = _llm_api_key()
+        payload = {
+            "model": self.model,
+            "messages": messages,
+            "stream": False,
+            "response_format": {"type": "json_object"},
+            "temperature": self.temperature,
+            # JSON mode can loop on whitespace; uncapped, that would hold a shared
+            # single-slot server long after our timeout.
+            "max_tokens": self.num_ctx,
+        }
+        envelope, body = self._post(url, payload, {"Authorization": f"Bearer {key}"} if key else {})
+        choices = envelope.get("choices") or [{}]
+        content = (choices[0].get("message") or {}).get("content")
+        if not content:
+            raise RuntimeError(f"Ollama returned empty content. Raw: {body[:500]}")
+        return parse_transport_json(content, provider="Ollama", kind="content")
+
+    def _post(
+        self, url: str, payload: dict, headers: dict[str, str] | None = None
+    ) -> tuple[dict, str]:
+        """POST ``payload``; return the parsed envelope and the raw body."""
         req = urllib.request.Request(
             url,
-            data=data,
-            headers={"Content-Type": "application/json"},
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json", **(headers or {})},
             method="POST",
         )
         try:
@@ -436,11 +492,7 @@ class OllamaClient:
             # re-raise (wyrd-pe4g) and abort the whole multi-source run.
             raise RuntimeError(f"Ollama returned non-UTF-8 body: {e}") from e
 
-        envelope = parse_transport_json(body, provider="Ollama", kind="envelope")
-        content = envelope.get("message", {}).get("content")
-        if not content:
-            raise RuntimeError(f"Ollama returned empty content. Raw: {body[:500]}")
-        return parse_transport_json(content, provider="Ollama", kind="content")
+        return parse_transport_json(body, provider="Ollama", kind="envelope"), body
 
 
 # --- validation -----------------------------------------------------------

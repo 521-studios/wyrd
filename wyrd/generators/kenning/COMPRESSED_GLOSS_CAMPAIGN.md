@@ -70,8 +70,8 @@ PER FIRE:
      {"_type":"gloss_sense","ref":"<ref from slice>","language":"...","canonical_form":"...",
       "senses":[{"label":"town","glosses":["enclosure","farmstead","town"]}],
       "confidence":"high","method":"opus-gloss-sense-v1","model":"opus","rationale":"<one clause>"}
-   You may instead shell to a large local Ollama model on athena (10.5.2.22; e.g. gemma4:26b).
-   Confirm what's actually loaded with `curl http://10.5.2.22:11434/api/tags` before relying on a tag. A/B different models/prompts
+   You may instead use the shared gemma4:26b on athena (setup: INGESTION.md, "Required env
+   (local LLM)"). A/B different prompts
    and keep what reads best; stamp method + model honestly. Then:
      wyrd kenning lexicon gloss-campaign validate --candidates /tmp/gloss_cand.jsonl   # exit 0 or FIX/DROP
      wyrd kenning lexicon gloss-campaign author   --candidates /tmp/gloss_cand.jsonl

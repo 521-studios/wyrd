@@ -308,9 +308,11 @@ Anthropic budget is reserved for user-facing runtime features (explainer,
 register-shift).
 
 ### Ollama
-The local inference server for free bulk mining, run on athena, the home
-container host, at `http://10.5.2.22:11434` (`WYRD_OLLAMA_URL`). Runs one
-inference at a time, so parallel batches against it don't speed up.
+The API wyrd's bulk-mining client (`OllamaClient`) speaks by default. Mining
+itself uses the `gemma4:26b` already loaded on athena, the home container host,
+through its LiteLLM proxy at `http://10.5.2.22:4000/v1` (`WYRD_OLLAMA_URL`; a
+URL ending in `/v1` selects the OpenAI-compatible API). It runs one inference at
+a time and is shared with other services, so never run parallel batches.
 
 ---
 

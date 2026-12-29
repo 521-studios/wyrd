@@ -13,10 +13,9 @@ import time
 from pathlib import Path
 
 import click
-import requests
 
 from wyrd.generators.kenning.cli.utils import _DEFAULT_LEXICON_PATH
-from wyrd.generators.kenning.extractors.llm import DEFAULT_OLLAMA_URL
+from wyrd.generators.kenning.extractors.llm import DEFAULT_OLLAMA_URL, OllamaClient
 from wyrd.generators.kenning.lexicon.pronunciation_mining import (
     LLM_LANGUAGES,
     build_messages,
@@ -77,26 +76,17 @@ def lexicon_mine_pronunciation_llm(
     todo = [(lang, form) for lang, form in targets if (lang, form) not in done]
     click.echo(f"targets={len(targets)} done={len(done)} todo={len(todo)}", err=True)
 
-    chat_url = ollama_url.rstrip("/") + "/api/chat"
+    client = OllamaClient(
+        base_url=ollama_url, model=model, timeout_s=60.0, temperature=0.1, keep_alive="5m"
+    )
     out_path.parent.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     ipa_n = 0
     with out_path.open("a", encoding="utf-8") as fh:
         for n, (lang, form) in enumerate(todo, 1):
             try:
-                resp = requests.post(
-                    chat_url,
-                    json={
-                        "model": model,
-                        "messages": build_messages(lang, form),
-                        "stream": False,
-                        "format": "json",
-                        "options": {"temperature": 0.1},
-                    },
-                    timeout=60,
-                )
-                resp.raise_for_status()  # surface HTTP status (e.g. model not loaded)
-                parsed = parse_response(resp.json()["message"]["content"])
+                system, user = (m["content"] for m in build_messages(lang, form))
+                parsed = parse_response(json.dumps(client.chat_json(system, user, {})))
                 rec = record(lang, form, parsed, model)
                 if parsed is not None:
                     ipa_n += 1

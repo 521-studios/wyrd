@@ -6,7 +6,7 @@ pins the CLI glue the test-coverage-reviewer flagged on PR #410:
 - ``adjudicate-element-glosses`` — the resume-dedup (``done`` set) + the
   per-record error capture (an LLM failure is recorded, not fatal).
 
-The LLM transport (Ollama ``requests.post``) and the DB-touching backfill
+The LLM transport (``OllamaClient.chat_json``) and the DB-touching backfill
 helpers are stubbed — no Ollama, no real lexicon DB.
 """
 
@@ -16,7 +16,6 @@ import json
 from pathlib import Path
 
 import pytest
-import requests
 from click.testing import CliRunner
 
 import wyrd.generators.kenning.lexicon.element_gloss_backfill as eg
@@ -24,6 +23,7 @@ from wyrd.generators.kenning.cli.lexicon.adjudicate_element_glosses import (
     lexicon_adjudicate_element_glosses,
 )
 from wyrd.generators.kenning.cli.lexicon.mine_element_glosses import lexicon_mine_element_glosses
+from wyrd.generators.kenning.extractors.llm import OllamaClient
 
 
 def _touch(p: Path) -> Path:
@@ -85,7 +85,7 @@ def test_mine_element_glosses_overwrite_flag_forwarded(tmp_path: Path, monkeypat
 @pytest.fixture
 def _stub_adjudicate(monkeypatch):
     """Stub the DB-touching backfill helpers + the Ollama transport. Returns a
-    mutable call counter for the (default-OK) ``requests.post`` stub."""
+    mutable call counter for the (default-OK) ``OllamaClient.chat_json`` stub."""
     monkeypatch.setattr(eg, "load_toponym_lowers", lambda db: [])
     monkeypatch.setattr(eg, "toponym_context", lambda *a, **k: "ctx")
     monkeypatch.setattr(eg, "build_adjudication_user", lambda *a, **k: "user")
@@ -96,17 +96,11 @@ def _stub_adjudicate(monkeypatch):
     )
     calls = {"n": 0}
 
-    class _Resp:
-        def json(self):
-            return {
-                "message": {"content": json.dumps({"choice": 1, "confidence": "high", "why": "w"})}
-            }
-
-    def _post(url, **kw):
+    def _chat(self, system, user, schema):
         calls["n"] += 1
-        return _Resp()
+        return {"choice": 1, "confidence": "high", "why": "w"}
 
-    monkeypatch.setattr(requests, "post", _post)
+    monkeypatch.setattr(OllamaClient, "chat_json", _chat)
     return calls
 
 
@@ -148,10 +142,10 @@ def test_adjudicate_captures_per_record_error(
     """An LLM transport failure is recorded on the row (``error``) and the batch
     continues + exits cleanly, rather than aborting."""
 
-    def _boom(url, **kw):
+    def _boom(self, system, user, schema):
         raise RuntimeError("ollama down")
 
-    monkeypatch.setattr(requests, "post", _boom)
+    monkeypatch.setattr(OllamaClient, "chat_json", _boom)
     consensus = tmp_path / "consensus.jsonl"
     consensus.write_text(_weak_row("X", 1) + "\n")
     db = _touch(tmp_path / "lex.db")

@@ -23,10 +23,12 @@ Why: keeps the runtime path stable while we churn on the data layer.
 
 Three roles, three providers:
 
-- **Bulk mining**: Ollama on athena at `http://10.5.2.22:11434` (set
-  `WYRD_OLLAMA_URL`). Free, no rate limits. Used for first-pass extraction
-  across thousands of entries. (Moved 2026-12-29 from the operator's work
-  MacBook, which must not be used for mining; it ran Qwen 3.5 9B.)
+- **Bulk mining**: the `gemma4:26b` already loaded on athena, shared through
+  its LiteLLM proxy at `http://10.5.2.22:4000/v1` (set `WYRD_OLLAMA_URL`).
+  Free. Used for first-pass extraction across thousands of entries. (Decided
+  2026-12-29: athena can't spare memory for a second copy of the model. Mining
+  previously ran Qwen 3.5 9B on the operator's work MacBook, which must not be
+  used for mining.)
 - **Quality review**: Gemini 2.5 Flash. Cheap per-call, native JSON-schema
   enforcement, stronger on hedge-recognition and OE-form OCR. Used for the
   `lexicon review` second-pass on questionable Ollama rows.
