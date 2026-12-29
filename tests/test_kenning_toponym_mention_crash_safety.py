@@ -506,7 +506,7 @@ def test_chunk_mentions_writer_replaces_surrogate_instead_of_crashing(tmp_path: 
 
 def _stub_ollama_for_cli(monkeypatch, fake_client) -> None:
     """Replace OllamaClient at its construction site so the staged CLI
-    uses the FakeClient instead of probing http://10.5.2.31:11434."""
+    uses the FakeClient instead of probing a live server."""
     import wyrd.generators.kenning.extractors.llm as llm_module
 
     monkeypatch.setattr(llm_module, "OllamaClient", lambda **kw: fake_client)

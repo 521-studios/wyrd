@@ -4,7 +4,11 @@ from __future__ import annotations
 
 import sqlite3
 
-from wyrd.generators.kenning.cli.lexicon.mine_pronunciation_llm import _load_done
+from wyrd.generators.kenning.cli.lexicon.mine_pronunciation_llm import (
+    _load_done,
+    lexicon_mine_pronunciation_llm,
+)
+from wyrd.generators.kenning.extractors.llm import DEFAULT_OLLAMA_URL
 from wyrd.generators.kenning.lexicon.pronunciation_mining import (
     METHOD,
     build_messages,
@@ -91,3 +95,9 @@ def test_select_targets(tmp_path):
         ("old-french", "ville"),
     ]
     assert select_targets(str(db), ("old-french",)) == [("old-french", "ville")]
+
+
+def test_ollama_url_defaults_to_the_shared_constant():
+    """This CLI once hardcoded a LAN host, so a run without WYRD_OLLAMA_URL hit it silently."""
+    url = next(p for p in lexicon_mine_pronunciation_llm.params if p.name == "ollama_url")
+    assert url.default == DEFAULT_OLLAMA_URL

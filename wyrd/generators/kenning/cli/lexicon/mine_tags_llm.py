@@ -2,7 +2,7 @@
 
 Classifies the gloss of every generation-reachable etymon that has a gloss but
 NO semantic tag into the controlled tag vocabulary (44 existing + ``kinship``),
-using a local LLM (gemma4:26b on the macbook Ollama). A mandatory "none"
+using a local LLM (gemma4:26b via Ollama). A mandatory "none"
 outcome leaves genuinely-abstract glosses blank — operator constraint: NO bad
 matches, NO tag sprawl.
 
