@@ -43,10 +43,6 @@ from pathlib import Path
 
 import click
 
-# wyrd-36ez round 2 (Gemini HIGH): default to localhost. The
-# user's macbook Ollama at 10.5.2.31 is opt-in via the existing
-# $WYRD_OLLAMA_URL env var convention (matches the LLM CLIs in
-# this package, e.g. mine_llm.py's --ollama-url flag).
 DEFAULT_OLLAMA_URL = os.environ.get("WYRD_OLLAMA_URL", "http://localhost:11434")
 # wyrd-a106 bug 2026-05-23: nomic-embed-text returns silently-degenerate
 # vectors (norm ~0.05 instead of 1.0) on short single-word inputs even

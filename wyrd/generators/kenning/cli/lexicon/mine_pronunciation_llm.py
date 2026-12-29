@@ -16,6 +16,7 @@ import click
 import requests
 
 from wyrd.generators.kenning.cli.utils import _DEFAULT_LEXICON_PATH
+from wyrd.generators.kenning.extractors.llm import DEFAULT_OLLAMA_URL
 from wyrd.generators.kenning.lexicon.pronunciation_mining import (
     LLM_LANGUAGES,
     build_messages,
@@ -59,7 +60,7 @@ def _load_done(path: Path) -> set[tuple[str, str]]:
 )
 @click.option("--out", "out_path", type=click.Path(path_type=Path), default=Path(_DEFAULT_JSONL))
 @click.option("--model", default=os.environ.get("WYRD_PRON_MODEL", "qwen2.5:7b"))
-@click.option("--ollama-url", default=os.environ.get("WYRD_OLLAMA_URL", "http://10.5.2.31:11434"))
+@click.option("--ollama-url", default=DEFAULT_OLLAMA_URL, show_default=True)
 @click.option(
     "--language",
     "languages",
