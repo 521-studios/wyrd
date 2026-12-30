@@ -2,22 +2,25 @@
 
 from __future__ import annotations
 
-import itertools
+import heapq
 from typing import Any
 
 from wyrd.generators.kenning import (
     _LEGEND,
     _MAX_DECOMPOSITIONS,
     _build_decomposition_result,
-    _canonical_signature_for_words,
     _decomposition_signature,
     _load_canonical_decompositions,
     _load_meanings,
     _required_name,
 )
-from wyrd.generators.kenning.runtime.decomposition import find_all_splits
-from wyrd.generators.kenning.runtime.name import Name
+from wyrd.generators.kenning.runtime.decomposition import find_all_splits, find_canonical_words
+from wyrd.generators.kenning.runtime.name import Name, Word
 from wyrd.registry import GenerationResult, Generator
+
+# Of the 10,547 multi-word names with a stored reading (2026-12-30 bundle), a
+# search of 64 combinations misses 272, 1,000 misses 5 and 10,000 none.
+_CANONICAL_SEARCH_COMBOS = 10_000
 
 
 class KenningExplain(Generator):
@@ -95,39 +98,68 @@ class KenningExplain(Generator):
 
         # A usage's other senses (-y as both "district" and "island") are
         # combined inside _build_explanation_part.
-        seen: set[tuple] = set()
-        candidates: list[tuple[int, int, int, tuple]] = []
-        sig_to_words: dict[tuple, Any] = {}
-        sig_is_canonical: dict[tuple, bool] = {}
-        for words in itertools.product(*per_word):
-            sig = _decomposition_signature(words)
-            if sig in seen:
-                continue
-            seen.add(sig)
-            sig_to_words[sig] = words
-            unaccounted = sum(1 for w in words for c in w.word if isinstance(c, str) and c)
-            total = sum(1 for w in words for c in w.word if not (isinstance(c, str) and not c))
-            is_canonical = (
-                canonical_signature is not None
-                and _canonical_signature_for_words(words) == canonical_signature
-            )
-            sig_is_canonical[sig] = is_canonical
-            # Canonical sorts first by carrying a leading-zero rank;
-            # within-rank order falls back to the heuristic
-            # (lowest unaccounted, then min-complexity).
-            rank = 0 if is_canonical else 1
-            candidates.append((rank, unaccounted, total, sig))
-
-        # Best readings first: canonical (when present), then fewer
-        # unaccounted fragments, then simpler.
-        candidates.sort()
+        readings = _best_readings(per_word, _MAX_DECOMPOSITIONS)
+        canonical_words = (
+            find_canonical_words(name_obj, canonical_signature, _CANONICAL_SEARCH_COMBOS)
+            if canonical_signature
+            else None
+        )
+        canonical_sig = _decomposition_signature(canonical_words) if canonical_words else None
+        if canonical_words:
+            others = [words for sig, words in readings if sig != canonical_sig]
+            ordered = [canonical_words, *others][:_MAX_DECOMPOSITIONS]
+        else:
+            ordered = [words for _, words in readings]
         return [
             _build_decomposition_result(
                 text,
-                sig_to_words[sig],
+                words,
                 meaning_db,
-                canonical=sig_is_canonical[sig],
-                canonical_source=canonical_source if sig_is_canonical[sig] else None,
+                canonical=words is canonical_words,
+                canonical_source=canonical_source if words is canonical_words else None,
             )
-            for _, _, _, sig in candidates[:_MAX_DECOMPOSITIONS]
+            for words in ordered
         ]
+
+
+def _best_readings(per_word: list[list[Word]], limit: int) -> list[tuple[tuple, tuple[Word, ...]]]:
+    """The ``limit`` best readings of a name as ``(signature, words)``, best first:
+    fewest unaccounted fragments, then fewest parts, then signature order.
+
+    The counts add up across words, so a reading outside the best ``limit`` of
+    its own word, or of the words so far, can't be in the final list. Dropping
+    those at each word gives the same answer as ranking every combination,
+    whose number multiplies with each word (wyrd-ctvl).
+    """
+
+    def rank(reading: tuple) -> tuple:
+        return reading[:3]
+
+    best: list[tuple[int, int, tuple, tuple[Word, ...]]] = [(0, 0, (), ())]
+    for options in per_word:
+        distinct: dict[tuple, Word] = {}
+        for word in options:
+            distinct.setdefault(_decomposition_signature((word,)), word)
+        scored = heapq.nsmallest(
+            limit,
+            (
+                (
+                    sum(1 for c in word.word if isinstance(c, str) and c),
+                    sum(1 for c in word.word if c != ""),
+                    sig,
+                    (word,),
+                )
+                for sig, word in distinct.items()
+            ),
+            key=rank,
+        )
+        best = heapq.nsmallest(
+            limit,
+            (
+                tuple(a + b for a, b in zip(left, right, strict=True))
+                for left in best
+                for right in scored
+            ),
+            key=rank,
+        )
+    return [(sig, words) for _, _, sig, words in best]

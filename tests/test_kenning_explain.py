@@ -9,15 +9,37 @@ across bundle churn (audit follow-up wyrd-p8ve era).
 
 from __future__ import annotations
 
+import itertools
+import math
+
 import pytest
 
 from wyrd.app import create_app
-from wyrd.generators.kenning import KenningExplain
+from wyrd.generators.kenning import (
+    _MAX_NAME_LENGTH,
+    KenningExplain,
+    _decomposition_signature,
+    _load_meanings,
+)
+from wyrd.generators.kenning.generators.kenning_explain import _best_readings
+from wyrd.generators.kenning.runtime.decomposition import (
+    _decomposition_payload,
+    _option_rank,
+    _signature_for_payload,
+    find_all_splits,
+    find_canonical_words,
+)
+from wyrd.generators.kenning.runtime.name import Name
 
 
 @pytest.fixture
 def client():
     return create_app().test_client()
+
+
+def _stored_signature(words) -> str:
+    """The signature the populator would store for this reading."""
+    return _signature_for_payload(_decomposition_payload([c for w in words for c in w.word]))
 
 
 def test_known_compound_decomposes_cleanly(bundle_swapper, explain_test_bundle):
@@ -215,10 +237,8 @@ def test_explain_marks_canonical_when_bundle_carries_signature(monkeypatch):
     # Cleanest reading (rs[0]) has zero unaccounted; pull its
     # signature shape to inject as canonical.
     from wyrd.generators.kenning import (
-        _canonical_signature_for_words,
         _load_canonical_decompositions,
     )
-    from wyrd.generators.kenning.runtime.name import Name
 
     name_obj = Name("Bridgewater")
     from wyrd.generators.kenning import _load_meanings
@@ -227,10 +247,8 @@ def test_explain_marks_canonical_when_bundle_carries_signature(monkeypatch):
     name_obj.find_meaning(meaning_db, reduce=False)
     per_word = [name_obj.words[w] for w in ["Bridgewater"]]
     # Find an emitted reading and use its signature.
-    import itertools
-
     target_words = next(itertools.product(*per_word))
-    target_sig = _canonical_signature_for_words(target_words)
+    target_sig = _stored_signature(target_words)
 
     fake_map = {"Bridgewater": {"signature": target_sig, "source": "scholar"}}
     _load_canonical_decompositions.cache_clear()
@@ -250,8 +268,6 @@ def test_explain_marks_canonical_when_bundle_carries_signature(monkeypatch):
 def test_explain_marks_canonical_among_homographs(bundle_swapper):
     """With homographs in the matcher, repeats of bal+ly+money fill its cap
     before bally+money appears, so the stored pick could not be marked."""
-    from wyrd.generators.kenning.runtime.decomposition import _signature_for_payload
-
     subjects = [
         {
             "meaning": [f"{usage} sense {i}"],
@@ -320,20 +336,16 @@ def test_explain_canonical_surfaces_in_envelope(client, monkeypatch):
     """The API envelope carries the canonical + canonical_source fields
     so the SPA can render the canonical reading distinctly."""
     from wyrd.generators.kenning import (
-        _canonical_signature_for_words,
         _load_canonical_decompositions,
         _load_meanings,
     )
-    from wyrd.generators.kenning.runtime.name import Name
 
     meaning_db, _ = _load_meanings()
     name_obj = Name("Bridgewater")
     name_obj.find_meaning(meaning_db, reduce=False)
     per_word = [name_obj.words[w] for w in ["Bridgewater"]]
-    import itertools
-
     target_words = next(itertools.product(*per_word))
-    target_sig = _canonical_signature_for_words(target_words)
+    target_sig = _stored_signature(target_words)
 
     fake_map = {"Bridgewater": {"signature": target_sig, "source": "scholar"}}
     _load_canonical_decompositions.cache_clear()
@@ -352,3 +364,82 @@ def test_explain_canonical_surfaces_in_envelope(client, monkeypatch):
     for r in body["results"]:
         assert "canonical" in r
         assert "canonical_source" in r
+
+
+def _splits_of(text):
+    name = Name(text)
+    find_all_splits(name, _load_meanings()[0])
+    return [name.words[w] for w in text.split()]
+
+
+@pytest.mark.parametrize("name", ["Bridgewater", "Saint Mary Bourne", "Ham on Ham"])
+def test_best_readings_match_ranking_every_combination(name):
+    """wyrd-ctvl: building the list word by word must not change the answer."""
+    per_word = _splits_of(name)
+    ranked = {}
+    for words in itertools.product(*per_word):
+        chunks = [c for w in words for c in w.word if c != ""]
+        sig = _decomposition_signature(words)
+        ranked.setdefault(sig, (sum(isinstance(c, str) for c in chunks), len(chunks), sig))
+    for limit in (1, 7, 25):
+        got = [sig for sig, _ in _best_readings(per_word, limit)]
+        assert got == [sig for _, _, sig in sorted(ranked.values())[:limit]]
+
+
+def test_many_words_do_not_multiply_the_work():
+    """wyrd-ctvl: ten copies of one word are far too many combinations to list,
+    so this only finishes if the readings are never multiplied out."""
+    name = " ".join(["Weston"] * 10)
+    assert math.prod(len(options) for options in _splits_of(name)) > 10**9
+    rs = KenningExplain().generate_all({"name": name}, 0)
+    assert len(rs) == 25
+
+
+def test_canonical_outside_the_best_readings_still_leads(monkeypatch):
+    """The stored scholar reading leads even when it ranks below the best 25,
+    and the list stays at 25."""
+    per_word = _splits_of("Saint Mary")
+    ranked = [words for _, words in _best_readings(per_word, 10**6)]
+    assert len(ranked) > 25
+    monkeypatch.setattr(
+        "wyrd.generators.kenning.generators.kenning_explain.find_canonical_words",
+        lambda *args: ranked[-1],
+    )
+    monkeypatch.setattr(
+        "wyrd.generators.kenning.generators.kenning_explain._load_canonical_decompositions",
+        lambda: {"Saint Mary": {"signature": "stored", "source": "scholar"}},
+    )
+    rs = KenningExplain().generate_all({"name": "Saint Mary"}, 0)
+    assert [r.canonical for r in rs] == [True] + [False] * 24
+
+
+def test_canonical_outside_the_populators_cap_is_still_marked(monkeypatch):
+    """The bundle orders tied splits differently from the DB that stored the
+    pick, so the pick can fall outside the populator's 64 combinations."""
+    name = Name("Saint Mary Bourne")
+    per_word = _splits_of(name.name)
+    find_all_splits(name, _load_meanings()[0])
+    signature = _stored_signature([max(options, key=_option_rank) for options in per_word])
+    assert find_canonical_words(name, signature) is None
+    monkeypatch.setattr(
+        "wyrd.generators.kenning.generators.kenning_explain._load_canonical_decompositions",
+        lambda: {name.name: {"signature": signature, "source": "scholar"}},
+    )
+    rs = KenningExplain().generate_all({"name": name.name}, 0)
+    assert [r.canonical for r in rs] == [True] + [False] * 24
+
+
+@pytest.mark.parametrize(
+    "generator", ["kenning-explain", "kenning-render", "kenning-creature", "kenning-rewind"]
+)
+def test_overlong_name_is_a_400(client, generator):
+    """wyrd-ctvl: one very long word exhausts the matcher's memory."""
+    resp = client.post(f"/api/{generator}", json={"name": "a" * (_MAX_NAME_LENGTH + 1)})
+    assert resp.status_code == 400
+    assert "too long" in resp.get_json()["detail"]
+
+
+def test_longest_real_name_is_accepted(client):
+    name = "Llanfairpwllgwyngyllgogerychwyrndrobwyllllantysiliogogogoch"
+    resp = client.post("/api/kenning-explain", json={"name": name})
+    assert resp.status_code == 200
