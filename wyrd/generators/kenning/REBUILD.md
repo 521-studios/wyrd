@@ -237,9 +237,9 @@ What it does, in order:
 4. Runs the `run_full_enrichment` chain (because
    `--with-enrichment`): `normalize-ocr → link-lemmas → [curation /
    gloss-suppress / gloss-add / etymon-splits / collapses / element-glosses /
-   tag-additions] → flatten-merge-chains → decompose →
-   cluster-cognates → classify-stratum → derive-english-shaped →
-   derive-pronunciation-ipa → tag-phonological-vectors → project-period-forms →
+   tag-additions] → flatten-merge-chains →
+   cluster-cognates → derive-surface-order → decompose → classify-stratum →
+   derive-english-shaped → derive-pronunciation-ipa → tag-phonological-vectors → project-period-forms →
    derive-surface-in-modern`. `derive-surface-in-modern` (wyrd-ujyo) suffix-anchors
    each binary breakdown against the toponym's modern name to fill
    `toponym_etymology_element.surface_in_modern`.

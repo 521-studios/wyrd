@@ -54,39 +54,58 @@ SELECT_REFLEXES_FOR_DUMP = """
     ORDER BY r.surface_form, r.position, e.language, e.canonical_form
 """
 
+# KEPN's ``ordinal`` mixes name order with head-first order (wyrd-z3me).
+MIXED_ORDER_SOURCE = "kepn"
+
+# One row per breakdown element with its 0-based ``slot`` in the name. Ranked,
+# because sources number ``ordinal`` from 0 or from 1 (wyrd-lp96). Leaves out
+# mixed-order breakdowns whose name order was not derived.
+ELEMENT_SLOTS = f"""
+    SELECT * FROM (
+        SELECT
+            tee.toponym_etymology_id,
+            tee.ordinal,
+            tee.etymon_id,
+            te.source_id,
+            tee.surface_ordinal,
+            COALESCE(
+                tee.surface_ordinal,
+                ROW_NUMBER() OVER (
+                    PARTITION BY tee.toponym_etymology_id ORDER BY tee.ordinal
+                ) - 1
+            ) AS slot,
+            COUNT(*) OVER (PARTITION BY tee.toponym_etymology_id) AS element_count
+        FROM toponym_etymology_element AS tee
+        JOIN toponym_etymology AS te ON te.id = tee.toponym_etymology_id
+    )
+    WHERE element_count = 1
+       OR surface_ordinal IS NOT NULL
+       OR source_id IS NOT '{MIXED_ORDER_SOURCE}'
+"""
+
 # wyrd-14p: derive reflex.productivity from corpus observations.
 #
 # For each reflex (id, surface_form, position), count the distinct
 # toponyms whose breakdown contains an element pointing at one of the
 # reflex's etymons AT a matching position. Position match: the
-# element's position is derived from (ordinal, element_count) — first
+# element's position is derived from (slot, element_count) — first
 # = 'pre', last = 'post', middle = 'inner'; single-element toponyms
 # count as 'pre' (matches _position_label in empirical_priors).
 #
 # Returns (reflex_id, distinct_toponym_count) for every reflex that
 # has at least one matching toponym. Reflexes with no observed
 # toponym usage are left implicit (caller can read them as 0).
-SELECT_REFLEX_PRODUCTIVITY_COUNTS = """
-WITH element_counts AS (
-    -- Compute how many elements each breakdown has, so we can derive
-    -- a per-element position from its ordinal. Reused below.
-    SELECT toponym_etymology_id, COUNT(*) AS n
-    FROM toponym_etymology_element
-    GROUP BY toponym_etymology_id
-),
-element_positions AS (
+SELECT_REFLEX_PRODUCTIVITY_COUNTS = f"""
+WITH element_positions AS (
     SELECT
-        tee.toponym_etymology_id,
-        tee.etymon_id,
+        toponym_etymology_id,
+        etymon_id,
         CASE
-            WHEN ec.n = 1            THEN 'pre'
-            WHEN tee.ordinal = 0     THEN 'pre'
-            WHEN tee.ordinal = ec.n - 1 THEN 'post'
+            WHEN slot = 0                 THEN 'pre'
+            WHEN slot = element_count - 1 THEN 'post'
             ELSE 'inner'
         END AS position
-    FROM toponym_etymology_element AS tee
-    JOIN element_counts AS ec
-      ON ec.toponym_etymology_id = tee.toponym_etymology_id
+    FROM ({ELEMENT_SLOTS})
 )
 SELECT
     re.reflex_id,

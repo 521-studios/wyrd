@@ -332,7 +332,7 @@ def test_classify_prior_row_each_gate_returns_its_skip_status() -> None:
         "country": "England",
         "attested_year": 950,
         "tag": "settlement",
-        "ordinal": 0,
+        "slot": 0,
         "element_count": 2,
         "language": "old-english",
         "canonical_form": "tun",

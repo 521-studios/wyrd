@@ -420,6 +420,9 @@ toponym_etymology_element = Table(
     ),
     Column("inflection", Text),
     Column("surface_in_modern", Text),
+    # wyrd-z3me: 0-based order in the modern name (derive-surface-order).
+    # ``ordinal`` is the scholar's order. NULL = not derived.
+    Column("surface_ordinal", Integer),
     # wyrd-2n1: per-element confidence (the parent-row
     # ``toponym_etymology.confidence`` aggregate is kept for back-
     # compat queries). NULL = scholars didn't hedge this element

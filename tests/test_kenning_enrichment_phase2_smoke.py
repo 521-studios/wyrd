@@ -17,8 +17,9 @@ def test_run_full_enrichment_phase2_chain_smoke(tmp_path: Path):
     assert result["order"] == [
         "normalize-ocr",
         "link-lemmas",
-        "decompose",
         "cluster-cognates",
+        "derive-surface-order",
+        "decompose",
         "classify-stratum",
         "derive-english-shaped",
         "derive-pronunciation-ipa",
