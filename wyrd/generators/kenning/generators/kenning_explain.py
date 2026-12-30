@@ -19,7 +19,7 @@ from wyrd.generators.kenning.runtime.name import Name, Word
 from wyrd.registry import GenerationResult, Generator
 
 # Of the 10,547 multi-word names with a stored reading (2026-12-30 bundle), a
-# search of 64 combinations misses 272, 1,000 misses 5 and 10,000 none.
+# search of 64 combinations misses 275, 1,000 misses 8 and 10,000 misses 3.
 _CANONICAL_SEARCH_COMBOS = 10_000
 
 

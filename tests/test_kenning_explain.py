@@ -18,8 +18,10 @@ from wyrd.app import create_app
 from wyrd.generators.kenning import (
     _MAX_NAME_LENGTH,
     KenningExplain,
+    _build_decomposition_result,
     _decomposition_signature,
     _load_meanings,
+    _required_name,
 )
 from wyrd.generators.kenning.generators.kenning_explain import _best_readings
 from wyrd.generators.kenning.runtime.decomposition import (
@@ -86,8 +88,6 @@ def test_non_string_name_raises_value_error_not_attribute_error():
 
 
 def test_required_name_strips_valid_and_rejects_non_string():
-    from wyrd.generators.kenning import _required_name
-
     assert _required_name({"name": "  Ton By  "}) == "Ton By"
     for bad in (5, ["a"], {"x": 1}, None, "", "   "):
         with pytest.raises(ValueError, match="name is required"):
@@ -236,13 +236,9 @@ def test_explain_marks_canonical_when_bundle_carries_signature(monkeypatch):
     assert len(rs_baseline) >= 1
     # Cleanest reading (rs[0]) has zero unaccounted; pull its
     # signature shape to inject as canonical.
-    from wyrd.generators.kenning import (
-        _load_canonical_decompositions,
-    )
+    from wyrd.generators.kenning import _load_canonical_decompositions
 
     name_obj = Name("Bridgewater")
-    from wyrd.generators.kenning import _load_meanings
-
     meaning_db, _ = _load_meanings()
     name_obj.find_meaning(meaning_db, reduce=False)
     per_word = [name_obj.words[w] for w in ["Bridgewater"]]
@@ -335,10 +331,7 @@ def test_explain_falls_back_when_canonical_signature_no_match(monkeypatch):
 def test_explain_canonical_surfaces_in_envelope(client, monkeypatch):
     """The API envelope carries the canonical + canonical_source fields
     so the SPA can render the canonical reading distinctly."""
-    from wyrd.generators.kenning import (
-        _load_canonical_decompositions,
-        _load_meanings,
-    )
+    from wyrd.generators.kenning import _load_canonical_decompositions
 
     meaning_db, _ = _load_meanings()
     name_obj = Name("Bridgewater")
@@ -395,15 +388,17 @@ def test_many_words_do_not_multiply_the_work():
     assert len(rs) == 25
 
 
-def test_canonical_outside_the_best_readings_still_leads(monkeypatch):
-    """The stored scholar reading leads even when it ranks below the best 25,
-    and the list stays at 25."""
+@pytest.mark.parametrize("place", [3, -1])
+def test_canonical_leads_once_wherever_it_ranks(monkeypatch, place):
+    """The stored scholar reading leads, whether it is among the best 25 or
+    below them, and is not listed a second time."""
     per_word = _splits_of("Saint Mary")
     ranked = [words for _, words in _best_readings(per_word, 10**6)]
     assert len(ranked) > 25
+    pick = ranked.pop(place)
     monkeypatch.setattr(
         "wyrd.generators.kenning.generators.kenning_explain.find_canonical_words",
-        lambda *args: ranked[-1],
+        lambda *args: pick,
     )
     monkeypatch.setattr(
         "wyrd.generators.kenning.generators.kenning_explain._load_canonical_decompositions",
@@ -411,6 +406,9 @@ def test_canonical_outside_the_best_readings_still_leads(monkeypatch):
     )
     rs = KenningExplain().generate_all({"name": "Saint Mary"}, 0)
     assert [r.canonical for r in rs] == [True] + [False] * 24
+    db = _load_meanings()[0]
+    expected = [_build_decomposition_result("Saint Mary", w, db) for w in [pick, *ranked[:24]]]
+    assert [r.components for r in rs] == [r.components for r in expected]
 
 
 def test_canonical_outside_the_populators_cap_is_still_marked(monkeypatch):
@@ -437,6 +435,14 @@ def test_overlong_name_is_a_400(client, generator):
     resp = client.post(f"/api/{generator}", json={"name": "a" * (_MAX_NAME_LENGTH + 1)})
     assert resp.status_code == 400
     assert "too long" in resp.get_json()["detail"]
+
+
+def test_name_limit_counts_collapsed_whitespace():
+    at_limit = "a " * (_MAX_NAME_LENGTH // 2 - 1) + "aa"
+    assert len(at_limit) == _MAX_NAME_LENGTH
+    assert _required_name({"name": at_limit.replace(" ", " \t ")}) == at_limit
+    with pytest.raises(ValueError, match="too long"):
+        _required_name({"name": at_limit + "a"})
 
 
 def test_longest_real_name_is_accepted(client):
