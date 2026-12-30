@@ -4674,6 +4674,7 @@ def test_rewind_handles_multi_word_input(fresh_db: Path) -> None:
         # Two-word input: 'whit ham' decomposes to 4 morphemes
         # total (2 per word? actually 1 per word here).
         result = rewind_name("whit ham", db, meaning_db)
+        assert rewind_name("whit\tham", db, meaning_db) == result
 
     # Both words should be in the decomposition + per-era morpheme list.
     assert "whit" in result.decomposition.lower()
