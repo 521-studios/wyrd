@@ -22,7 +22,7 @@ from wyrd.generators.kenning.paths import LEXICON_DB_DEFAULT_DISPLAY
 )
 @click.option("--apply", "apply_changes", is_flag=True, help="Write surface_ordinal.")
 def lexicon_derive_surface_order(db_path: Path, apply_changes: bool) -> None:
-    """Derive the order each breakdown's elements have in the modern name.
+    """Derive element order for two-element breakdowns of one-word names.
 
     Runs inside ``lexicon enrich``; run ``lexicon decompose --apply`` afterwards
     so scholar picks see the new order.

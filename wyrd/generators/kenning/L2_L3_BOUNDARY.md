@@ -178,7 +178,7 @@ Listed in `run_full_enrichment` execution order:
 | `apply-tag-additions` | INSERT OR IGNOREs `etymon_tag` rows from the LLM tag backfill (`data/mining/_tags.jsonl`, gemma4:26b → controlled vocab) | `llm-tags-v1` | ✅ wyrd-xz3g |
 | `flatten-merge-chains` | re-points `merged_into_id` to its terminal winner (collapses curated multi-hop chains, D22); conditional — runs only when a curation slot ran | n/a (normalization) | ✅ wyrd-lpxq |
 | `cluster-cognates` | `cognate_id`, `cognate_method` | `cluster-cognates-v2` | ✅ wyrd-hidb |
-| `derive-surface-order` | `toponym_etymology_element.surface_ordinal` (element order in the modern name; `ordinal` keeps the scholar's) | hardcoded rules | ✅ wyrd-z3me |
+| `derive-surface-order` | `toponym_etymology_element.surface_ordinal` (element order in the modern name; `ordinal` keeps the scholar's); recounts `reflex.productivity` | hardcoded rules | ✅ wyrd-z3me |
 | `decompose` | (`toponym_decomposition` table) | matcher rules | ✅ wyrd-hidb |
 | `classify-stratum` | `stratum` | hardcoded heuristics | ✅ wyrd-hidb |
 | `derive-english-shaped` | `english_shaped` | hardcoded rules | ✅ wyrd-hidb |

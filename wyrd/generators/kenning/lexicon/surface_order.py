@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from collections.abc import Collection
 from itertools import groupby
+from os.path import commonprefix
 
 from wyrd.generators.kenning.lexicon.db import LexiconDB
 from wyrd.generators.kenning.lexicon.genitive_priors import fold_surface
@@ -28,14 +29,7 @@ _MIN_REST = 2
 
 def _prefix_length(name: str, spellings: Collection[str]) -> int:
     """Longest run a spelling shares with the start of ``name``; 0 if too short to count."""
-    best = 0
-    for spelling in spellings:
-        shared = 0
-        for a, b in zip(spelling, name[:-_MIN_REST], strict=False):
-            if a != b:
-                break
-            shared += 1
-        best = max(best, shared)
+    best = max((len(commonprefix([s, name[:-_MIN_REST]])) for s in spellings), default=0)
     return best if best >= _MIN_PREFIX else 0
 
 

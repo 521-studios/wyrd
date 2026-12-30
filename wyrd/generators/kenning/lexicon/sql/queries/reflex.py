@@ -68,12 +68,10 @@ ELEMENT_SLOTS = f"""
             tee.etymon_id,
             te.source_id,
             tee.surface_ordinal,
-            COALESCE(
-                tee.surface_ordinal,
-                ROW_NUMBER() OVER (
-                    PARTITION BY tee.toponym_etymology_id ORDER BY tee.ordinal
-                ) - 1
-            ) AS slot,
+            ROW_NUMBER() OVER (
+                PARTITION BY tee.toponym_etymology_id
+                ORDER BY COALESCE(tee.surface_ordinal, tee.ordinal)
+            ) - 1 AS slot,
             COUNT(*) OVER (PARTITION BY tee.toponym_etymology_id) AS element_count
         FROM toponym_etymology_element AS tee
         JOIN toponym_etymology AS te ON te.id = tee.toponym_etymology_id
@@ -90,7 +88,7 @@ ELEMENT_SLOTS = f"""
 # reflex's etymons AT a matching position. Position match: the
 # element's position is derived from (slot, element_count) — first
 # = 'pre', last = 'post', middle = 'inner'; single-element toponyms
-# count as 'pre' (matches _position_label in empirical_priors).
+# count as 'pre'.
 #
 # Returns (reflex_id, distinct_toponym_count) for every reflex that
 # has at least one matching toponym. Reflexes with no observed

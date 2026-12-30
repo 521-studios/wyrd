@@ -1567,7 +1567,6 @@ def run_full_enrichment(
             order.append("project-descent")
         cognate_result = cluster_cognates(db, apply=apply)
         order.append("cluster-cognates")
-        # wyrd-z3me: reads the cognate clusters; decompose's scholar picks read it.
         surface_order_result = derive_surface_order(db, apply=apply)
         order.append("derive-surface-order")
         decompose_result = decompose_all(db, apply=apply)
