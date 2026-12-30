@@ -24,10 +24,9 @@ Phase 1 ships:
 - ``pick_canonical_decomposition`` rules (a) and (b).
 - CLI: ``wyrd kenning lexicon decompose``.
 
-Phase 3 (this module's ``decompose_with_canonical`` helper) wires the
-canonical pick into ``rebuild-proportions`` and ``unaccounted`` at the
-consumer side. KenningExplain (Lambda / SPA path) has no DB access and
-remains heuristic-only until a future bundle-side projection lands.
+Phase 3 (this module's ``decompose_with_canonical`` helper) wires
+scholar picks into ``rebuild-proportions`` and ``unaccounted`` at the
+consumer side.
 """
 
 from __future__ import annotations
@@ -42,7 +41,8 @@ from wyrd.generators.kenning.lexicon import _LANG_CODE_TO_JSON_FIELD
 
 from .connective import is_connective
 from .meaning import Meaning, load_meanings
-from .name import Name
+from .name import Name, _trie_for
+from .word import Word
 
 if TYPE_CHECKING:
     from wyrd.generators.kenning.lexicon import LexiconDB
@@ -58,10 +58,17 @@ _logger = logging.getLogger(__name__)
 # cap protects against bulk-`--apply` runs against the live DB
 # producing pathologically-large rows for a few outlier names.
 #
-# 256 is generous for real toponyms (most have 1-2 words with 1-5
-# decompositions each); when a single name overflows the cap, only
-# the first 256 combos persist and a warning surfaces on the logger.
-_MAX_CROSS_PRODUCT_COMBOS: int = 256
+# Many real toponyms overflow it, so the per-word options are ranked
+# best-first before trimming: the cap drops the over-split readings.
+# 64 is ample once ranked: every scholar match in the 2026-12 lexicon sits
+# in its name's best 8.
+_MAX_CROSS_PRODUCT_COMBOS: int = 64
+
+# Only scholar picks override the matcher when a consumer counts usages. The
+# automatic picks (unique-zero, tiebreaker) restate the matcher's own score
+# without its culture and genitive tiebreaks, so honouring them can only lose
+# the better sense or split. They still mark the explainer's lead reading.
+SCHOLAR_SOURCES = frozenset({"scholar", "scholar-disagreement"})
 
 
 # --- decomposition signature ----------------------------------------------
@@ -69,8 +76,7 @@ _MAX_CROSS_PRODUCT_COMBOS: int = 256
 # A decomposition is a list of ``Meaning | str`` items in slot order. The
 # signature must be stable: the same shape produces the same hash across
 # processes / Python versions. Items hash on:
-#   - Meaning -> ("morpheme", usage)  — usage includes the dash markers
-#     ("Bridg-", "-ford", "-ham-") that pin location.
+#   - Meaning -> ("morpheme", usage)
 #   - str     -> ("unaccounted", chars)
 #
 # The list ordering is the slot ordering — two decompositions with the
@@ -121,6 +127,18 @@ def _morpheme_count_from(payload: list) -> int:
 # --- populator ------------------------------------------------------------
 
 
+def find_all_splits(name: Name, word_db: dict) -> None:
+    """Populate ``name.words`` with every distinct split (``reduce=False``).
+
+    The populator and everything that looks for a stored pick must go
+    through here so both sides search the same candidates. Signatures key on
+    usages, so homographs would only repeat a split: with them in the trie the
+    repeats fill the matcher's and the cross-product's caps before the best
+    split is reached (``bal+ly+money`` stored, ``bally+money`` never seen).
+    """
+    name.find_meaning(word_db, reduce=False, trie=_trie_for(word_db, one_per_usage=True))
+
+
 def compute_decompositions(
     db: LexiconDB,
     toponym_id: int,
@@ -138,7 +156,7 @@ def compute_decompositions(
     Returns the ids of the rows touched, in matcher emit order.
     """
     name = Name(modern_name)
-    name.find_meaning(word_db, reduce=False)
+    find_all_splits(name, word_db)
     # The matcher splits on whitespace and decomposes per word; a multi-
     # word toponym ("Saint Mary Bourne") has multiple words each with
     # multiple decompositions. We treat the cross-product of per-word
@@ -202,7 +220,7 @@ def _cross_product_decompositions(name: Name) -> list[list]:
     missing later words' contributions — those would persist as
     'complete' decompositions with bogus zero-unaccounted scores.
 
-    Truncation is deterministic (first K options per word kept, where
+    Truncation is deterministic (best K options per word kept, where
     K is sized so the product stays under the cap) and warns via the
     module logger. Re-runs against the same input produce identical
     row sets.
@@ -226,17 +244,26 @@ def _cross_product_decompositions(name: Name) -> list[list]:
     return combos
 
 
+def _option_rank(option: list | Word) -> tuple[int, int]:
+    """The matcher's canonical score for one per-word option: unaccounted
+    characters, then morpheme count. Lower is better."""
+    slots = option.word if isinstance(option, Word) else option
+    fragments = [slot for slot in slots if isinstance(slot, str)]
+    return sum(map(len, fragments)), len(slots) - len(fragments)
+
+
 def _cap_per_word_options(
-    per_word_lists: list[list[list]],
+    per_word_lists: list[list],
     toponym_name: str,
-) -> list[list[list]]:
+) -> list[list]:
     """Cap each per-word option list so the cross-product stays under
     ``_MAX_CROSS_PRODUCT_COMBOS``. Truncates the longest per-word
     lists first (greedy) until the projected product fits.
 
     All emitted combos remain full-length: each word still contributes
     one option per combo, just drawn from a smaller pool. Deterministic
-    (keeps the first K options of each list, no sampling).
+    (keeps the best K options of each list by :func:`_option_rank`, matcher
+    order breaking ties). A product under the cap is returned untouched.
     """
     if not per_word_lists:
         return per_word_lists
@@ -249,7 +276,7 @@ def _cap_per_word_options(
     # Trim the longest list down by one option at a time until the
     # projected product fits. Stable: order of equal-length lists
     # respects input order so re-runs produce identical truncations.
-    capped = [list(pw) for pw in per_word_lists]
+    capped = [sorted(pw, key=_option_rank) for pw in per_word_lists]
     while projected > _MAX_CROSS_PRODUCT_COMBOS:
         # Find the longest list with >1 option (can't trim singleton
         # lists without dropping a word entirely).
@@ -259,7 +286,7 @@ def _cap_per_word_options(
         )
         if len(capped[idx]) <= 1:
             break  # everything is singleton; can't trim further
-        # Drop the last option from this list. Re-project.
+        # Drop the worst option from this list. Re-project.
         capped[idx].pop()
         projected = 1
         for per_word in capped:
@@ -733,13 +760,13 @@ def decompose_all(
 # --- Phase 3 consumer integration -----------------------------------------
 #
 # Phase 1 stored every plausible decomposition + tagged a canonical pick;
-# Phase 2 refactored the picker. Phase 3 wires the pick into the matcher
-# consumers (``rebuild-proportions`` and ``unaccounted``) so their
-# proportion / gap counts honour the canonical breakdown instead of the
-# matcher's per-name reduce=True heuristic.
+# Phase 2 refactored the picker. Phase 3 wires scholar picks into the
+# matcher consumers (``rebuild-proportions`` and ``unaccounted``) so their
+# proportion / gap counts honour them over the matcher's per-name
+# reduce=True heuristic.
 #
 # The integration is OPT-IN at the CLI layer: callers pass an optional
-# LexiconDB; consumers narrow each matched ``Name`` to the canonical
+# LexiconDB; consumers narrow each matched ``Name`` to the scholar pick's
 # cross-product cell when one exists, and fall back to the heuristic
 # pick otherwise.
 
@@ -819,8 +846,8 @@ def apply_canonical_to_name(name: Name, canonical_signature: str) -> bool:
     """Narrow ``name.words`` to the cross-product cell whose payload
     signature matches ``canonical_signature``.
 
-    Caller must invoke ``name.find_meaning(word_db, reduce=False)``
-    first so all alternates are populated. Iterates the cross-product
+    Caller must invoke :func:`find_all_splits` first so all alternates
+    are populated. Iterates the cross-product
     of per-word options, computes each cell's payload signature, and
     on first match replaces every ``name.words[word]`` list with a
     singleton holding the chosen Word.
@@ -828,12 +855,8 @@ def apply_canonical_to_name(name: Name, canonical_signature: str) -> bool:
     Per-word option lists are capped via ``_cap_per_word_options`` so
     the search space matches the populator's. Without this symmetry,
     ``compute_decompositions`` would emit signatures over a capped
-    cross-product while ``apply`` iterates the uncapped one — fine
-    when the canonical is in the kept first-K options of every word
-    (the common case), but a determinism crack when truncation order
-    shifts between populate and apply runs (e.g. trie cache rebuild
-    on a fresh process). Capping here keeps both sides on the same
-    K-prefix per word.
+    cross-product while ``apply`` iterates the uncapped one. Capping
+    here keeps both sides on the same best-K options per word.
 
     Returns ``True`` on hit, ``False`` on miss. ``name.words`` is
     untouched on miss so the caller can fall back to the heuristic.
@@ -868,15 +891,15 @@ def decompose_with_canonical(
     connective_inventory=None,
     genitive_prior=None,
 ) -> tuple[Name, str | None]:
-    """Decompose ``name_str`` honouring the canonical pick when one exists.
+    """Decompose ``name_str`` honouring its scholar pick when one exists.
 
     When ``db`` is None, falls through to ``find_meaning(reduce=True)``
     — the legacy heuristic path. With a db: looks up the canonical
-    signature for the toponym, runs ``find_meaning(reduce=False)``,
+    signature for the toponym, runs :func:`find_all_splits`,
     then narrows to the canonical cross-product cell. Falls back to
-    the heuristic when (a) no toponym row exists, (b) no canonical
-    was picked, or (c) the canonical signature doesn't match any
-    cross-product cell of the current word_db.
+    the heuristic when (a) no toponym row exists, (b) no scholar pick
+    exists (see :data:`SCHOLAR_SOURCES`), or (c) the canonical signature
+    doesn't match any cross-product cell of the current word_db.
 
     ``culture_languages`` (wyrd-pfoo) is forwarded to every heuristic
     ``find_meaning(reduce=True)`` invocation — the no-db path AND the
@@ -887,7 +910,7 @@ def decompose_with_canonical(
     likewise forwarded to every heuristic ``find_meaning(reduce=True)``
     call so the live generation path decomposes ``X·s·head`` toponyms
     via the genitive connective + homograph tiebreak. The canonical-
-    match ``find_meaning(reduce=False)`` call is untouched (D-1: the
+    match :func:`find_all_splits` call is untouched (D-1: the
     explainer-style reduce=False path stays connective-free). Both
     ``None`` (default) is bit-stable. Scholar-canonical
     picks that DO match aren't reshaped by the tiebreaker — those
@@ -898,16 +921,15 @@ def decompose_with_canonical(
     conventions.
 
     Returns ``(name, source)`` where ``source`` is the canonical
-    source string (``'scholar'`` / ``'scholar-disagreement'`` /
-    ``'unique-zero-unaccounted'``) when canonical was applied, or
-    ``None`` when the heuristic was used.
+    source string (one of :data:`SCHOLAR_SOURCES`) when canonical was
+    applied, or ``None`` when the heuristic was used.
     """
     name = Name(name_str)
     if db is not None:
         canonical = lookup_canonical_signature(db, name_str, region)
-        if canonical is not None:
+        if canonical is not None and canonical[1] in SCHOLAR_SOURCES:
             signature, source = canonical
-            name.find_meaning(word_db, reduce=False)
+            find_all_splits(name, word_db)
             if apply_canonical_to_name(name, signature):
                 return name, source
             # Canonical recorded but signature doesn't match any cell

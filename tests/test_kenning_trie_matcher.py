@@ -107,6 +107,16 @@ def test_build_trie_keeps_single_char_english_morphemes():
     assert trie.morpheme_count == 2
 
 
+def test_one_per_usage_filters_on_every_meaning():
+    """A usage whose first Meaning is phonogram-only stays when a later one
+    isn't: the filter runs before the collapse to one Meaning."""
+    db = {"y": [_egyptian_meaning("y"), _english_meaning("y")]}
+    assert build_morpheme_trie(db).morpheme_count == 2
+    trie = build_morpheme_trie(db, one_per_usage=True)
+    assert trie.morpheme_count == 1
+    assert canonical_decomposition("y", trie) == [db["y"][0]]
+
+
 def test_build_trie_keeps_multichar_phonogram_only_morphemes():
     """wyrd-m2ym (filter scope): the filter fires ONLY on single-char
     surfaces — multi-char phonogram-only morphemes (e.g. Egyptian

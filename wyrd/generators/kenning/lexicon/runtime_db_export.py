@@ -396,7 +396,7 @@ def _compute_proportions_inline(
     ``collect_canonical_decompositions``). Without it the rebuild would
     drop to heuristic-only matching, losing the canonical-pick lift
     that's the load-bearing reason ``decompose_with_canonical`` exists.
-    Names without a canonical entry fall through to the
+    Names without a scholar pick fall through to the
     ``find_meaning(reduce=True)`` heuristic path — same shape, just no
     scholar override.
 
@@ -413,7 +413,11 @@ def _compute_proportions_inline(
         proportions_from,
     )
     from wyrd.generators.kenning.runtime.connective import DEFAULT_CONNECTIVE_INVENTORY
-    from wyrd.generators.kenning.runtime.decomposition import apply_canonical_to_name
+    from wyrd.generators.kenning.runtime.decomposition import (
+        SCHOLAR_SOURCES,
+        apply_canonical_to_name,
+        find_all_splits,
+    )
     from wyrd.generators.kenning.runtime.meaning import load_meanings
     from wyrd.generators.kenning.runtime.name import Name
 
@@ -445,13 +449,13 @@ def _compute_proportions_inline(
         for name_str, _region in toponyms:
             name = Name(name_str)
             canonical = canonical_decompositions.get(name.name)
-            if canonical:
-                # Populate every alternate (reduce=False) so
+            if canonical and canonical["source"] in SCHOLAR_SOURCES:
+                # Populate every distinct split (reduce=False) so
                 # apply_canonical_to_name can pick the canonical cell
                 # from the full cross-product. Fall back to the
                 # heuristic on miss — happens when the bundle's
                 # word_db has shifted since the canonical was picked.
-                name.find_meaning(word_db, reduce=False)
+                find_all_splits(name, word_db)
                 if not apply_canonical_to_name(name, canonical["signature"]):
                     # wyrd-pfoo: the reduce=False call above already
                     # populated ``name.words`` with every parse.

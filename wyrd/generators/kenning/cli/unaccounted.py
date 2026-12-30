@@ -48,11 +48,8 @@ from wyrd.generators.kenning.runtime.name import load_names_with_regions
     default=None,
     help=(
         "wyrd-70s0: lexicon DB to read canonical decompositions from. "
-        "When set, gap counts honour the canonical pick — a fragment "
-        "appears in the gap report only if it's unaccounted under the "
-        "toponym's canonical decomposition. False-gap fragments that "
-        "the heuristic surfaced but a zero-unaccounted alternate "
-        "covered will silently disappear from the report."
+        "When set, names with a scholar pick are counted under that "
+        "breakdown; the rest use the matcher's best parse."
     ),
 )
 def unaccounted(
@@ -73,12 +70,9 @@ def unaccounted(
     candidates for new entries in meanings.json — this is the mining tool that
     surfaces what the previous deconstruction silently dropped.
 
-    With ``--db``, canonical decompositions (wyrd-08m / wyrd-70s0) drive
-    the gap counting: a fragment is reported as unaccounted only if it
-    appears in the toponym's canonical breakdown's leftovers. Names
-    without a canonical fall back to the heuristic. Operators see fewer
-    false-gap fragments at the cost of needing a recent
-    ``lexicon decompose --apply`` run.
+    With ``--db``, names with a scholar pick (wyrd-08m / wyrd-70s0) are
+    counted under that breakdown; the rest use the matcher's best parse.
+    Needs a recent ``lexicon decompose --apply`` run.
     """
     meanings_data = _load_meanings_data(meanings)
 

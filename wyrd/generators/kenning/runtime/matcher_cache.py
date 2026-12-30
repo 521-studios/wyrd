@@ -1,6 +1,6 @@
 """wyrd-04oi: pickle cache for the decomposition ``MorphemeTrie``.
 
-The decomposition path (kenning-explain / era-map / rewind) builds a
+The decomposition path (era-map / rewind) builds a
 ``MorphemeTrie`` from the full ~90k-morpheme corpus. The corpus is a build-time
 artifact, so rebuilding the trie on every cold container is wasted work: build
 it once at publish time, pickle it beside the runtime DB, and load the pickle

@@ -10,12 +10,12 @@ from wyrd.generators.kenning import (
     _MAX_DECOMPOSITIONS,
     _build_decomposition_result,
     _canonical_signature_for_words,
-    _decomposition_matcher,
     _decomposition_signature,
     _load_canonical_decompositions,
     _load_meanings,
     _required_name,
 )
+from wyrd.generators.kenning.runtime.decomposition import find_all_splits
 from wyrd.generators.kenning.runtime.name import Name
 from wyrd.registry import GenerationResult, Generator
 
@@ -73,10 +73,10 @@ class KenningExplain(Generator):
         text = _required_name(params)
         meaning_db, _ = _load_meanings()
         name_obj = Name(text)
-        # reduce=False keeps every alternative decomposition instead of
-        # collapsing to the "best" one. wyrd-04oi: reuse the pickled matcher
-        # published beside the runtime DB (cold-start: skip the trie rebuild).
-        name_obj.find_meaning(meaning_db, reduce=False, trie=_decomposition_matcher(meaning_db))
+        # Not the pickled matcher: it holds every homograph, and the repeats
+        # would crowd the canonical split out of the matcher's cap. This
+        # smaller trie also builds faster than the pickle loads.
+        find_all_splits(name_obj, meaning_db)
         per_word = [name_obj.words[word] for word in text.split()]
         if not per_word:
             return [GenerationResult(result=text, explanation="no morphemes recognized")]
@@ -93,11 +93,8 @@ class KenningExplain(Generator):
         canonical_signature = canonical_entry["signature"] if canonical_entry else None
         canonical_source = canonical_entry["source"] if canonical_entry else None
 
-        # Dedupe by structural signature: when one usage has multiple Meanings
-        # (different senses, e.g. -y as both "district" and "island"), the raw
-        # cartesian product produces N copies of the same structural break with
-        # only the Meaning identity differing. We collapse those into one
-        # result and combine senses inside _build_explanation_part.
+        # A usage's other senses (-y as both "district" and "island") are
+        # combined inside _build_explanation_part.
         seen: set[tuple] = set()
         candidates: list[tuple[int, int, int, tuple]] = []
         sig_to_words: dict[tuple, Any] = {}
