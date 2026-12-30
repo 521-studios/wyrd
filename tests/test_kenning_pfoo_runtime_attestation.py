@@ -602,7 +602,10 @@ def test_inline_canonical_miss_fallback_uses_fresh_name_for_tiebreaker(tmp_path:
     # "Penbryn" lives in the welsh corpus; a junk signature forces the
     # canonical-miss fallback path.
     canonical_decompositions = {
-        "Penbryn": {"signature": "0000000000000000000000000000000000000000"},
+        "Penbryn": {
+            "signature": "0000000000000000000000000000000000000000",
+            "source": "scholar",
+        },
     }
     # wyrd-bo01.3: the welsh corpus is now read from the DB toponym
     # table (country='Wales'), not the static welsh_place_names.json —
@@ -635,6 +638,42 @@ def test_inline_canonical_miss_fallback_uses_fresh_name_for_tiebreaker(tmp_path:
     assert welsh_attested["pen"] == ["celtic_mix"], (
         f"culture tiebreaker no-op'd in canonical-miss fallback; got {welsh_attested['pen']}"
     )
+
+
+def test_inline_proportions_ignore_automatic_picks(tmp_path: Path):
+    """wyrd-n1g7: a stored tiebreaker pick must not bypass the culture
+    tiebreaker — its signature matches, but it would pin the first homograph
+    (OE) where welsh needs the Celtic one."""
+    from wyrd.generators.kenning.lexicon.runtime_db_export import (
+        _compute_proportions_inline,
+    )
+    from wyrd.generators.kenning.runtime.decomposition import _signature_for_payload
+
+    subjects = [
+        {
+            "meaning": [gloss],
+            "modifier_tags": ["topography"],
+            "modifier_type": None,
+            "words": [{"modern_usage": "pen", lang: [form]}],
+        }
+        for gloss, lang, form in (("penny", "old_english", "penig"), ("head", "celtic_mix", "pen"))
+    ]
+    db_path = tmp_path / "lexicon.db"
+    init_schema(db_path)
+    conn = sqlite3.connect(str(db_path))
+    try:
+        conn.execute("INSERT INTO toponym (modern_name, country) VALUES ('Pen', 'Wales')")
+        conn.commit()
+    finally:
+        conn.close()
+    signature = _signature_for_payload([["morpheme", "pen"]])
+    for source, expected in (("tiebreaker", ["celtic_mix"]), ("scholar", ["old_english"])):
+        out = _compute_proportions_inline(
+            subjects,
+            {"Pen": {"signature": signature, "source": source}},
+            source_lexicon_db=db_path,
+        )
+        assert out["welsh"]["attested_languages"]["pen"] == expected, source
 
 
 def test_insert_attested_languages_deduplicates_input_lists():

@@ -56,7 +56,7 @@ __all__ = [
     default=None,
     help=(
         "wyrd-70s0: lexicon DB to read canonical decompositions from. "
-        "When set, names with a canonical pick (from `lexicon decompose "
+        "When set, names with a scholar pick (from `lexicon decompose "
         "--apply`) use that breakdown; names without one fall back to "
         "the matcher's reduce=True heuristic. Without this flag the "
         "command runs heuristic-only (legacy behaviour)."
@@ -74,8 +74,8 @@ def rebuild_proportions(
     the bundled `<culture>_place_names.json` files), deconstructs each name
     against the meaning DB, and emits a fresh proportions JSON to stdout.
 
-    With ``--db``, canonical decompositions (wyrd-08m / wyrd-70s0) drive
-    the proportion counts for toponyms with a registered canonical pick;
+    With ``--db``, scholar-attested decompositions (wyrd-08m / wyrd-70s0)
+    drive the proportion counts for toponyms that have one;
     others fall back to the matcher heuristic. This makes counts stable
     across re-runs and reflects scholarly attribution where available.
     """

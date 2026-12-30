@@ -122,7 +122,7 @@ def _decompose_corpus(
     connective_inventory=None,
     genitive_prior=None,
 ) -> tuple[list, Counter]:
-    """Decompose a corpus of Names, honouring canonical picks when a
+    """Decompose a corpus of Names, honouring scholar picks when a
     lexicon DB path is supplied.
 
     ``name_entries`` is a list of ``(Name, region)`` pairs from

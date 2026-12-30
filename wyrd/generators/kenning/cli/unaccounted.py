@@ -48,11 +48,8 @@ from wyrd.generators.kenning.runtime.name import load_names_with_regions
     default=None,
     help=(
         "wyrd-70s0: lexicon DB to read canonical decompositions from. "
-        "When set, gap counts honour the canonical pick — a fragment "
-        "appears in the gap report only if it's unaccounted under the "
-        "toponym's canonical decomposition. False-gap fragments that "
-        "the heuristic surfaced but a zero-unaccounted alternate "
-        "covered will silently disappear from the report."
+        "When set, names with a scholar pick are counted under that "
+        "breakdown; the rest use the matcher's best parse."
     ),
 )
 def unaccounted(

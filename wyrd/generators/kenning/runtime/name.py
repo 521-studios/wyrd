@@ -53,24 +53,25 @@ from .word import Word, word_position_for
 #     the bound never kicks in but memory is bounded if it ever
 #     mattered.
 _TRIE_CACHE_MAX = 4
-_trie_cache: OrderedDict[int, tuple[dict, MorphemeTrie]] = OrderedDict()
+_trie_cache: OrderedDict[int | tuple[int, str], tuple[dict, MorphemeTrie]] = OrderedDict()
 
 
-def _trie_for(word_db: dict) -> MorphemeTrie:
-    """Return a (possibly cached) MorphemeTrie for ``word_db``.
+def _trie_for(word_db: dict, *, one_per_usage: bool = False) -> MorphemeTrie:
+    """Return a (possibly cached) MorphemeTrie for ``word_db``
+    (``one_per_usage``: see :func:`build_morpheme_trie`).
 
     Memoized on id(word_db); cache value is ``(word_db, trie)`` so
     the dict stays alive (and its id stable) while in the cache.
     LRU-bounded at ``_TRIE_CACHE_MAX``; insertion past the limit
     evicts the oldest entry.
     """
-    key = id(word_db)
+    key = (id(word_db), "one_per_usage") if one_per_usage else id(word_db)
     cached = _trie_cache.get(key)
     if cached is not None:
         # LRU: most-recently-used moves to the end.
         _trie_cache.move_to_end(key)
         return cached[1]
-    trie = build_morpheme_trie(word_db)
+    trie = build_morpheme_trie(word_db, one_per_usage=one_per_usage)
     # New-key assignment on an OrderedDict already inserts at the end;
     # explicit move_to_end isn't needed.
     _trie_cache[key] = (word_db, trie)
