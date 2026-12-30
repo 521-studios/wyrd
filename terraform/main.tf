@@ -224,16 +224,10 @@ resource "aws_lambda_function" "api" {
   memory_size      = 1536
   timeout          = 15
 
-  # wyrd-ocs8: SnapStart is gated behind var.enable_snapstart (DEFAULT OFF).
-  # SnapStart cached a 1769MB snapshot per published version, and `publish = true`
-  # + staging's per-push auto-deploy cut a new version every merge — so snapshots
-  # accumulated unbounded (~300+ versions), each billing snapshot storage forever.
-  # That blew the cost budget and grew daily. With the flag off, apply_on = "None"
-  # stops new snapshots; cold start is ~3.7s on this 1769MB config (prod has no
-  # users yet — acceptable). Only flip enable_snapstart=true once version
-  # retention bounds the published-version count (keep current + prior), or the
-  # snapshot cost returns. `publish = true` stays so the `live` alias + Function
-  # URL routing is unchanged.
+  # wyrd-ocs8: SnapStart caches a snapshot per published version, and
+  # `publish = true` cuts a version per deploy. Unpruned, that cost $413 in
+  # June 2026; with deploy.yml pruning to current + prior it is ~$12/month per
+  # environment. Don't enable it without that prune step.
   publish = true
 
   snap_start {

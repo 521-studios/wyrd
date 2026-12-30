@@ -7,6 +7,9 @@
 #   bin/publish-runtime-db.sh --env staging --source /tmp/runtime.db
 #   bin/publish-runtime-db.sh --env production --source /tmp/runtime.db --dry-run
 #
+# With SnapStart on, containers restore the bundle that was current at the last
+# deploy. After publishing, run the deploy workflow for that env to serve the new one.
+#
 # Per-env conventions (overridable via --bucket / --profile):
 #   staging    → s3://521studios-staging-kenning-runtime    (profile: 521-Staging-Admin)
 #   production → s3://521studios-production-kenning-runtime (profile: 521-Production-Admin)
