@@ -23,17 +23,18 @@ from wyrd.generators.kenning.paths import LEXICON_DB_DEFAULT_DISPLAY
 def lexicon_migrate(db_path: Path) -> None:
     """Apply pending schema migrations to an existing lexicon DB.
 
-    Idempotent. Brings older DBs up to the lemma_id / inflection schema,
-    rebuilds the etymon_consensus view, then applies pending Alembic
-    migrations.
+    Idempotent. Applies pending Alembic migrations, then brings
+    pre-Alembic DBs up to the lemma_id / inflection schema and rebuilds
+    the etymon_consensus view.
     """
     with LexiconDB(db_path) as db:
-        applied = migrate_schema(db)
         stamped = db.conn.execute(
             "SELECT 1 FROM sqlite_master WHERE name = 'alembic_version'"
         ).fetchone()
     if stamped:  # an unstamped DB would replay every migration onto existing tables
         upgrade_head(db_path)
+    with LexiconDB(db_path) as db:
+        applied = migrate_schema(db)
     click.echo("Migrations:", err=True)
     for name, did in applied.items():
         click.echo(f"  {name:32} {'applied' if did else 'no-op'}", err=True)

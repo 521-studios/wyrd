@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-from alembic.command import downgrade
+from alembic.command import upgrade
 from click.testing import CliRunner
 
 from wyrd.generators.kenning.cli import cli as kenning_cli
@@ -65,6 +65,7 @@ def _slots(db: LexiconDB) -> dict[str, int]:
         ({"bradford"}, {"xyz"}, False, False),  # a whole-name spelling is only a prefix
         ({"xyz"}, {"ord", "bradfzz"}, False, False),  # a 3-letter suffix beats a 5-letter prefix
         ({"bxx"}, {"xyz"}, False, None),  # one shared letter is not a match
+        ({"xyz"}, {"radford"}, False, None),  # leaves one letter for the other element
     ],
 )
 def test_is_reversed(first, second, trust_stored, expected) -> None:
@@ -157,17 +158,28 @@ def test_enrich_chain_writes_and_reports_the_order(db: LexiconDB) -> None:
     assert "### Element order in the modern name" in format_enrichment_run(result)
 
 
-def test_migrate_command_adds_the_column_to_an_existing_lexicon(tmp_path: Path) -> None:
-    path = tmp_path / "old.db"
-    init_schema(path)
-    downgrade(alembic_config(path), "0020_select_targets_indexes")
-    columns = "SELECT name FROM pragma_table_info('toponym_etymology_element')"
-    with LexiconDB(path) as db:
-        assert "surface_ordinal" not in {r[0] for r in db.conn.execute(columns)}
+def _migrate(path: Path) -> set[str]:
     result = CliRunner().invoke(kenning_cli, ["lexicon", "migrate", "--db", str(path)])
     assert result.exit_code == 0, result.output
     with LexiconDB(path) as db:
-        assert "surface_ordinal" in {r[0] for r in db.conn.execute(columns)}
+        rows = db.conn.execute("SELECT name FROM pragma_table_info('toponym_etymology_element')")
+        return {r[0] for r in rows}
+
+
+@pytest.mark.parametrize("revision", ["0009", "0020"])
+def test_migrate_command_upgrades_an_existing_lexicon(tmp_path: Path, revision: str) -> None:
+    path = tmp_path / "old.db"
+    upgrade(alembic_config(path), revision)
+    assert "surface_ordinal" in _migrate(path)
+
+
+def test_migrate_command_leaves_an_unstamped_lexicon_to_the_old_helpers(tmp_path: Path) -> None:
+    path = tmp_path / "old.db"
+    upgrade(alembic_config(path), "0020")
+    with LexiconDB(path) as db:
+        db.conn.execute("DROP TABLE alembic_version")
+        db.commit()
+    assert "surface_ordinal" not in _migrate(path)
 
 
 def test_rerun_clears_a_stale_order(db: LexiconDB) -> None:
