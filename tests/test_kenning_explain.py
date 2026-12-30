@@ -72,6 +72,20 @@ def test_required_name_strips_valid_and_rejects_non_string():
             _required_name({"name": bad})
 
 
+@pytest.mark.parametrize("generator", ["kenning-explain", "kenning-rewind"])
+@pytest.mark.parametrize("gap", ["\t", "\n", "\u00a0", "  "])
+def test_any_internal_whitespace_reads_as_one_space(client, generator, gap):
+    """wyrd-btdn: a pasted tab, newline or nbsp raised KeyError in explain and left
+    rewind's output unrendered, because Name splits words on " " only."""
+
+    def results(name):
+        response = client.post(f"/api/{generator}", json={"name": name, "seed": 1})
+        assert response.status_code == 200
+        return response.get_json()["results"]
+
+    assert results(f"Saint{gap}Albans") == results("Saint Albans")
+
+
 def test_components_carry_structured_parts(bundle_swapper, explain_test_bundle):
     with bundle_swapper(explain_test_bundle):
         r = KenningExplain().generate_all({"name": "Bridgewater"}, 0)[0]

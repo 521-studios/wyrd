@@ -70,9 +70,8 @@ def lexicon_decompose(
     implemented. Multi-zero ties fall through with no canonical pick
     (rule (c) tiebreaker is a future enhancement). Consumer integration
     for ``rebuild-proportions`` and ``unaccounted`` lives in Phase 3a
-    (wyrd-70s0); ``KenningExplain`` (Lambda / SPA path) has no DB access
-    and remains heuristic-only until a future bundle-side projection
-    lands.
+    (wyrd-70s0); ``KenningExplain`` (Lambda / SPA path) reads the picks
+    from the bundle's ``canonical_decompositions``.
     """
     meanings_data = _load_meanings_data(meanings)
     word_db, _ = load_meanings(meanings_data)

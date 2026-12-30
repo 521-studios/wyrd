@@ -129,17 +129,14 @@ _CULTURE_TO_ERA_FAMILY: dict[str, str] = {
 
 
 def _required_name(params: dict[str, Any]) -> str:
-    """The required free-text ``name`` param, normalized to a stripped string.
+    """The required free-text ``name`` param, with whitespace runs collapsed to one space.
 
-    A non-string ``name`` (number, list, object) is treated as absent so a
-    malformed request raises ``ValueError`` ("name is required") — which the API
-    dispatcher maps to a 400 bad_params — rather than ``AttributeError`` from
-    calling ``.strip()`` on a non-string (which escapes uncaught as a 500). The
-    old ``(params.get("name") or "").strip()`` crashed on a non-string. Mirrors
-    ``app._stripped_str``; shared by the name-taking generators (explain, render,
-    creature, rewind)."""
+    A non-string ``name`` (number, list, object) is treated as absent, so it
+    raises ``ValueError``, which the API dispatcher maps to a 400 bad_params.
+    Shared by the name-taking generators (explain, render, creature, rewind)."""
     raw = params.get("name")
-    text = raw.strip() if isinstance(raw, str) else ""
+    # Name splits words on " " only, so a pasted tab, newline or nbsp must become one.
+    text = " ".join(raw.split()) if isinstance(raw, str) else ""
     if not text:
         raise ValueError("name is required")
     return text

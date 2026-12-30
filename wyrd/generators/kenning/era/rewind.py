@@ -322,7 +322,7 @@ def rewind_name(
     the caller rather than loaded inside this function so the CLI
     can reuse it across multiple rewinds without re-parsing the bundle.
     """
-    text = (name or "").strip()
+    text = " ".join((name or "").split())  # Name splits words on " " only
     if not text:
         raise ValueError("name is required")
 
