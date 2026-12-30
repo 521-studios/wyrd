@@ -255,9 +255,10 @@ def _option_rank(option: list | Word) -> tuple[int, int]:
 def _cap_per_word_options(
     per_word_lists: list[list],
     toponym_name: str,
+    max_combos: int = _MAX_CROSS_PRODUCT_COMBOS,
 ) -> list[list]:
     """Cap each per-word option list so the cross-product stays under
-    ``_MAX_CROSS_PRODUCT_COMBOS``. Truncates the longest per-word
+    ``max_combos``. Truncates the longest per-word
     lists first (greedy) until the projected product fits.
 
     All emitted combos remain full-length: each word still contributes
@@ -270,14 +271,14 @@ def _cap_per_word_options(
     projected = 1
     for per_word in per_word_lists:
         projected *= max(1, len(per_word))
-    if projected <= _MAX_CROSS_PRODUCT_COMBOS:
+    if projected <= max_combos:
         return per_word_lists
 
     # Trim the longest list down by one option at a time until the
     # projected product fits. Stable: order of equal-length lists
     # respects input order so re-runs produce identical truncations.
     capped = [sorted(pw, key=_option_rank) for pw in per_word_lists]
-    while projected > _MAX_CROSS_PRODUCT_COMBOS:
+    while projected > max_combos:
         # Find the longest list with >1 option (can't trim singleton
         # lists without dropping a word entirely).
         idx = max(
@@ -295,7 +296,7 @@ def _cap_per_word_options(
     _logger.warning(
         "Cross-product cap (%d) reached for toponym %r — capped per-word "
         "options (was %s, now %s) so all combos stay full-length.",
-        _MAX_CROSS_PRODUCT_COMBOS,
+        max_combos,
         toponym_name,
         [len(pw) for pw in per_word_lists],
         [len(pw) for pw in capped],
@@ -842,21 +843,35 @@ def lookup_canonical_signature(
     return row["decomposition_signature"], row["canonical_source"]
 
 
+def find_canonical_words(
+    name: Name, canonical_signature: str, max_combos: int = _MAX_CROSS_PRODUCT_COMBOS
+) -> tuple[Word, ...] | None:
+    """The cross-product cell of ``name.words`` whose payload signature is
+    ``canonical_signature``, one Word per word of the name, or ``None``.
+
+    Call :func:`find_all_splits` first. Per-word options are capped via
+    ``_cap_per_word_options`` so the search stays small however long the name
+    is. The default is the populator's cap, for callers on its ``word_db``. Over
+    another one (the exported bundle), ties at the cap can break differently,
+    so pass a larger ``max_combos``.
+    """
+    per_word_options = [name.words.get(w, []) for w in name.name.split(" ")]
+    if not all(per_word_options):
+        return None
+    for words in itertools.product(*_cap_per_word_options(per_word_options, name.name, max_combos)):
+        flat = [slot for word in words for slot in word.word]
+        if _signature_for_payload(_decomposition_payload(flat)) == canonical_signature:
+            return words
+    return None
+
+
 def apply_canonical_to_name(name: Name, canonical_signature: str) -> bool:
     """Narrow ``name.words`` to the cross-product cell whose payload
     signature matches ``canonical_signature``.
 
     Caller must invoke :func:`find_all_splits` first so all alternates
-    are populated. Iterates the cross-product
-    of per-word options, computes each cell's payload signature, and
-    on first match replaces every ``name.words[word]`` list with a
-    singleton holding the chosen Word.
-
-    Per-word option lists are capped via ``_cap_per_word_options`` so
-    the search space matches the populator's. Without this symmetry,
-    ``compute_decompositions`` would emit signatures over a capped
-    cross-product while ``apply`` iterates the uncapped one. Capping
-    here keeps both sides on the same best-K options per word.
+    are populated. On a :func:`find_canonical_words` hit, replaces every
+    ``name.words[word]`` list with a singleton holding the chosen Word.
 
     Returns ``True`` on hit, ``False`` on miss. ``name.words`` is
     untouched on miss so the caller can fall back to the heuristic.
@@ -864,21 +879,12 @@ def apply_canonical_to_name(name: Name, canonical_signature: str) -> bool:
     canonical was picked — re-running ``decompose --apply`` repairs
     the canonical.
     """
-    word_keys = name.name.split(" ")
-    per_word_options = [name.words.get(w, []) for w in word_keys]
-    if not all(per_word_options):
+    words = find_canonical_words(name, canonical_signature)
+    if words is None:
         return False
-    capped = _cap_per_word_options(per_word_options, name.name)
-    for combo_idx in itertools.product(*[range(len(opts)) for opts in capped]):
-        flat: list = []
-        for w_idx, opt_idx in enumerate(combo_idx):
-            flat.extend(capped[w_idx][opt_idx].word)
-        sig = _signature_for_payload(_decomposition_payload(flat))
-        if sig == canonical_signature:
-            for w_idx, opt_idx in enumerate(combo_idx):
-                name.words[word_keys[w_idx]] = [capped[w_idx][opt_idx]]
-            return True
-    return False
+    for key, word in zip(name.name.split(" "), words, strict=True):
+        name.words[key] = [word]
+    return True
 
 
 def decompose_with_canonical(
