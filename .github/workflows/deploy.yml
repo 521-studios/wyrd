@@ -152,6 +152,9 @@ jobs:
       - name: Invalidate CloudFront
         run: bin/invalidate-cloudfront.sh "${{ env.SITE_DOMAIN }}"
 
+      - name: Smoke check
+        run: bin/smoke-check.sh "${{ env.SITE_DOMAIN }}"
+
   # ── Production: manual dispatch only ──────────────────────────────────────
 
   deploy-production:
@@ -205,7 +208,9 @@ jobs:
 
       - name: Terraform apply
         working-directory: terraform
-        run: tofu apply -auto-approve -input=false -var="env=production"
+        # wyrd-6u70: without SnapStart a cold start takes 8-11s of the 15s timeout.
+        # Snapshot storage stays bounded by the prune step below.
+        run: tofu apply -auto-approve -input=false -var="env=production" -var="enable_snapstart=true"
 
       - name: Wait for SnapStart snapshot Active
         working-directory: terraform
@@ -264,3 +269,6 @@ jobs:
 
       - name: Invalidate CloudFront
         run: bin/invalidate-cloudfront.sh "${{ env.SITE_DOMAIN }}"
+
+      - name: Smoke check
+        run: bin/smoke-check.sh "${{ env.SITE_DOMAIN }}"
