@@ -55,9 +55,7 @@ def collect_canonical_decompositions(db: LexiconDB) -> dict[str, dict[str, str]]
     Multiple toponym rows sharing a ``modern_name`` (one per region)
     collapse to one canonical: a scholar pick if any row has one, then the
     lex-first ``(region, id)`` row's.
-    The Lambda has no region context at decomposition time so this
-    matches ``load_names_with_regions``'s dedup policy: deterministic,
-    same-name entries get the same canonical pick across re-runs.
+    The Lambda has no region context at decomposition time.
 
     Toponyms whose final whitespace-split token matches a known
     Anglo-Norman manorial family ('Castle Cary', 'Stoke Mandeville',

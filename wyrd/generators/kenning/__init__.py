@@ -492,8 +492,8 @@ def _load_meanings():
 
 
 def _decomposition_matcher(meaning_db: dict):
-    """wyrd-04oi: the ``MorphemeTrie`` for the decomposition path (explain /
-    era-map / rewind).
+    """wyrd-04oi: the ``MorphemeTrie`` for the decomposition path
+    (era-map / rewind).
 
     Loads the pickled matcher published beside the runtime DB when its corpus
     stamp matches the ``meaning_db`` we just loaded; otherwise builds the trie

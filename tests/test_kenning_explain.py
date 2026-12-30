@@ -233,6 +233,34 @@ def test_explain_marks_canonical_when_bundle_carries_signature(monkeypatch):
     assert rs[0].canonical is True
 
 
+def test_explain_marks_canonical_among_homographs(bundle_swapper):
+    """With homographs in the matcher, repeats of bal+ly+money fill its cap
+    before bally+money appears, so the stored pick could not be marked."""
+    from wyrd.generators.kenning.runtime.decomposition import _signature_for_payload
+
+    subjects = [
+        {
+            "meaning": [f"{usage} sense {i}"],
+            "modifier_tags": ["topography"],
+            "modifier_type": "Topographical",
+            "words": [{"modern_usage": usage, "old_english": [f"{usage}{i}"]}],
+        }
+        for usage in ("bal", "ly", "bally", "money")
+        for i in range(30)
+    ]
+    pick = _signature_for_payload([["morpheme", "bally"], ["morpheme", "money"]])
+    bundle = {
+        "subjects": subjects,
+        "canonical_decompositions": {"Ballymoney": {"signature": pick, "source": "scholar"}},
+    }
+    with bundle_swapper(bundle):
+        rs = KenningExplain().generate_all({"name": "Ballymoney"}, 0)
+    assert [r.canonical for r in rs].count(True) == 1
+    assert rs[0].canonical is True
+    # Every sense is still listed, not just the one in the trie.
+    assert "bally sense 29" in str(rs[0].components)
+
+
 def test_explain_no_canonical_when_bundle_lacks_map(monkeypatch):
     """Legacy bundles (list-shape, no canonical_decompositions field)
     should leave every reading with ``canonical=False`` and sort by

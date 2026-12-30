@@ -1733,8 +1733,13 @@ def test_decompose_with_canonical_falls_back_when_signature_stale(
 ) -> None:
     """Canonical signature recorded but no cross-product cell of the
     current word_db matches → fall through to heuristic. Source is
-    None to flag the silent drift."""
-    word_db = _word_db_for(_two_morpheme_subjects())
+    None to flag the silent drift, and the words are the plain heuristic's,
+    not a mix with the splits searched for the pick."""
+    culture = frozenset({"celtic_mix"})
+    celtic = _make_subject(
+        meaning=["valley"], words=[{"modern_usage": "ford", "celtic_mix": ["fford"]}]
+    )
+    word_db = _word_db_for([*_two_morpheme_subjects(), celtic])
     with LexiconDB(fresh_db) as db:
         _seed_source(db)
         topo_id = _insert_toponym(db, "Stratford")
@@ -1752,8 +1757,12 @@ def test_decompose_with_canonical_falls_back_when_signature_stale(
             (topo_id, "f" * 40, '[["morpheme", "fake"]]', "[]", 0, 1),
         )
         db.commit()
-        name, source = decompose_with_canonical("Stratford", word_db, db)
+        name, source = decompose_with_canonical("Stratford", word_db, db, culture_languages=culture)
     assert source is None  # fell back
+    heuristic, _ = decompose_with_canonical("Stratford", word_db, None, culture_languages=culture)
+    assert [w.word for w in name.words["Stratford"]] == [
+        w.word for w in heuristic.words["Stratford"]
+    ]
 
 
 def test_decompose_with_canonical_no_db_uses_heuristic() -> None:
@@ -2270,8 +2279,9 @@ def test_collect_canonical_decompositions_dedupes_multi_region_collision(
     assert list(out.keys()) == ["Stratford"]
 
 
+@pytest.mark.parametrize("scholar_source", ["scholar", "scholar-disagreement"])
 def test_collect_canonical_decompositions_prefers_scholar_over_region_order(
-    fresh_db: Path,
+    fresh_db: Path, scholar_source: str
 ) -> None:
     """A lex-first region's automatic pick must not hide another region's
     scholar pick: consumers only honour the scholar one."""
@@ -2279,7 +2289,7 @@ def test_collect_canonical_decompositions_prefers_scholar_over_region_order(
 
     word_db = _word_db_for(_two_morpheme_subjects())
     with LexiconDB(fresh_db) as db:
-        for region, source in (("Bedfordshire", "tiebreaker"), ("Suffolk", "scholar")):
+        for region, source in (("Bedfordshire", "tiebreaker"), ("Suffolk", scholar_source)):
             topo_id = db.conn.execute(
                 "INSERT INTO toponym (modern_name, region) VALUES ('Stratford', ?)", (region,)
             ).lastrowid
@@ -2291,7 +2301,7 @@ def test_collect_canonical_decompositions_prefers_scholar_over_region_order(
             )
         db.commit()
         out = collect_canonical_decompositions(db)
-    assert out["Stratford"]["source"] == "scholar"
+    assert out["Stratford"]["source"] == scholar_source
 
 
 def test_collect_canonical_decompositions_skips_manorial_affix_toponyms(

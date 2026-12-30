@@ -26,8 +26,7 @@ Phase 1 ships:
 
 Phase 3 (this module's ``decompose_with_canonical`` helper) wires
 scholar picks into ``rebuild-proportions`` and ``unaccounted`` at the
-consumer side. KenningExplain (Lambda / SPA path) has no DB access and
-remains heuristic-only until a future bundle-side projection lands.
+consumer side.
 """
 
 from __future__ import annotations
@@ -131,7 +130,7 @@ def _morpheme_count_from(payload: list) -> int:
 def find_all_splits(name: Name, word_db: dict) -> None:
     """Populate ``name.words`` with every distinct split (``reduce=False``).
 
-    The populator and every :func:`apply_canonical_to_name` caller must go
+    The populator and everything that looks for a stored pick must go
     through here so both sides search the same candidates. Signatures key on
     usages, so homographs would only repeat a split: with them in the trie the
     repeats fill the matcher's and the cross-product's caps before the best
