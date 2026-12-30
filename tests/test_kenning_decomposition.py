@@ -300,11 +300,11 @@ def test_compute_decompositions_records_unaccounted_fragments(fresh_db: Path) ->
     ("name", "usages", "homographs", "best"),
     [
         # Repeats: bal+ly+money exists once per homograph combination
-        # (10^3), so uncollapsed it alone overflows the cap.
-        ("Ballymoney", ["bal", "ly", "bally", "money"], 10, ["bally", "money"]),
+        # (30^3), so uncollapsed it alone overflows the matcher's cap.
+        ("Ballymoney", ["bal", "ly", "bally", "money"], 30, ["bally", "money"]),
         # Distinct splits: a/aa segmentations alone overflow the cap, and
         # the matcher emits the whole-word match after all of them.
-        ("a" * 9, ["a", "aa", "a" * 9], 1, ["a" * 9]),
+        ("a" * 10, ["a", "aa", "a" * 10], 1, ["a" * 10]),
     ],
 )
 def test_best_split_survives_the_cap_and_round_trips(
@@ -333,6 +333,48 @@ def test_best_split_survives_the_cap_and_round_trips(
     find_all_splits(resolved, word_db)
     assert apply_canonical_to_name(resolved, signature)
     assert [m.usage for m in resolved.words[name][0].word] == best
+
+
+@pytest.mark.parametrize("scholar_source", ["scholar", "scholar-disagreement"])
+def test_consumers_find_scholar_picks_among_homographs(fresh_db: Path, scholar_source: str) -> None:
+    """Both consumers must search the same collapsed splits the pick was made
+    from: with homographs in the trie, the matcher's cap drops bally+money and
+    they would silently fall back to the heuristic (wyrd-n1g7)."""
+    from wyrd.generators.kenning.lexicon.runtime_db_export import _compute_proportions_inline
+
+    # Sense 0 is OE, the rest Celtic: a scholar pick keeps sense 0, while the
+    # heuristic's culture tiebreak would land on a Celtic one.
+    subjects = [
+        _make_subject(
+            meaning=[f"{usage} sense {i}"],
+            words=[
+                {"modern_usage": usage, ("celtic_mix" if i else "old_english"): [f"{usage}{i}"]}
+            ],
+        )
+        for usage in ("bal", "ly", "bally", "money")
+        for i in range(30)
+    ]
+    word_db = _word_db_for(subjects)
+    with LexiconDB(fresh_db) as db:
+        topo_id = _insert_toponym(db, "Ballymoney")
+        populate_and_pick(db, topo_id, "Ballymoney", word_db)
+        db.conn.execute("UPDATE toponym SET country = 'Wales'")
+        db.conn.execute(
+            "UPDATE toponym_decomposition SET canonical_source = ? WHERE is_canonical = 1",
+            (scholar_source,),
+        )
+        db.commit()
+        name, source = decompose_with_canonical("Ballymoney", word_db, db)
+        signature, _ = lookup_canonical_signature(db, "Ballymoney")
+    assert source == scholar_source
+    assert [m.usage for m in name.words["Ballymoney"][0].word] == ["bally", "money"]
+
+    out = _compute_proportions_inline(
+        subjects,
+        {"Ballymoney": {"signature": signature, "source": scholar_source}},
+        source_lexicon_db=fresh_db,
+    )
+    assert out["welsh"]["attested_languages"]["bally"] == ["old_english"]
 
 
 def test_compute_decompositions_multi_word_toponym_cross_product(fresh_db: Path) -> None:
@@ -2226,6 +2268,30 @@ def test_collect_canonical_decompositions_dedupes_multi_region_collision(
         out = collect_canonical_decompositions(db)
 
     assert list(out.keys()) == ["Stratford"]
+
+
+def test_collect_canonical_decompositions_prefers_scholar_over_region_order(
+    fresh_db: Path,
+) -> None:
+    """A lex-first region's automatic pick must not hide another region's
+    scholar pick: consumers only honour the scholar one."""
+    from wyrd.generators.kenning.lexicon import collect_canonical_decompositions
+
+    word_db = _word_db_for(_two_morpheme_subjects())
+    with LexiconDB(fresh_db) as db:
+        for region, source in (("Bedfordshire", "tiebreaker"), ("Suffolk", "scholar")):
+            topo_id = db.conn.execute(
+                "INSERT INTO toponym (modern_name, region) VALUES ('Stratford', ?)", (region,)
+            ).lastrowid
+            populate_and_pick(db, topo_id, "Stratford", word_db)
+            db.conn.execute(
+                "UPDATE toponym_decomposition SET canonical_source = ? "
+                "WHERE toponym_id = ? AND is_canonical = 1",
+                (source, topo_id),
+            )
+        db.commit()
+        out = collect_canonical_decompositions(db)
+    assert out["Stratford"]["source"] == "scholar"
 
 
 def test_collect_canonical_decompositions_skips_manorial_affix_toponyms(

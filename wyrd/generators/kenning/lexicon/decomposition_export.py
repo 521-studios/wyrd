@@ -53,7 +53,8 @@ def collect_canonical_decompositions(db: LexiconDB) -> dict[str, dict[str, str]]
     ``{modern_name: {"signature": sha1_hex, "source": canonical_source}}``.
 
     Multiple toponym rows sharing a ``modern_name`` (one per region)
-    collapse to the lex-first ``(region, id)`` ordered row's canonical.
+    collapse to one canonical: a scholar pick if any row has one, then the
+    lex-first ``(region, id)`` row's.
     The Lambda has no region context at decomposition time so this
     matches ``load_names_with_regions``'s dedup policy: deterministic,
     same-name entries get the same canonical pick across re-runs.
@@ -91,6 +92,7 @@ def collect_canonical_decompositions(db: LexiconDB) -> dict[str, dict[str, str]]
           JOIN toponym_decomposition td ON td.toponym_id = t.id
          WHERE td.is_canonical = 1
          ORDER BY t.modern_name,
+                  td.canonical_source LIKE 'scholar%' DESC,
                   COALESCE(t.region, ''),
                   t.id,
                   td.id
@@ -101,7 +103,7 @@ def collect_canonical_decompositions(db: LexiconDB) -> dict[str, dict[str, str]]
         name = row["modern_name"]
         if name in out:
             # Same-name multi-region collisions collapse to the
-            # lex-first row's canonical; later rows skipped.
+            # first row's canonical; later rows skipped.
             continue
         tokens = name.split()
         if len(tokens) >= 2 and tokens[-1] in manorial_tokens:

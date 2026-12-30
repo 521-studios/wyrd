@@ -24,8 +24,8 @@ Phase 1 ships:
 - ``pick_canonical_decomposition`` rules (a) and (b).
 - CLI: ``wyrd kenning lexicon decompose``.
 
-Phase 3 (this module's ``decompose_with_canonical`` helper) wires the
-canonical pick into ``rebuild-proportions`` and ``unaccounted`` at the
+Phase 3 (this module's ``decompose_with_canonical`` helper) wires
+scholar picks into ``rebuild-proportions`` and ``unaccounted`` at the
 consumer side. KenningExplain (Lambda / SPA path) has no DB access and
 remains heuristic-only until a future bundle-side projection lands.
 """
@@ -59,9 +59,8 @@ _logger = logging.getLogger(__name__)
 # cap protects against bulk-`--apply` runs against the live DB
 # producing pathologically-large rows for a few outlier names.
 #
-# Real toponyms do overflow it (about one word in six against the
-# committed seed), so the per-word options are ranked best-first before
-# trimming: what the cap drops is over-split readings, never the best one.
+# Many real toponyms overflow it, so the per-word options are ranked
+# best-first before trimming: the cap drops the over-split readings.
 # 64 is ample once ranked: every scholar match in the 2026-12 lexicon sits
 # in its name's best 8.
 _MAX_CROSS_PRODUCT_COMBOS: int = 64
@@ -78,8 +77,7 @@ SCHOLAR_SOURCES = frozenset({"scholar", "scholar-disagreement"})
 # A decomposition is a list of ``Meaning | str`` items in slot order. The
 # signature must be stable: the same shape produces the same hash across
 # processes / Python versions. Items hash on:
-#   - Meaning -> ("morpheme", usage)  — usage includes the dash markers
-#     ("Bridg-", "-ford", "-ham-") that pin location.
+#   - Meaning -> ("morpheme", usage)
 #   - str     -> ("unaccounted", chars)
 #
 # The list ordering is the slot ordering — two decompositions with the
@@ -266,7 +264,7 @@ def _cap_per_word_options(
     All emitted combos remain full-length: each word still contributes
     one option per combo, just drawn from a smaller pool. Deterministic
     (keeps the best K options of each list by :func:`_option_rank`, matcher
-    order breaking ties). Lists under the cap keep their matcher order.
+    order breaking ties). A product under the cap is returned untouched.
     """
     if not per_word_lists:
         return per_word_lists
@@ -763,13 +761,13 @@ def decompose_all(
 # --- Phase 3 consumer integration -----------------------------------------
 #
 # Phase 1 stored every plausible decomposition + tagged a canonical pick;
-# Phase 2 refactored the picker. Phase 3 wires the pick into the matcher
-# consumers (``rebuild-proportions`` and ``unaccounted``) so their
-# proportion / gap counts honour the canonical breakdown instead of the
-# matcher's per-name reduce=True heuristic.
+# Phase 2 refactored the picker. Phase 3 wires scholar picks into the
+# matcher consumers (``rebuild-proportions`` and ``unaccounted``) so their
+# proportion / gap counts honour them over the matcher's per-name
+# reduce=True heuristic.
 #
 # The integration is OPT-IN at the CLI layer: callers pass an optional
-# LexiconDB; consumers narrow each matched ``Name`` to the canonical
+# LexiconDB; consumers narrow each matched ``Name`` to the scholar pick's
 # cross-product cell when one exists, and fall back to the heuristic
 # pick otherwise.
 
