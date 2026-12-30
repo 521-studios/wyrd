@@ -156,7 +156,9 @@ def _is_phonogram_only_collision(meanings: list[Any]) -> bool:
     return True
 
 
-def build_morpheme_trie(meaning_db: dict[str, list[Any]]) -> MorphemeTrie:
+def build_morpheme_trie(
+    meaning_db: dict[str, list[Any]], *, one_per_usage: bool = False
+) -> MorphemeTrie:
     """Build a MorphemeTrie from a meaning_db (the runtime's
     ``dict[usage, list[Meaning]]`` index). Each Meaning's surface form
     is the dash-stripped lowercased usage; multiple Meanings sharing
@@ -171,6 +173,11 @@ def build_morpheme_trie(meaning_db: dict[str, list[Any]]) -> MorphemeTrie:
     skipped (wyrd-m2ym) — see ``_is_phonogram_only_collision`` for the
     exact filter. Single-char English suffixes like ``-y`` survive
     because their Meaning carries an English-family source.
+
+    ``one_per_usage`` attaches only the first Meaning of each usage, so
+    ``all_decompositions`` emits each split once instead of once per
+    homograph combination. For callers that identify a split by its
+    usages; the filters above still see every Meaning.
 
     Determinism: iteration order of ``meaning_db.items()`` is
     preserved through to the order of terminals at each accepting
@@ -198,9 +205,9 @@ def build_morpheme_trie(meaning_db: dict[str, list[Any]]) -> MorphemeTrie:
             node = node.children.setdefault(ch, _TrieNode())
         # Attach every Meaning sharing this surface — generation paths
         # (sense disambiguation) downstream pick by tag/score.
-        for m in meanings:
-            node.terminals.append(m)
-        trie.morpheme_count += len(meanings)
+        attached = meanings[:1] if one_per_usage else meanings
+        node.terminals.extend(attached)
+        trie.morpheme_count += len(attached)
     return trie
 
 

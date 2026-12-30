@@ -43,6 +43,7 @@ from wyrd.generators.kenning.runtime.decomposition import (
     compute_decompositions,
     decompose_all,
     decompose_with_canonical,
+    find_all_splits,
     lookup_canonical_signature,
     pick_canonical_decomposition,
     populate_and_pick,
@@ -293,6 +294,87 @@ def test_compute_decompositions_records_unaccounted_fragments(fresh_db: Path) ->
         parsed = json.loads(row["unaccounted_fragments"])
         assert isinstance(parsed, list)
         assert len(parsed) == row["unaccounted_count"]
+
+
+@pytest.mark.parametrize(
+    ("name", "usages", "homographs", "best"),
+    [
+        # Repeats: bal+ly+money exists once per homograph combination
+        # (30^3), so uncollapsed it alone overflows the matcher's cap.
+        ("Ballymoney", ["bal", "ly", "bally", "money"], 30, ["bally", "money"]),
+        # Distinct splits: a/aa segmentations alone overflow the cap, and
+        # the matcher emits the whole-word match after all of them.
+        ("a" * 10, ["a", "aa", "a" * 10], 1, ["a" * 10]),
+    ],
+)
+def test_best_split_survives_the_cap_and_round_trips(
+    fresh_db: Path, name: str, usages: list[str], homographs: int, best: list[str]
+) -> None:
+    """The fewest-morphemes split is stored, picked, and found again by the
+    consumer however many candidates compete for the cap (wyrd-n1g7)."""
+    word_db = _word_db_for(
+        [
+            _make_subject(
+                meaning=[f"{usage} sense {i}"],
+                words=[{"modern_usage": usage, "old_english": [f"{usage}{i}"]}],
+            )
+            for usage in usages
+            for i in range(homographs)
+        ]
+    )
+    with LexiconDB(fresh_db) as db:
+        topo_id = _insert_toponym(db, name)
+        populate_and_pick(db, topo_id, name, word_db)
+        canonical = lookup_canonical_signature(db, name)
+    assert canonical is not None
+    signature, source = canonical
+    assert source == "tiebreaker"
+    resolved = Name(name)
+    find_all_splits(resolved, word_db)
+    assert apply_canonical_to_name(resolved, signature)
+    assert [m.usage for m in resolved.words[name][0].word] == best
+
+
+@pytest.mark.parametrize("scholar_source", ["scholar", "scholar-disagreement"])
+def test_consumers_find_scholar_picks_among_homographs(fresh_db: Path, scholar_source: str) -> None:
+    """Both consumers must search the same collapsed splits the pick was made
+    from: with homographs in the trie, the matcher's cap drops bally+money and
+    they would silently fall back to the heuristic (wyrd-n1g7)."""
+    from wyrd.generators.kenning.lexicon.runtime_db_export import _compute_proportions_inline
+
+    # Sense 0 is OE, the rest Celtic: a scholar pick keeps sense 0, while the
+    # heuristic's culture tiebreak would land on a Celtic one.
+    subjects = [
+        _make_subject(
+            meaning=[f"{usage} sense {i}"],
+            words=[
+                {"modern_usage": usage, ("celtic_mix" if i else "old_english"): [f"{usage}{i}"]}
+            ],
+        )
+        for usage in ("bal", "ly", "bally", "money")
+        for i in range(30)
+    ]
+    word_db = _word_db_for(subjects)
+    with LexiconDB(fresh_db) as db:
+        topo_id = _insert_toponym(db, "Ballymoney")
+        populate_and_pick(db, topo_id, "Ballymoney", word_db)
+        db.conn.execute("UPDATE toponym SET country = 'Wales'")
+        db.conn.execute(
+            "UPDATE toponym_decomposition SET canonical_source = ? WHERE is_canonical = 1",
+            (scholar_source,),
+        )
+        db.commit()
+        name, source = decompose_with_canonical("Ballymoney", word_db, db)
+        signature, _ = lookup_canonical_signature(db, "Ballymoney")
+    assert source == scholar_source
+    assert [m.usage for m in name.words["Ballymoney"][0].word] == ["bally", "money"]
+
+    out = _compute_proportions_inline(
+        subjects,
+        {"Ballymoney": {"signature": signature, "source": scholar_source}},
+        source_lexicon_db=fresh_db,
+    )
+    assert out["welsh"]["attested_languages"]["bally"] == ["old_english"]
 
 
 def test_compute_decompositions_multi_word_toponym_cross_product(fresh_db: Path) -> None:
@@ -918,7 +1000,7 @@ def test_cross_product_caps_pathological_combo_count(caplog) -> None:
         def __init__(self, contents: list) -> None:
             self.word = contents
 
-    # 5 options per word × 4 words = 625 combos, well past the 256 cap.
+    # 5 options per word × 4 words = 625 combos, well past the cap.
     for word_str in name.name.split(" "):
         name.words[word_str] = [_FakeWord([f"{word_str}_{i}"]) for i in range(5)]
 
@@ -980,13 +1062,13 @@ def test_cap_per_word_options_trims_longest_list_first(caplog) -> None:
 
     from wyrd.generators.kenning.runtime import decomposition
 
-    # 100 + 4 + 4 + 4 — projected 100*4*4*4 = 6400, way over cap.
+    # 100 + 2 + 2 + 2 — projected 100*2*2*2 = 800, way over cap.
     # Trimming should reduce list 0 (the 100-list) most.
     per_word_lists = [
         [[i] for i in range(100)],
-        [[i] for i in range(4)],
-        [[i] for i in range(4)],
-        [[i] for i in range(4)],
+        [[i] for i in range(2)],
+        [[i] for i in range(2)],
+        [[i] for i in range(2)],
     ]
     with caplog.at_level(logging.WARNING, logger="wyrd.generators.kenning.runtime.decomposition"):
         capped = decomposition._cap_per_word_options(per_word_lists, "test")
@@ -996,8 +1078,8 @@ def test_cap_per_word_options_trims_longest_list_first(caplog) -> None:
     assert projected <= decomposition._MAX_CROSS_PRODUCT_COMBOS
     # The 100-list should have been the most-trimmed.
     assert len(capped[0]) < len(per_word_lists[0])
-    # The 4-lists should remain untrimmed when possible (sizes still 4).
-    assert all(len(capped[i]) == 4 for i in (1, 2, 3))
+    # The 2-lists should remain untrimmed when possible (sizes still 2).
+    assert all(len(capped[i]) == 2 for i in (1, 2, 3))
 
 
 def test_cross_product_under_cap_is_unchanged() -> None:
@@ -1595,11 +1677,35 @@ def test_decompose_with_canonical_uses_canonical_when_available(
     with LexiconDB(fresh_db) as db:
         _seed_source(db)
         topo_id = _insert_toponym(db, "Stratford")
+        _insert_scholar_etymology(
+            db,
+            toponym_id=topo_id,
+            elements=[("stræt", "old-english"), ("ford", "old-english")],
+        )
         populate_and_pick(db, topo_id, "Stratford", word_db)
         db.commit()
         name, source = decompose_with_canonical("Stratford", word_db, db)
-    assert source == "unique-zero-unaccounted"
+    assert source == "scholar"
     assert len(name.words["Stratford"]) == 1
+
+
+def test_decompose_with_canonical_ignores_automatic_picks(fresh_db: Path) -> None:
+    """An automatic pick restates the matcher's score without its culture
+    tiebreak, so it must not pin the wrong homograph (wyrd-n1g7)."""
+    word_db = _word_db_for(
+        [
+            _make_subject(meaning=["penny"], words=[{"modern_usage": "pen", "old_english": ["p"]}]),
+            _make_subject(meaning=["head"], words=[{"modern_usage": "pen", "celtic_mix": ["pen"]}]),
+        ]
+    )
+    with LexiconDB(fresh_db) as db:
+        topo_id = _insert_toponym(db, "Pen")
+        assert populate_and_pick(db, topo_id, "Pen", word_db)["canonical_count"] == 1
+        name, source = decompose_with_canonical(
+            "Pen", word_db, db, culture_languages=frozenset({"celtic_mix"})
+        )
+    assert source is None
+    assert [w.word[0].primary_language() for w in name.words["Pen"]] == ["celtic_mix"]
 
 
 def test_decompose_with_canonical_falls_back_when_no_canonical(
@@ -1627,8 +1733,13 @@ def test_decompose_with_canonical_falls_back_when_signature_stale(
 ) -> None:
     """Canonical signature recorded but no cross-product cell of the
     current word_db matches → fall through to heuristic. Source is
-    None to flag the silent drift."""
-    word_db = _word_db_for(_two_morpheme_subjects())
+    None to flag the silent drift, and the words are the plain heuristic's,
+    not a mix with the splits searched for the pick."""
+    culture = frozenset({"celtic_mix"})
+    celtic = _make_subject(
+        meaning=["valley"], words=[{"modern_usage": "ford", "celtic_mix": ["fford"]}]
+    )
+    word_db = _word_db_for([*_two_morpheme_subjects(), celtic])
     with LexiconDB(fresh_db) as db:
         _seed_source(db)
         topo_id = _insert_toponym(db, "Stratford")
@@ -1646,8 +1757,12 @@ def test_decompose_with_canonical_falls_back_when_signature_stale(
             (topo_id, "f" * 40, '[["morpheme", "fake"]]', "[]", 0, 1),
         )
         db.commit()
-        name, source = decompose_with_canonical("Stratford", word_db, db)
+        name, source = decompose_with_canonical("Stratford", word_db, db, culture_languages=culture)
     assert source is None  # fell back
+    heuristic, _ = decompose_with_canonical("Stratford", word_db, None, culture_languages=culture)
+    assert [w.word for w in name.words["Stratford"]] == [
+        w.word for w in heuristic.words["Stratford"]
+    ]
 
 
 def test_decompose_with_canonical_no_db_uses_heuristic() -> None:
@@ -1810,7 +1925,7 @@ def test_cli_unaccounted_canonical_drops_false_gap(tmp_path: Path) -> None:
 
 
 def test_cli_rebuild_proportions_mixes_canonical_and_heuristic(tmp_path: Path) -> None:
-    """Realistic operator path: corpus has some names with canonical
+    """Realistic operator path: corpus has some names with scholar
     picks (in-DB) and some without (not yet decomposed). The summary
     line must surface both source counts so an operator can verify
     the canonical wiring is doing useful work AND see how much fell
@@ -1820,9 +1935,14 @@ def test_cli_rebuild_proportions_mixes_canonical_and_heuristic(tmp_path: Path) -
     init_schema(db_path)
     with LexiconDB(db_path) as db:
         _seed_source(db)
-        # 'Stratford' gets a canonical; 'Bridgford' is left out of the
+        # 'Stratford' gets a scholar pick; 'Bridgford' is left out of the
         # DB entirely so the consumer must fall through to heuristic.
         topo_id = _insert_toponym(db, "Stratford")
+        _insert_scholar_etymology(
+            db,
+            toponym_id=topo_id,
+            elements=[("stræt", "old-english"), ("ford", "old-english")],
+        )
         populate_and_pick(db, topo_id, "Stratford", word_db)
         db.commit()
 
@@ -1850,7 +1970,7 @@ def test_cli_rebuild_proportions_mixes_canonical_and_heuristic(tmp_path: Path) -
     # branch covering canonical_hits["heuristic"] += 1 fires.
     assert "canonical[" in result.stderr
     assert "heuristic=1" in result.stderr
-    assert "unique-zero-unaccounted=1" in result.stderr
+    assert "scholar=1" in result.stderr
 
 
 # --- wyrd-8m87: region plumbing through CLI consumers ------------------
@@ -1933,6 +2053,11 @@ def test_cli_rebuild_proportions_region_picks_right_canonical(
             ("Stratford", "Suffolk"),
         )
         topo_b = cur2.lastrowid
+        _insert_scholar_etymology(
+            db,
+            toponym_id=topo_a,
+            elements=[("stræt", "old-english"), ("ford", "old-english")],
+        )
         populate_and_pick(db, topo_a, "Stratford", word_db)
         populate_and_pick(db, topo_b, "Stratford", word_db)
         db.commit()
@@ -1960,7 +2085,7 @@ def test_cli_rebuild_proportions_region_picks_right_canonical(
     )
     assert result.exit_code == 0, result.output
     # Canonical applied — the region-tightened lookup found a hit.
-    assert "unique-zero-unaccounted=1" in result.stderr
+    assert "scholar=1" in result.stderr
 
 
 def test_cli_unaccounted_handles_legacy_null_region_db(tmp_path: Path) -> None:
@@ -1979,6 +2104,11 @@ def test_cli_unaccounted_handles_legacy_null_region_db(tmp_path: Path) -> None:
             ("Stratford",),
         )
         topo_id = cur.lastrowid
+        _insert_scholar_etymology(
+            db,
+            toponym_id=topo_id,
+            elements=[("stræt", "old-english"), ("ford", "old-english")],
+        )
         populate_and_pick(db, topo_id, "Stratford", word_db)
         db.commit()
 
@@ -2006,7 +2136,7 @@ def test_cli_unaccounted_handles_legacy_null_region_db(tmp_path: Path) -> None:
     # Canonical fired (zero-unaccounted) → no fragments in the gap report.
     assert json.loads(result.stdout) == []
     # Stderr proves we hit canonical, not heuristic.
-    assert "unique-zero-unaccounted=1" in result.stderr
+    assert "scholar=1" in result.stderr
 
 
 def test_load_names_with_regions_handles_empty_input() -> None:
@@ -2147,6 +2277,31 @@ def test_collect_canonical_decompositions_dedupes_multi_region_collision(
         out = collect_canonical_decompositions(db)
 
     assert list(out.keys()) == ["Stratford"]
+
+
+@pytest.mark.parametrize("scholar_source", ["scholar", "scholar-disagreement"])
+def test_collect_canonical_decompositions_prefers_scholar_over_region_order(
+    fresh_db: Path, scholar_source: str
+) -> None:
+    """A lex-first region's automatic pick must not hide another region's
+    scholar pick: consumers only honour the scholar one."""
+    from wyrd.generators.kenning.lexicon import collect_canonical_decompositions
+
+    word_db = _word_db_for(_two_morpheme_subjects())
+    with LexiconDB(fresh_db) as db:
+        for region, source in (("Bedfordshire", "tiebreaker"), ("Suffolk", scholar_source)):
+            topo_id = db.conn.execute(
+                "INSERT INTO toponym (modern_name, region) VALUES ('Stratford', ?)", (region,)
+            ).lastrowid
+            populate_and_pick(db, topo_id, "Stratford", word_db)
+            db.conn.execute(
+                "UPDATE toponym_decomposition SET canonical_source = ? "
+                "WHERE toponym_id = ? AND is_canonical = 1",
+                (source, topo_id),
+            )
+        db.commit()
+        out = collect_canonical_decompositions(db)
+    assert out["Stratford"]["source"] == scholar_source
 
 
 def test_collect_canonical_decompositions_skips_manorial_affix_toponyms(
