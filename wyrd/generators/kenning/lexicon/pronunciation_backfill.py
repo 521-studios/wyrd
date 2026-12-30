@@ -31,8 +31,8 @@ from wyrd.generators.kenning.registers.phonology import _VOWELS, to_ipa
 
 # LLM transcriptions occasionally leak non-IPA artifacts (an ASCII capital like
 # /troP/, a stray Greek λ in /pλym/). IPA uses lowercase ASCII + phonetic
-# extensions, never ASCII A–Z or Greek letters, so reject those rows.
-_IPA_ARTIFACT = re.compile("[A-Z\u0370-\u03ff]")
+# extensions, never ASCII A–Z or Greek letters other than β θ χ, so reject those rows.
+_IPA_ARTIFACT = re.compile("[A-Z]|(?![βθχ])[\u0370-\u03ff]")
 
 # Confidence tiers from the LLM pronunciation mining that we trust enough to
 # ship. "low" rows stay recorded in the jsonl but are not applied (operator

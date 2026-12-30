@@ -148,13 +148,18 @@ def test_collect_pronunciation_confidence_filter(tmp_path):
                 '{"language":"irish","form":"x","confidence":"high"}',  # no ipa → dropped
                 '{"language":"old-french","form":"trop","ipa":"/troP/","confidence":"high"}',  # ASCII artifact
                 '{"language":"old-french","form":"plume","ipa":"/pλym/","confidence":"high"}',  # Greek artifact
+                '{"language":"old-irish","form":"cath","ipa":"/kaθ/","confidence":"high"}',  # θ is IPA
                 "not json",  # tolerated
             ]
         ),
         encoding="utf-8",
     )
     state = collect_pronunciation(str(p))
-    assert state == {("irish", "baile"): "/bˠalʲə/", ("irish", "cnoc"): "/knɔk/"}
+    assert state == {
+        ("irish", "baile"): "/bˠalʲə/",
+        ("irish", "cnoc"): "/knɔk/",
+        ("old-irish", "cath"): "/kaθ/",
+    }
     assert collect_pronunciation(str(tmp_path / "missing.jsonl")) == {}
 
 
