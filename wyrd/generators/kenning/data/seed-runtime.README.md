@@ -1,6 +1,6 @@
 # `seed-runtime.db`
 
-A committed snapshot of the kenning L4 runtime DB at ~24MB (grows with the
+A committed snapshot of the kenning L4 runtime DB at ~26MB (grows with the
 corpus as mining campaigns enrich existing meanings, and with the
 `DEV_TOP_N_PER_CULTURE` per-culture cap — raised 200→350 in the wyrd-x5y4.5
 case-fold reseed to keep the --dev subset in its 1000–1500 meaning range;
@@ -16,10 +16,10 @@ L4 architecture).
 A subset of the production L4 DB:
 
 * **Meanings** — only the words whose `modern_usage` appears in the per-culture
-  top-N (default N=200) usage / single_usage keep-set. Roughly 1,000-1,500 rows.
-* **Fantasy morphemes** — the full set (~240 rows; the live corpus is small
+  top-N (default N=350) usage / single_usage keep-set. Roughly 1,000-1,500 rows.
+* **Fantasy morphemes** — the full set (~330 rows; the live corpus is small
   enough that subsetting doesn't help).
-* **Canonical decompositions** — the full set (~11,500 rows; the lookup is
+* **Canonical decompositions** — the full set (~35,000 rows; the lookup is
   per-toponym-name and we don't want the seed to lose coverage of common names).
 * **Proportions** — top-N by weight per culture for `usages` /
   `single_usages`; `structures` / `tag_marginal` / `tag_cooccurrence` kept in
