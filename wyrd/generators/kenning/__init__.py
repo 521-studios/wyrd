@@ -49,10 +49,6 @@ from wyrd.generators.kenning.lexicon.strata import (  # noqa: F401  (STRATA cons
     valid_strata_for_culture,
 )
 from wyrd.generators.kenning.runtime.connective import is_connective
-from wyrd.generators.kenning.runtime.decomposition import (
-    _decomposition_payload,
-    _signature_for_payload,
-)
 from wyrd.generators.kenning.runtime.meaning import (
     Meaning,
     load_canonical_decompositions,
@@ -81,6 +77,9 @@ _LEGEND = [
 # overlapping morpheme matches, and the SPA renders one item per result; cap
 # so a pathological input doesn't dump a hundred near-duplicates.
 _MAX_DECOMPOSITIONS = 25
+# The matcher's memory grows with word length: "ton" * 150 passes 3 GB. The
+# longest real place name we hold is 59 characters.
+_MAX_NAME_LENGTH = 100
 
 _ROOT_CODES = [
     ("old_english", "EN"),
@@ -133,12 +132,15 @@ def _required_name(params: dict[str, Any]) -> str:
 
     A non-string ``name`` (number, list, object) is treated as absent, so it
     raises ``ValueError``, which the API dispatcher maps to a 400 bad_params.
+    So does a name over ``_MAX_NAME_LENGTH``.
     Shared by the name-taking generators (explain, render, creature, rewind)."""
     raw = params.get("name")
     # Name splits words on " " only, so a pasted tab, newline or nbsp must become one.
     text = " ".join(raw.split()) if isinstance(raw, str) else ""
     if not text:
         raise ValueError("name is required")
+    if len(text) > _MAX_NAME_LENGTH:
+        raise ValueError(f"name is too long (limit {_MAX_NAME_LENGTH} characters)")
     return text
 
 
@@ -1680,26 +1682,6 @@ def _build_decomposition_result(
         canonical=canonical,
         canonical_source=canonical_source,
     )
-
-
-def _canonical_signature_for_words(words) -> str:
-    """Compute the SHA-1-of-JSON-payload signature used by
-    runtime/decomposition.py over a flat slot list across the words of a name.
-
-    The canonical map projected into the bundle (wyrd-h8k1) keys on
-    this signature; KenningExplain re-derives it per candidate so the
-    matching reading can be marked canonical and front-loaded.
-
-    Slot order mirrors ``decomposition._cross_product_decompositions``
-    (concat each Word.word list in word-iteration order, no filtering)
-    so populator + runtime payloads byte-match for the same parse.
-    Filtering empty-string slots here would diverge from the populator
-    and silently miss canonicals on edge-case Word.word lists.
-    """
-    flat: list = []
-    for word in words:
-        flat.extend(word.word)
-    return _signature_for_payload(_decomposition_payload(flat))
 
 
 def _bundle_era_form(meaning: Meaning, target_language: str | None) -> str:
