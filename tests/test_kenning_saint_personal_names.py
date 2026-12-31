@@ -411,3 +411,8 @@ def test_a_repeated_saint_is_not_swapped_for_an_ordinary_word() -> None:
     words = [["Thomas"], ["Saint"], ["Thomas"]]
     assert str(NewName((_WORD, _S, _N), meaning_db, words)) == "Thomas Saint Thomas"
     assert str(NewName((_WORD, _WORD, _WORD), meaning_db, words)) != "Thomas Saint Thomas"
+
+
+def test_novelty_reaches_the_saints_name(saint_generator, monkeypatch, saint_pool_calls) -> None:
+    _names(saint_generator, monkeypatch, 1, novelty=0.5)
+    assert {call["novelty"] for call in saint_pool_calls} == {0.5}
