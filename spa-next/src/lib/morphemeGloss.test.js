@@ -3,7 +3,7 @@
 // svelte components have no harness here, so pinning the gloss logic as pure
 // functions is how the Output column's gloss behavior stays tested.
 import { describe, it, expect } from 'vitest';
-import { glossFor, glossesByResults } from './morphemeGloss.js';
+import { glossFor, glossesByResults, piecesWithMore } from './morphemeGloss.js';
 
 describe('glossFor', () => {
   it('joins both senses of a homograph (distinct repeated stem) with a middot', () => {
@@ -102,5 +102,23 @@ describe('glossFor defensive input', () => {
     expect(glossFor(undefined)).toBe('');
     expect(glossFor('a personal name')).toBe('');
     expect(glossFor(42)).toBe('');
+  });
+});
+
+describe('piecesWithMore', () => {
+  const result = (...parts) => ({ components: [{ word: 'x', parts }] });
+  const kept = (...groups) => piecesWithMore(result({ meaning_groups: groups })).length === 1;
+
+  it('keeps only the pieces whose text left meanings out', () => {
+    expect(kept(['a', 'b', 'c'], ['d'])).toBe(false);
+    expect(kept(['a', 'b', 'c', 'd'])).toBe(true);
+    expect(kept(['a'], ['b'], ['c'])).toBe(true);
+  });
+
+  it('yields none for unmatched pieces, generated names and notes', () => {
+    expect(piecesWithMore(result({ type: 'unaccounted', fragment: 'x' }))).toEqual([]);
+    expect(piecesWithMore({ components: [{ usage: 'ton', meanings: ['town'] }] })).toEqual([]);
+    expect(piecesWithMore({ components: [] })).toEqual([]);
+    expect(piecesWithMore(null)).toEqual([]);
   });
 });

@@ -1587,6 +1587,19 @@ def _apply_joiner_insertion(
     return surface_str, modern_str, new_explanation, new_components
 
 
+# Explain's one-line text names this many source words per piece, and this many
+# meanings of each. The component's ``meaning_groups`` carries all of them.
+_EXPLAIN_GROUPS = 2
+_EXPLAIN_MEANINGS = 3
+
+
+def _explain_groups(siblings: list[Meaning]) -> list[list[str]]:
+    """``_meaning_groups``, or one group of the derivative pointers when a
+    piece has nothing else."""
+    primary, _ = _split_senses_for_display(_all_senses(siblings))
+    return _meaning_groups(siblings) or ([primary] if primary else [])
+
+
 def _build_explanation_part(chunk, meaning_db: dict[str, list[Meaning]]) -> str:
     if isinstance(chunk, Meaning):
         # wyrd-ywm9 + wyrd-emlb: rank siblings so the historical
@@ -1601,8 +1614,8 @@ def _build_explanation_part(chunk, meaning_db: dict[str, list[Meaning]]) -> str:
         # exists for any sibling. Pre-fix, derivative glosses
         # dominated the text explanation; post-fix they only appear
         # when there's no semantic alternative.
-        primary, _ = _split_senses_for_display(_all_senses(siblings))
-        senses = " / ".join(primary)
+        groups = _explain_groups(siblings)
+        senses = "; ".join(" / ".join(g[:_EXPLAIN_MEANINGS]) for g in groups[:_EXPLAIN_GROUPS])
         return f'{fragment} "{senses}" ({roots_str})'
     return f"[{chunk}]"
 
@@ -1629,6 +1642,7 @@ def _build_component_part(chunk, meaning_db: dict[str, list[Meaning]]) -> dict[s
             "usage": chunk.usage,
             "location": chunk.location,
             "meanings": primary,
+            "meaning_groups": _explain_groups(siblings),
             "derivative_meanings": derivative,
             "tags": tags,
             "roots": _all_roots(siblings),

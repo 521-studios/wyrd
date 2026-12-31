@@ -162,3 +162,19 @@ export function glossesByResults(results) {
     (r?.morphemes_by_word ?? []).map((word) => (word ?? []).map((morph) => glossFor(morph))),
   );
 }
+
+/** Meanings shown per source word before the rest go behind "more". */
+export const TOP_MEANINGS = 3;
+
+/**
+ * Explain pieces whose text left meanings out, for the row's "more" fold.
+ * Mirrors the cut in `_build_explanation_part`: two source words, three
+ * meanings each. Generated names' components have no `parts`, so yield none.
+ */
+export function piecesWithMore(result) {
+  return (result?.components ?? [])
+    .flatMap((word) => word?.parts ?? [])
+    .filter(
+      ({ meaning_groups: g }) => g?.length > 2 || g?.some((group) => group.length > TOP_MEANINGS),
+    );
+}
