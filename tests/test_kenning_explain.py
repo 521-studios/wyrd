@@ -34,6 +34,7 @@ from wyrd.generators.kenning.runtime.decomposition import (
     find_all_splits,
     find_canonical_words,
 )
+from wyrd.generators.kenning.runtime.meaning import load_meanings
 from wyrd.generators.kenning.runtime.name import Name
 
 
@@ -298,6 +299,7 @@ def test_explain_marks_canonical_among_homographs(bundle_swapper):
         ("bell", None, ["goon", "bell"]),
         ("goon bell", "tiebreaker", ["goon", "bell"]),
         ("goon bell", "scholar", ["goonbell"]),
+        ("goon bell", "scholar-disagreement", ["goonbell"]),
         # No reading says more than the automatic pick, so it keeps the lead.
         ("", "tiebreaker", ["goonbell"]),
     ],
@@ -319,6 +321,54 @@ def test_explain_leads_with_the_reading_that_has_meanings(bundle_swapper, glosse
         rs = KenningExplain().generate_all({"name": "Goonbell"}, 0)
     assert [p["fragment"] for p in rs[0].components[0]["parts"]] == first
     assert rs[0].canonical is (source is not None and first == ["goonbell"])
+
+
+def test_automatic_pick_with_an_unaccounted_piece_loses_the_lead(bundle_swapper):
+    subjects = [
+        {
+            "meaning": [],
+            "modifier_tags": [],
+            "modifier_type": None,
+            "words": [{"modern_usage": usage, "old_english": [usage]}],
+        }
+        for usage in ("goon", "bell")
+    ]
+    pick = _signature_for_payload([["morpheme", "goon"], ["unaccounted", "bell"]])
+    stored = {"Goonbell": {"signature": pick, "source": "tiebreaker"}}
+    with bundle_swapper({"subjects": subjects, "canonical_decompositions": stored}):
+        rs = KenningExplain().generate_all({"name": "Goonbell"}, 0)
+    assert [p["type"] for p in rs[0].components[0]["parts"]] == ["matched", "matched"]
+    assert not any(r.canonical for r in rs)
+
+
+@pytest.mark.parametrize(
+    ("homographs", "blank"),
+    [
+        # (sense, has a historical root). Any sense that is shown counts...
+        ([(None, True), ("marsh", True), (None, True)], False),
+        # ...but a modern-only homograph is not shown beside a rooted one.
+        ([("thug", False), (None, True)], True),
+    ],
+)
+def test_glossless_usages_match_what_explain_shows(bundle_swapper, homographs, blank):
+    subjects = [
+        {
+            "meaning": [sense] if sense else [],
+            "modifier_tags": [],
+            "modifier_type": None,
+            "words": [
+                {"modern_usage": "goon", **({"old_english": [f"goon{i}"]} if rooted else {})}
+            ],
+        }
+        for i, (sense, rooted) in enumerate(homographs)
+    ]
+    db, _ = load_meanings({"subjects": subjects})
+    name = Name("goon")
+    find_all_splits(name, db)
+    assert _glossless_usages([name.words["goon"]], db) == ({"goon"} if blank else set())
+    with bundle_swapper({"subjects": subjects}):
+        shown = KenningExplain().generate_all({"name": "goon"}, 0)[0].components[0]["parts"][0]
+    assert (shown["meanings"] == []) is blank
 
 
 def test_explain_no_canonical_when_bundle_lacks_map(monkeypatch):
