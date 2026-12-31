@@ -172,16 +172,31 @@ export function glossForSurface(morpheme, surface) {
   return cellForSurface(morpheme, surface)?.cell?.gloss || '';
 }
 
+/** The separate meanings in a gloss, without articles, full stops or bracketed
+ *  notes: 'A farm/settlement (enclosed).' -> ['farm', 'settlement']. */
+function glossSenses(gloss) {
+  return String(gloss || '')
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, ' ')
+    .split(/[,;/]|\s(?:or|and)\s/)
+    .map((part) =>
+      part
+        .replace(/[.:]/g, ' ')
+        .trim()
+        .replace(/^(?:an?|the)\s+/, ''),
+    )
+    .filter(Boolean);
+}
+
 /** wyrd-rogd.1: a HEURISTIC "this variant's meaning differs from the
- *  morpheme's" cue, for the ≠ drift marker. BOTH must be non-empty — an empty
- *  base can't drift (so a glossless morpheme never false-flags every cell) —
- *  and they're compared on a whitespace+case fold only, so it's a *possible*
- *  drift: near-synonyms ('farm' vs 'a farm') or multi-sense glosses can still
- *  read as drift. Single source of truth so the active card + grid can't
- *  diverge. */
+ *  morpheme's" cue, for the ≠ drift marker: true when the two glosses have no
+ *  meaning in common. An empty gloss never drifts, so a glossless morpheme
+ *  doesn't flag every cell. Near-synonyms ('small' vs 'little') still read as
+ *  drift. Single source of truth so the active card + grid can't diverge. */
 export function isGlossDrift(base, variant) {
-  const fold = (g) => String(g || '').trim().toLowerCase();
-  return !!base && !!variant && fold(base) !== fold(variant);
+  const senses = glossSenses(base);
+  const other = glossSenses(variant);
+  return senses.length > 0 && other.length > 0 && !senses.some((s) => other.includes(s));
 }
 
 /** wyrd-rogd.12: lay a section's populated stages onto its family's FULL fixed

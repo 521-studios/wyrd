@@ -348,10 +348,23 @@ describe('glossForSurface', () => {
 });
 
 describe('isGlossDrift', () => {
-  it('is true only when both glosses are non-empty AND differ (fold-compared)', () => {
+  it('is true only when both glosses are non-empty and share no meaning', () => {
     expect(isGlossDrift('enclosure', 'hurdle')).toBe(true); // genuine drift
     expect(isGlossDrift('enclosure', 'Enclosure ')).toBe(false); // case/space fold = same
     expect(isGlossDrift('farm', 'farm')).toBe(false);
+  });
+  it('ignores wording: articles, punctuation, bracketed notes, extra meanings', () => {
+    expect(isGlossDrift('bride', 'A bride.')).toBe(false);
+    expect(isGlossDrift('An otter (aquatic mammal)', 'Otter')).toBe(false);
+    expect(isGlossDrift('hood', 'A hood; topographically a hood-shaped hill.')).toBe(false);
+    expect(isGlossDrift('city, fort, stronghold', 'city')).toBe(false);
+    expect(isGlossDrift('a gate', 'A hatch or gate')).toBe(false);
+    expect(isGlossDrift('farm/settlement', 'The settlement and yard')).toBe(false);
+  });
+  it('still flags a word that only appears inside a different meaning', () => {
+    expect(isGlossDrift('stump', 'A place with tree-stumps, a clearing.')).toBe(true);
+    expect(isGlossDrift('oak', 'oak grove')).toBe(true);
+    expect(isGlossDrift('hill (steep)', 'steep')).toBe(true);
   });
   it('never flags drift when the base (or variant) gloss is empty', () => {
     // a glossless morpheme must NOT false-flag every variant as drifted.
