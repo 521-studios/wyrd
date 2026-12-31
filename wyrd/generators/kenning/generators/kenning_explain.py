@@ -8,13 +8,20 @@ from typing import Any
 from wyrd.generators.kenning import (
     _LEGEND,
     _MAX_DECOMPOSITIONS,
+    _all_senses,
     _build_decomposition_result,
     _decomposition_signature,
     _load_canonical_decompositions,
     _load_meanings,
+    _rank_siblings,
     _required_name,
 )
-from wyrd.generators.kenning.runtime.decomposition import find_all_splits, find_canonical_words
+from wyrd.generators.kenning.runtime.decomposition import (
+    SCHOLAR_SOURCES,
+    find_all_splits,
+    find_canonical_words,
+)
+from wyrd.generators.kenning.runtime.meaning import Meaning
 from wyrd.generators.kenning.runtime.name import Name, Word
 from wyrd.registry import GenerationResult, Generator
 
@@ -98,12 +105,21 @@ class KenningExplain(Generator):
 
         # A usage's other senses (-y as both "district" and "island") are
         # combined inside _build_explanation_part.
-        readings = _best_readings(per_word, _MAX_DECOMPOSITIONS)
+        glossless = _glossless_usages(per_word, meaning_db)
+        readings = _best_readings(per_word, glossless, _MAX_DECOMPOSITIONS)
         canonical_words = (
             find_canonical_words(name_obj, canonical_signature, _CANONICAL_SEARCH_COMBOS)
             if canonical_signature
             else None
         )
+        # An automatic pick never looked at meanings, so it leads only when no
+        # reading explains more of the name. A scholar's pick always leads.
+        if (
+            canonical_words
+            and canonical_source not in SCHOLAR_SOURCES
+            and _gaps(canonical_words, glossless) > _gaps(readings[0][1], glossless)
+        ):
+            canonical_words = None
         canonical_sig = _decomposition_signature(canonical_words) if canonical_words else None
         if canonical_words:
             others = [words for sig, words in readings if sig != canonical_sig]
@@ -122,9 +138,37 @@ class KenningExplain(Generator):
         ]
 
 
-def _best_readings(per_word: list[list[Word]], limit: int) -> list[tuple[tuple, tuple[Word, ...]]]:
+def _glossless_usages(per_word: list[list[Word]], meaning_db: dict[str, list[Meaning]]) -> set[str]:
+    """The matched usages that explain would show with no meaning."""
+    chunks = {
+        c.usage: c
+        for options in per_word
+        for w in options
+        for c in w.word
+        if isinstance(c, Meaning)
+    }
+    return {
+        usage
+        for usage, chunk in chunks.items()
+        if not _all_senses(_rank_siblings(meaning_db.get(usage, [chunk])))
+    }
+
+
+def _gaps(words: tuple[Word, ...], glossless: set[str]) -> tuple[int, int]:
+    """How many pieces are unaccounted, and how many matched but have no meaning."""
+    chunks = [c for word in words for c in word.word]
+    return (
+        sum(1 for c in chunks if isinstance(c, str) and c),
+        sum(1 for c in chunks if isinstance(c, Meaning) and c.usage in glossless),
+    )
+
+
+def _best_readings(
+    per_word: list[list[Word]], glossless: set[str], limit: int
+) -> list[tuple[tuple, tuple[Word, ...]]]:
     """The ``limit`` best readings of a name as ``(signature, words)``, best first:
-    fewest unaccounted fragments, then fewest parts, then signature order.
+    fewest unaccounted fragments, then fewest pieces without a meaning, then
+    fewest parts, then signature order.
 
     The counts add up across words, so a reading outside the best ``limit`` of
     its own word, or of the words so far, can't be in the final list. Dropping
@@ -133,9 +177,9 @@ def _best_readings(per_word: list[list[Word]], limit: int) -> list[tuple[tuple, 
     """
 
     def rank(reading: tuple) -> tuple:
-        return reading[:3]
+        return reading[:4]
 
-    best: list[tuple[int, int, tuple, tuple[Word, ...]]] = [(0, 0, (), ())]
+    best: list[tuple[int, int, int, tuple, tuple[Word, ...]]] = [(0, 0, 0, (), ())]
     for options in per_word:
         distinct: dict[tuple, Word] = {}
         for word in options:
@@ -144,7 +188,7 @@ def _best_readings(per_word: list[list[Word]], limit: int) -> list[tuple[tuple, 
             limit,
             (
                 (
-                    sum(1 for c in word.word if isinstance(c, str) and c),
+                    *_gaps((word,), glossless),
                     sum(1 for c in word.word if c != ""),
                     sig,
                     (word,),
@@ -162,4 +206,4 @@ def _best_readings(per_word: list[list[Word]], limit: int) -> list[tuple[tuple, 
             ),
             key=rank,
         )
-    return [(sig, words) for _, _, sig, words in best]
+    return [(sig, words) for *_, sig, words in best]
