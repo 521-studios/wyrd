@@ -296,7 +296,7 @@
          CLEARS all per-slot grid swaps (Section 3) — a pre-rewind swap breaks
          against the rewound subsequence — but PRESERVES re-rolls; the rewind sits
          at its press-time position among them, not front-pinned (pipeline.setRewind).
-         Flag-gated (rewind); not rendered in prod until wyrd-k2gn. This is NOT the
+         Flag-gated (rewind). This is NOT the
          transform-stack palette — that stays out of col 3. -->
     {#if rewindEnabled}
       <div class="time-warp" role="group" aria-label="Time-warp: render every morpheme at an era">

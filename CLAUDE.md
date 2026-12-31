@@ -168,7 +168,7 @@ present-day stage — the deployed default in both envs, wyrd-kqyf),
 ### Terraform (`terraform/`)
 
 Staging gets `WYRD_FF_ALL=true` automatically via `var.env == "staging"`;
-production defaults all-off. To enable validated options + override defaults
+production gets only what `enabled_feature_flags` lists. To enable validated options + override defaults
 per environment:
 
 ```hcl

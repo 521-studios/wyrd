@@ -16,7 +16,7 @@
   let open = $state(false);
   let paletteEl = $state();
   // wyrd-nwpa: hide flag-gated transforms (e.g. Rewind) when their flag is
-  // off — so prod doesn't offer Rewind while its bugs are unresolved.
+  // off.
   let catalog = $derived(
     listTransforms().filter((t) => !t.flag || flagOn(appState.config, t.flag)),
   );
