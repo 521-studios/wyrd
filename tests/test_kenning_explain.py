@@ -651,6 +651,9 @@ def test_the_end_of_a_name_follows_the_scholars(monkeypatch, bundle_swapper, nam
     )
     with bundle_swapper(_endings_bundle(**({name: endings} if endings else {}))):
         rs = KenningExplain().generate_all({"name": name}, 0)
+    assumed = not endings and name.endswith("ston") and leads[-1] == "ton"
+    assert ("is an assumption" in rs[0].explanation) is assumed
+    rs = [r for r in rs if r.components]
     assert _pieces(rs[0]) == leads
     if "s" in leads:
         assert 's "possessive ’s"' in rs[0].explanation
@@ -668,7 +671,8 @@ def _explain_with(monkeypatch, bundle_swapper, name, entry=None, prior=None):
         monkeypatch.setattr(
             f"{_EXPLAIN}._load_canonical_decompositions", lambda: {name: entry} if entry else {}
         )
-        return KenningExplain().generate_all({"name": name}, 0)
+        rs = KenningExplain().generate_all({"name": name}, 0)
+    return [r for r in rs if "is an assumption" not in r.explanation]
 
 
 def _stored_split(name, *pieces):

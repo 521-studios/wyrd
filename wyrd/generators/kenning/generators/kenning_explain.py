@@ -42,6 +42,10 @@ _TWO_ENDINGS_NOTE = (
     "Scholars read the end of this name in two ways, {} and {}, "
     "often because several places share the name."
 )
+_ASSUMED_TOWN_NOTE = (
+    "Our scholars' records don't settle how this name ends. “ton” (town) is an assumption: "
+    "most names ending in “ston” are read that way."
+)
 _ENDING_MEANINGS = {"ston": "stone", "stone": "stone", "ton": "town", "tone": "town"}
 
 # Shown ahead of the readings for names whose scholars give no breakdown.
@@ -169,6 +173,8 @@ class KenningExplain(Generator):
                     for e in endings
                 )
             )
+        elif not (note or endings) and _assumes_town(text, ordered[0][-1], glossless, prior):
+            note = _ASSUMED_TOWN_NOTE
         notes = [GenerationResult(result=text, explanation=note)] if note else []
         return notes + [
             _build_decomposition_result(
@@ -186,6 +192,18 @@ def _likely_split(long: str, prior: dict[tuple[str, str], float]) -> bool:
     """Whether scholars nearly always read ``long`` as a possessive ``s`` plus
     the rest, as they do ``ston``."""
     return prior.get((long, long[1:]), 0) >= _LIKELY_SPLIT
+
+
+def _assumes_town(
+    text: str, last: Word, glossless: set[str], prior: dict[tuple[str, str], float]
+) -> bool:
+    """Whether the leading reading takes a name in ``ston`` as ``ton`` only
+    because most such names are."""
+    return (
+        text.lower().endswith("ston")
+        and _likely_split("ston", prior)
+        and _ends_in(last, "ton", glossless)
+    )
 
 
 def _mark_possessive(word: Word, prior: dict[tuple[str, str], float], endings: list[str]) -> Word:
