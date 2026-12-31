@@ -163,13 +163,6 @@ DEV_SOURCE_LEXICON_SENTINEL = "DEV_SOURCE_LEXICON"
 # range — and thinned per-tag diversity enough to starve reroll tests (e.g.
 # english 'water' dropped to 2 morphemes, leaving no position-compatible
 # replacement). 350 restores the subset to ~1379, back in range.
-#
-# NB: at 350 the cap is currently NON-BINDING — the largest per-culture
-# proportion-referenced inventory is ~300 keys, so the --dev subset is the
-# full referenced set rather than a top-350 slice (it trims nothing today).
-# 350 is deliberate headroom: the cap only re-engages once some culture's
-# referenced inventory grows past it, at which point it caps deterministically
-# (sorted by (-weight, key)).
 DEV_TOP_N_PER_CULTURE = 350
 
 
@@ -1254,16 +1247,16 @@ def select_dev_subset(
       on the usage_key. Sorted-by-weight order — NOT the source JSON's
       insertion order — so future re-mining that reshuffles JSON keys
       doesn't perturb the seed.
-    * **Proportions structures**: kept in full (always ≤50 entries).
+    * **Proportions structures**: all but the unrenderable ones
+      (``_prune_unrenderable_dev_structures``).
     * **Proportions tag_marginal / tag_cooccurrence**: kept in full
-      (a few hundred rows max; the runtime cohesion path relies on full
-      tag coverage even at low usage counts).
+      (the runtime cohesion path relies on full tag coverage even at low
+      usage counts).
     * **Meanings (subjects)**: drop any word whose bare surface
       (``modern_usage`` dash-stripped + lowercased — D45) is not in the
       kept-surface set across all 5 cultures. Drop any subject that has
       no surviving words after the filter.
-    * **Fantasy morphemes**: kept in full (only ~240 total in the live
-      corpus).
+    * **Fantasy morphemes**: kept in full.
     * **Canonical decompositions**: kept in full (modest count; the
       lookup is per-toponym-name and the seed shouldn't lose coverage
       of common names).
@@ -1382,11 +1375,8 @@ def select_dev_subset(
     # every --dev export rather than a one-off fix.) Build the real
     # per-culture bucket set from the trimmed data and drop structures with
     # no fillable slot; partially-fillable structures stay (they render a
-    # shorter, non-empty name). Dev-export-only — the full production export
-    # trims nothing, so it never orphans and this is a no-op there. The
-    # runtime's empty-pool degradation (an unfillable slot yields a None slot
-    # the NewName drops, wyrd-cj6f) is the complementary crash guard; this
-    # keeps the dev seed itself empty-name-free.
+    # shorter, non-empty name). The runtime's empty-pool degradation (an unfillable slot yields a None slot
+    # the NewName drops, wyrd-cj6f) is the complementary crash guard.
     _prune_unrenderable_dev_structures(trimmed_proportions, trimmed_subjects)
 
     # Fantasy + canonical: sort by key so re-runs against the same
