@@ -220,6 +220,52 @@ def test_explainer_combines_senses_for_one_usage(bundle_swapper):
     assert "Market" in text
 
 
+def test_explain_names_the_top_meanings_and_carries_the_rest(bundle_swapper):
+    """wyrd-6hbv: three meanings from each of two source words in the text,
+    all of them in ``meaning_groups``."""
+
+    def subject(meanings, language, form):
+        return {
+            "meaning": meanings,
+            "modifier_tags": ["habitation"],
+            "modifier_type": None,
+            "words": [{"modern_usage": "ton", language: [form]}],
+        }
+
+    fixture = {
+        "subjects": [
+            subject(["town", "settlement", "village", "farm"], "old_english", "tūn"),
+            subject(["hill"], "old_scandinavian", "tun"),
+            subject(["wave"], "celtic_mix", "ton"),
+        ],
+    }
+    with bundle_swapper(fixture):
+        first = KenningExplain().generate_all({"name": "Ton"}, 0)[0]
+    groups = first.components[0]["parts"][0]["meaning_groups"]
+    assert sorted(groups) == [["hill"], ["town", "settlement", "village", "farm"], ["wave"]]
+    shown = first.explanation.split('"')[1]
+    assert shown == "; ".join(" / ".join(g[:3]) for g in groups[:2])
+
+
+def test_explain_groups_fall_back_to_derivative_pointers(bundle_swapper):
+    """A piece with only pointers still says what its text left out."""
+    pointers = [f"plural of {x}" for x in ("a", "b", "c", "d")]
+    fixture = {
+        "subjects": [
+            {
+                "meaning": pointers,
+                "modifier_tags": [],
+                "modifier_type": None,
+                "words": [{"modern_usage": "ton", "old_english": ["tun"]}],
+            }
+        ],
+    }
+    with bundle_swapper(fixture):
+        first = KenningExplain().generate_all({"name": "Ton"}, 0)[0]
+    assert first.components[0]["parts"][0]["meaning_groups"] == [pointers]
+    assert first.explanation.count("plural of") == 3
+
+
 # --- wyrd-h8k1: canonical surfacing via bundle projection -----------------
 
 

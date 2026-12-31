@@ -34,6 +34,7 @@
   import { flagOn } from '../lib/featureFlags.js';
   import { rewindTransform } from '../lib/transforms/rewind.js';
   import NameGuideCard from '../components/NameGuideCard.svelte';
+  import { TOP_MEANINGS } from '../lib/morphemeGloss.js';
   import MorphemeGrid from '../components/MorphemeGrid.svelte';
   import TransformStep from '../components/TransformStep.svelte';
   import DefectModal from '../components/DefectModal.svelte';
@@ -350,7 +351,15 @@
             {#if m.meaning_groups?.length}
               <div class="meaning-groups">
                 {#each m.meaning_groups as group}
-                  <p class="meaning-group">{group.join(', ')}</p>
+                  <div class="meaning-group">
+                    {group.slice(0, TOP_MEANINGS).join(', ')}
+                    {#if group.length > TOP_MEANINGS}
+                      <details>
+                        <summary>{group.length - TOP_MEANINGS} more</summary>
+                        {group.slice(TOP_MEANINGS).join(', ')}
+                      </details>
+                    {/if}
+                  </div>
                 {/each}
               </div>
             {:else if m.meanings?.length}
@@ -624,6 +633,16 @@
     font-size: 12px;
     color: var(--fg);
     line-height: 1.5;
+  }
+  .meaning-group summary {
+    cursor: pointer;
+    font-size: 11px;
+    color: var(--fg-muted);
+  }
+  @media (pointer: coarse) {
+    .meaning-group summary {
+      line-height: 44px;
+    }
   }
   .meaning-group + .meaning-group {
     margin-top: 4px;

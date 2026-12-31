@@ -65,7 +65,7 @@ def _subject_identity(subject: dict[str, Any]) -> tuple:
     payload differences make them ``changed`` rather than added/removed."""
     return (
         subject.get("modifier_type") or "",
-        tuple(subject.get("meaning") or []),
+        tuple(sorted(subject.get("meaning") or [])),
         tuple(subject.get("modifier_tags") or []),
         tuple(w.get("modern_usage", "") for w in (subject.get("words") or [])),
     )

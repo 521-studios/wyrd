@@ -6,7 +6,7 @@
   import { appState } from '../lib/appState.svelte.js';
   import { pipeline } from '../lib/pipeline.svelte.js';
   import StarToggle from '../components/StarToggle.svelte';
-  import { glossFor, glossesByResults } from '../lib/morphemeGloss.js';
+  import { glossFor, glossesByResults, piecesWithMore } from '../lib/morphemeGloss.js';
   import { accentedName } from '../lib/accents.js';
   // wyrd-24s6 (D41): native/modern surface predicates live in lib/render.js so
   // they're unit-testable (svelte components have no test harness here).
@@ -56,6 +56,7 @@
     <ul class="results">
       {#each appState.results as r, i (i)}
         {@const live = liveStateFor(i)}
+        {@const more = piecesWithMore(r)}
         {@const mbw = live?.morphemes_by_word?.length
           ? live.morphemes_by_word
           : r.morphemes_by_word}
@@ -114,6 +115,17 @@
             </button>
             <StarToggle result={r} />
           </div>
+          {#if more.length}
+            <details class="more">
+              <summary>All meanings</summary>
+              {#each more as piece}
+                <p class="piece">{piece.fragment}</p>
+                <ul>
+                  {#each piece.meaning_groups as group}<li>{group.join(' / ')}</li>{/each}
+                </ul>
+              {/each}
+            </details>
+          {/if}
         </li>
       {/each}
     </ul>
@@ -220,11 +232,30 @@
     font-size: 11px;
     color: var(--fg-muted);
     line-height: 1.4;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+  }
+  .more {
+    margin: 4px 0 8px;
+    padding: 0 12px;
+    font-size: 11px;
+    color: var(--fg-muted);
+    line-height: 1.4;
+  }
+  .more summary {
+    cursor: pointer;
+  }
+  @media (pointer: coarse) {
+    .more summary {
+      line-height: 44px;
+    }
+  }
+  .more .piece {
+    margin: 6px 0 0;
+    color: var(--fg);
+  }
+  .more ul {
+    margin: 2px 0 0;
+    padding-left: 18px;
+    list-style: disc;
   }
   .placeholder {
     color: var(--fg-muted);

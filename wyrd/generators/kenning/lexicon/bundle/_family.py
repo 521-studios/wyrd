@@ -647,12 +647,13 @@ def _fetch_family_era_reflexes(
     foreign = _foreign_reentry_ids(
         db, {r.etymon_id for best in best_by_target.values() for r in best.values()}
     )
+    family_glosses = _fetch_member_glosses(db, member_ids)
     out: dict[str, list[dict[str, str]]] = {}
     for target_language, best in best_by_target.items():
         kept = {form: r for form, r in best.items() if r.etymon_id not in foreign}
         if not kept:
             continue
-        glosses = _fetch_reflex_glosses(db, [r.etymon_id for r in kept.values()])
+        glosses = _fetch_reflex_glosses(db, [r.etymon_id for r in kept.values()], family_glosses)
         entries = [_reflex_entry(kept[form], glosses) for form in sorted(kept)]
         out[target_language] = _case_fold_reflex_entries(entries)
     return out
@@ -745,15 +746,17 @@ def _reflex_entry(reflex: EraReflex, glosses: dict[int, str]) -> dict[str, str]:
     return entry
 
 
-def _fetch_reflex_glosses(db: LexiconDB, etymon_ids: list[int]) -> dict[int, str]:
+def _fetch_reflex_glosses(
+    db: LexiconDB, etymon_ids: list[int], family_glosses: list[str]
+) -> dict[int, str]:
     """A single representative gloss per reflex etymon_id (wyrd-rogd.1).
 
     Drives the SPA era-grid's drift display: a swapped era variant is a
     cognate cluster-mate whose meaning can have drifted from the morpheme's
     own (saint→seinte is the same word; worth→hirdels is a cognate that no
     longer means 'worth'), so the cell carries its own gloss to surface that
-    shift. Picks the alphabetically-first non-pointer gloss for determinism;
-    absent when the etymon carries only ``is_form_of_pointer`` cross-references
+    shift. Picks the reflex's gloss that ranks highest in ``family_glosses``,
+    else its shortest. Absent when the etymon carries only ``is_form_of_pointer`` cross-references
     or no gloss at all."""
     # Dedupe ids (distinct forms in `best` can share an etymon_id) so the IN
     # clause carries no redundant placeholders; dict.fromkeys keeps it
@@ -764,14 +767,19 @@ def _fetch_reflex_glosses(db: LexiconDB, etymon_ids: list[int]) -> dict[int, str
     placeholders = ",".join("?" * len(ids))
     by_id: dict[int, list[str]] = {}
     for row in db.conn.execute(
-        f"SELECT etymon_id, gloss FROM etymon_gloss "
-        f"WHERE etymon_id IN ({placeholders}) ORDER BY gloss",
+        f"SELECT etymon_id, gloss FROM etymon_gloss WHERE etymon_id IN ({placeholders})",
         ids,
     ):
         if is_form_of_pointer(row["gloss"]):
             continue
         by_id.setdefault(row["etymon_id"], []).append(row["gloss"])
-    return {eid: glosses[0] for eid, glosses in by_id.items() if glosses}
+    rank: dict[str, int] = {}
+    for i, gloss in enumerate(family_glosses):
+        rank.setdefault(gloss.lower(), i)
+    return {
+        eid: min(glosses, key=lambda g: (rank.get(g.lower(), len(rank)), len(g), g))
+        for eid, glosses in by_id.items()
+    }
 
 
 # Lower number = higher quality. Used by _fetch_family_era_reflexes when
@@ -817,10 +825,34 @@ def _build_forms_by_lang(root_row: Any, member_rows: list[Any]) -> dict[str, lis
 
 
 _GLOSS_SPLIT_RE = re.compile(r"\s*[,;]\s*|\s+or\s+", re.IGNORECASE)
+_GLOSS_PART_RE = re.compile(r"[,;/]|\bor\b|\band\b")
+
+
+def _gloss_parts(gloss: str) -> list[str]:
+    """``"A farm/settlement."`` -> ``["farm", "settlement"]``."""
+    parts = (p.strip(" .:()") for p in _GLOSS_PART_RE.split(gloss.lower()))
+    return [p for p in (re.sub(r"^(?:an?|the)\s+", "", p) for p in parts) if p]
+
+
+def _rank_glosses(rows: list[tuple[int, str]]) -> list[str]:
+    """Distinct glosses of ``(etymon_id, gloss)`` rows, best supported first:
+    most member etymons carrying the gloss, on its own or inside a longer one,
+    then shortest, then alphabetical. A longer gloss counts only where it appears whole, so
+    it follows the parts it repeats (wyrd-6hbv)."""
+    carriers: dict[str, set[int]] = {}
+    for etymon_id, gloss in rows:
+        for key in {gloss, *_gloss_parts(gloss)}:
+            carriers.setdefault(key, set()).add(etymon_id)
+
+    def support(gloss: str) -> int:
+        parts = _gloss_parts(gloss)
+        return len(carriers[parts[0] if len(parts) == 1 else gloss])
+
+    return sorted({g for _, g in rows}, key=lambda g: (-support(g), len(g), g))
 
 
 def _fetch_member_glosses(db: LexiconDB, member_ids: list[int]) -> list[str]:
-    """Distinct sorted glosses across the family's members.
+    """Distinct glosses across the family's members, best supported first.
 
     Drops glosses that are concatenations of already-present sibling
     glosses (mining noise where the LLM emitted a comma/semicolon list as
@@ -831,14 +863,15 @@ def _fetch_member_glosses(db: LexiconDB, member_ids: list[int]) -> list[str]:
     'or' connector. Single-token glosses are kept unconditionally.
     """
     placeholders = ",".join("?" * len(member_ids))
-    raw = [
-        row["gloss"]
-        for row in db.conn.execute(
-            f"SELECT DISTINCT gloss FROM etymon_gloss "
-            f"WHERE etymon_id IN ({placeholders}) ORDER BY gloss",
-            member_ids,
-        )
-    ]
+    raw = _rank_glosses(
+        [
+            (row["etymon_id"], row["gloss"])
+            for row in db.conn.execute(
+                f"SELECT etymon_id, gloss FROM etymon_gloss WHERE etymon_id IN ({placeholders})",
+                member_ids,
+            )
+        ]
+    )
     # wyrd-6r09: drop form-of pointer glosses ("h-prothesized form of ea",
     # "alternative form of burg"). They are cross-references, not meanings.
     # When a collapse folds a form-of etymon into its lemma, the lemma's
