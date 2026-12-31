@@ -362,15 +362,15 @@ wyrd kenning lexicon export-runtime-db --db ~/.wyrd/lexicon.db \
 wyrd kenning lexicon export-runtime-db --db ~/.wyrd/lexicon.db \
   --generation-subset --output /tmp/rebuild-production.db
 
-# The committed dev seed (this is the artifact that ships in git, ~6–7 MB):
+# The committed dev seed (this is the artifact that ships in git):
 wyrd kenning lexicon export-runtime-db --db ~/.wyrd/lexicon.db --dev \
   --output wyrd/generators/kenning/data/seed-runtime.db
 ```
 
 `--dev` forces canonical filter defaults and **rejects** operator filter
 flags (`--min-witnesses`, etc.) so the committed seed is reproducible
-across operators. If the seed is much larger than ~6–7 MB you exported
-the full bundle by mistake — see `data/seed-runtime.README.md`. (A 79 MB
+across operators. If the seed is much larger than the
+committed one you exported the full bundle by mistake — see `data/seed-runtime.README.md`. (A 79 MB
 seed got committed during the May rebuild precisely because a full export
 landed where the `--dev` seed belonged.)
 

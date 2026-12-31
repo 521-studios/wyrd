@@ -3,8 +3,7 @@
 A committed snapshot of the kenning L4 runtime DB at ~26MB (grows with the
 corpus as mining campaigns enrich existing meanings, and with the
 `DEV_TOP_N_PER_CULTURE` per-culture cap), large enough for unit tests + local dev to
-exercise the
-generator surface against, small enough to ship in git. Built from the live L3
+exercise the generator surface against, small enough to ship in git. Built from the live L3
 lexicon via `lexicon export-runtime-db --dev` (see D38 in `DECISIONS.md` for the
 L4 architecture).
 
@@ -19,8 +18,8 @@ A subset of the production L4 DB:
 * **Canonical decompositions** — the full set (the lookup is
   per-toponym-name and we don't want the seed to lose coverage of common names).
 * **Proportions** — top-N by weight per culture for `usages` /
-  `single_usages`; `structures` / `tag_marginal` / `tag_cooccurrence` kept in
-  full. 5 cultures (english / scottish / welsh / irish / breton).
+  `single_usages`; every renderable structure; `tag_marginal` /
+  `tag_cooccurrence` kept in full. 5 cultures (english / scottish / welsh / irish / breton).
 * **`proportions_bare_word_position` / `proportions_attested_language`** — only
   the rows for kept words.
 * **`empirical_priors` / `genitive_split_prior`** — the full set.
