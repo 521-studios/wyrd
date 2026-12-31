@@ -127,7 +127,7 @@ def test_extracts_cross_scholar_passthrough(tmp_path):
 def test_breakdown_element_on_a_merged_etymon_counts_as_its_survivor(tmp_path):
     init_schema(tmp_path / "lexicon.db")
     db, ids = _world(tmp_path)
-    merged = _etymon(db, "tun")
+    merged = _etymon(db, "toon")
     db.conn.execute(
         "UPDATE etymon SET merged_into_id = ?, cognate_id = NULL WHERE id = ?", (ids["tun"], merged)
     )
@@ -139,6 +139,7 @@ def test_breakdown_element_on_a_merged_etymon_counts_as_its_survivor(tmp_path):
     db.close()
     assert p.composite_etymon == ids["ington"]
     assert p.constituent_etymons == (ids["ing"], ids["tun"])
+    assert p.constituent_forms == ("ing", "tun")
 
 
 def test_emits_validated_composed_of_assertions(tmp_path):
