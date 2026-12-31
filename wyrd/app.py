@@ -97,7 +97,7 @@ def create_app() -> Flask:
 
     @app.post("/api/<generator_name>")
     def generate_post(generator_name: str):
-        body = request.get_json(silent=True) or {}
+        body = _json_body()
         if not isinstance(body, dict):
             detail = "body must be a JSON object"
             return jsonify({"error": "bad_params", "detail": detail}), 400
@@ -109,8 +109,7 @@ def create_app() -> Flask:
         # carries the full reproduction context the SPA had on hand plus the
         # REQUIRED free-text reason. Generic across generators — `generator`
         # is just a stored field.
-        body = request.get_json(silent=True) or {}
-        return _record_defect(body)
+        return _record_defect(_json_body())
 
     @app.errorhandler(404)
     def not_found(_):
@@ -135,6 +134,14 @@ def create_app() -> Flask:
     return app
 
 
+def _json_body() -> Any:
+    """The request's JSON, ``{}`` if missing or invalid, ``None`` if nested too deeply."""
+    try:
+        return request.get_json(silent=True) or {}
+    except RecursionError:
+        return None
+
+
 def _coerce_query_params(args: dict[str, list[str]]) -> dict[str, Any]:
     """Flatten Flask's multi-value dict, preserving lists where the key repeats."""
     out: dict[str, Any] = {}
@@ -148,6 +155,11 @@ def _dispatch(generator_name: str, params: dict[str, Any]):
     if generator is None:
         _logger.info("dispatch unknown_generator name=%s", generator_name)
         return jsonify({"error": "unknown_generator", "name": generator_name}), 404
+
+    # CLI-only option. The page can still send it empty from an older saved workspace.
+    if params.get("priors_path"):
+        detail = "priors_path is not accepted by the API"
+        return jsonify({"error": "bad_params", "detail": detail}), 400
 
     # wyrd-7f22: apply WYRD_DEFAULT_<OPTION> env overrides for options the
     # request omits, BEFORE generation. The SPA omits any field still at its

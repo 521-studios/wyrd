@@ -395,3 +395,26 @@ def test_post_body_must_be_an_object(body):
     resp = create_app().test_client().post("/api/kenning", json=body)
     assert resp.status_code == 400
     assert resp.get_json()["error"] == "bad_params"
+
+
+@pytest.mark.parametrize("route", ["kenning", "kenning-regenerate-morpheme"])
+def test_priors_path_is_not_accepted_by_the_api(route):
+    client = create_app().test_client()
+    for resp in (
+        client.post(f"/api/{route}", json={"culture": "english", "priors_path": "priors.json"}),
+        client.get(f"/api/{route}?culture=english&priors_path=priors.json"),
+    ):
+        assert resp.status_code == 400
+        assert resp.get_json()["detail"] == "priors_path is not accepted by the API"
+
+
+def test_manifest_does_not_list_priors_path():
+    manifest = create_app().test_client().get("/api/manifest").get_json()
+    assert not any("priors_path" in g["input_schema"]["properties"] for g in manifest["generators"])
+
+
+@pytest.mark.parametrize("route", ["kenning", "defects"])
+def test_deeply_nested_body_is_a_400(route):
+    client = create_app().test_client()
+    resp = client.post(f"/api/{route}", data="[" * 100_000, content_type="application/json")
+    assert resp.status_code == 400
