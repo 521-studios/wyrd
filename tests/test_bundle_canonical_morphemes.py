@@ -37,21 +37,14 @@ from wyrd.generators.kenning import _load_meanings, _rank_siblings
 #           canonical_gloss_substring)
 #
 # Order is alphabetical by usage for scan-ability.
-# D45 (wyrd-aicu.1) made meaning_db BARE-keyed — the stored identity is the bare
-# surface, case preserved (pre-slot front-cap → capitalized key; post/inner/bare
-# → lowercase key). So these keys are bare, NOT dash-marked. The capitalization
-# mirrors the original pre-/post-form distinction: pre-forms (Field, Green, Wood)
-# key under the capitalized surface, suffix-forms under the lowercase one (both
-# case-variants exist in the corpus). wyrd-aicu.6.
+# Keys are bare lowercase surfaces: no dashes (D45), no case variants (D53).
 CANONICAL_MORPHEMES = [
     ("bourne", "old_english", "burna", "brook"),
     ("bridge", "old_english", "brycg", "bridge"),
     ("by", "old_english", "by", "estate"),
     ("dale", "old_english", "dæl", "dale"),
-    ("Field", "old_english", "field", "field"),
     ("field", "old_english", "field", "field"),
     ("ford", "old_english", "ford", "ford"),
-    ("Green", "old_english", "grēne", "green"),
     ("green", "old_english", "grēne", "green"),
     ("ham", "old_english", "hām", "estate"),
     ("hill", "old_english", "hyll", "hill"),
@@ -65,7 +58,6 @@ CANONICAL_MORPHEMES = [
     ("stone", "old_english", "stān", "stone"),
     ("ton", "old_english", "tūn", "estate"),
     ("wick", "old_english", "wīc", "dairy"),
-    ("Wood", "old_english", "wudu", "forest"),
     ("wood", "old_english", "wudu", "forest"),
     # wyrd-aicu.7: worð (forms ['worð','worðes','worðe'], "An enclosure.") is the
     # canonical + tops the pool; pin the actual thorn-spelled lemma, not 'worth'.

@@ -1254,16 +1254,15 @@ def select_dev_subset(
       on the usage_key. Sorted-by-weight order — NOT the source JSON's
       insertion order — so future re-mining that reshuffles JSON keys
       doesn't perturb the seed.
-    * **Proportions structures**: kept in full (always ≤50 entries).
+    * **Proportions structures**: kept in full.
     * **Proportions tag_marginal / tag_cooccurrence**: kept in full
-      (a few hundred rows max; the runtime cohesion path relies on full
-      tag coverage even at low usage counts).
+      (the runtime cohesion path relies on full tag coverage even at low
+      usage counts).
     * **Meanings (subjects)**: drop any word whose bare surface
       (``modern_usage`` dash-stripped + lowercased — D45) is not in the
       kept-surface set across all 5 cultures. Drop any subject that has
       no surviving words after the filter.
-    * **Fantasy morphemes**: kept in full (only ~240 total in the live
-      corpus).
+    * **Fantasy morphemes**: kept in full.
     * **Canonical decompositions**: kept in full (modest count; the
       lookup is per-toponym-name and the seed shouldn't lose coverage
       of common names).
