@@ -117,7 +117,7 @@
           </div>
           {#if more.length}
             <details class="more">
-              <summary>More meanings</summary>
+              <summary>All meanings</summary>
               {#each more as piece}
                 <p class="piece">{piece.fragment}</p>
                 <ul>
@@ -242,6 +242,11 @@
   }
   .more summary {
     cursor: pointer;
+  }
+  @media (pointer: coarse) {
+    .more summary {
+      line-height: 44px;
+    }
   }
   .more .piece {
     margin: 6px 0 0;

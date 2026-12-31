@@ -6971,9 +6971,14 @@ def test_fetch_reflex_glosses_picks_first_non_pointer_gloss(fresh_db: Path) -> N
         ids = [glossed, pointer_only, bare, glossed]
         ranked = _fetch_reflex_glosses(db, ids, ["stone", "Boundary stone", "rock"])
         unranked = _fetch_reflex_glosses(db, ids, ["stone"])
+        capitalized = db.upsert_etymon("hyll", "old-english")
+        for gloss in ("Rounded hill", "mound"):
+            db.add_gloss(capitalized, gloss)
+        folded = _fetch_reflex_glosses(db, [capitalized], ["rounded hill", "mound"])
 
     assert ranked == {glossed: "boundary stone"}  # pointer-only + bare omitted; dedup ok
     assert unranked == {glossed: "rock"}
+    assert folded == {capitalized: "Rounded hill"}
     with LexiconDB(fresh_db) as db:
         assert _fetch_reflex_glosses(db, [], []) == {}
 

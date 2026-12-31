@@ -755,8 +755,7 @@ def _fetch_reflex_glosses(
     cognate cluster-mate whose meaning can have drifted from the morpheme's
     own (saint→seinte is the same word; worth→hirdels is a cognate that no
     longer means 'worth'), so the cell carries its own gloss to surface that
-    shift. Picks the reflex's gloss that ranks highest in ``family_glosses``, so
-    a reflex that carries the family's leading meaning never reads as drifted;
+    shift. Picks the reflex's gloss that ranks highest in ``family_glosses``,
     else its shortest. Absent when the etymon carries only ``is_form_of_pointer`` cross-references
     or no gloss at all."""
     # Dedupe ids (distinct forms in `best` can share an etymon_id) so the IN

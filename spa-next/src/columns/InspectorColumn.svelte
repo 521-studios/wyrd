@@ -639,6 +639,11 @@
     font-size: 11px;
     color: var(--fg-muted);
   }
+  @media (pointer: coarse) {
+    .meaning-group summary {
+      line-height: 44px;
+    }
+  }
   .meaning-group + .meaning-group {
     margin-top: 4px;
   }
