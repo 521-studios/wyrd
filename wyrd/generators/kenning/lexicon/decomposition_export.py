@@ -1,8 +1,6 @@
 """Canonical decompositions export (consumed by the bundle build).
 
-``collect_canonical_decompositions`` walks every
-``toponym_decomposition`` row marked ``is_canonical = 1`` and
-projects ``{modern_name: {signature, source}}`` — the lookup the
+``collect_canonical_decompositions`` builds the per-name lookup the
 runtime ``KenningExplain`` uses to front-load the canonical
 reading among the matcher's alternatives. The Norman manorial-
 family token filter (``_load_norman_manorial_family_tokens``)
@@ -50,7 +48,9 @@ def collect_canonical_decompositions(db: LexiconDB) -> dict[str, dict[str, str]]
     matcher's alternatives (wyrd-h8k1).
 
     Output shape:
-    ``{modern_name: {"signature": sha1_hex, "source": canonical_source}}``.
+    ``{modern_name: {"signature": sha1_hex, "source": canonical_source}}``,
+    plus ``"scholar_label"`` where :func:`_scholar_labels` has one. A name
+    with a label but no canonical pick carries only the label.
 
     Multiple toponym rows sharing a ``modern_name`` (one per region)
     collapse to one canonical: a scholar pick if any row has one, then the
@@ -114,4 +114,35 @@ def collect_canonical_decompositions(db: LexiconDB) -> dict[str, dict[str, str]]
             "signature": row["decomposition_signature"],
             "source": row["canonical_source"] or "",
         }
+    for name, label in _scholar_labels(db).items():
+        out.setdefault(name, {})["scholar_label"] = label
     return out
+
+
+def _scholar_labels(db: LexiconDB) -> dict[str, str]:
+    """``{modern_name: "Obscure element" | "River-name"}`` for names where that
+    is all the Key to English Place-Names (KEPN) records, so no breakdown into
+    words has a scholar behind it (wyrd-h28r).
+
+    KEPN's other placeholders, such as "Place-name", are left out: those names
+    often do break down, as in Woodgreen. So is a name whose entries disagree,
+    or that has any real element in any region. An "Obscure element" with a
+    known language (Bradeley, Old English) is a real word, only unidentified.
+    """
+    return dict(
+        db.conn.execute(
+            """
+            SELECT t.modern_name, MIN(e.canonical_form)
+              FROM toponym t
+              JOIN toponym_etymology te ON te.toponym_id = t.id
+              JOIN toponym_etymology_element tee ON tee.toponym_etymology_id = te.id
+              JOIN etymon e ON e.id = tee.etymon_id
+             GROUP BY t.modern_name
+            HAVING COUNT(DISTINCT e.canonical_form) = 1
+               AND MIN(e.canonical_form) IN ('Obscure element', 'River-name')
+               AND SUM(e.language <> 'unknown') = 0
+               AND SUM(te.source_id <> 'kepn') = 0
+             ORDER BY t.modern_name
+            """
+        ).fetchall()
+    )

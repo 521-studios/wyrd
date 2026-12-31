@@ -442,7 +442,7 @@ def _compute_proportions_inline(
         for name_str, _region in toponyms:
             name = Name(name_str)
             canonical = canonical_decompositions.get(name.name)
-            if canonical and canonical["source"] in SCHOLAR_SOURCES:
+            if canonical and canonical.get("source") in SCHOLAR_SOURCES:
                 # Populate every distinct split (reduce=False) so
                 # apply_canonical_to_name can pick the canonical cell
                 # from the full cross-product. Fall back to the

@@ -84,7 +84,7 @@ def _read_subjects(conn: sqlite3.Connection) -> list[dict[str, Any]]:
 
 def _read_canonical_decompositions(conn: sqlite3.Connection) -> dict[str, dict[str, str]]:
     """Project ``canonical_decomposition`` rows back into the
-    ``{toponym_name: {signature, source}}`` map ``load_canonical_decompositions``
+    ``{toponym_name: payload}`` map ``load_canonical_decompositions``
     expects. Cursor-iterated for the same memory reason as
     ``_read_subjects``."""
     cursor = conn.execute(

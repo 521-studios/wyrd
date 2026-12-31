@@ -2304,6 +2304,60 @@ def test_collect_canonical_decompositions_prefers_scholar_over_region_order(
     assert out["Stratford"]["source"] == scholar_source
 
 
+def test_collect_canonical_decompositions_labels_names_scholars_cannot_break_down(
+    fresh_db: Path,
+) -> None:
+    """Only names where KEPN records nothing but an obscure element or a river
+    name are labelled, with or without a stored pick (wyrd-h28r)."""
+    from wyrd.generators.kenning.lexicon import collect_canonical_decompositions
+
+    obscure, river = ("Obscure element", "unknown"), ("River-name", "unknown")
+    with LexiconDB(fresh_db) as db:
+        _seed_source(db)
+        db.upsert_source(id="kepn", title="Key to English Place-Names")
+
+        def add(name: str, *etymologies: list[tuple[str, str]], source_id: str = "kepn") -> None:
+            for elements in etymologies:
+                region = db.conn.execute("SELECT COUNT(*) FROM toponym").fetchone()[0]
+                toponym_id = db.conn.execute(
+                    "INSERT INTO toponym (modern_name, region) VALUES (?, ?)", (name, str(region))
+                ).lastrowid
+                _insert_scholar_etymology(
+                    db,
+                    toponym_id=toponym_id,
+                    elements=elements,
+                    source_id=source_id,
+                )
+
+        add("London", [obscure], [obscure])
+        add("Dover", [river])
+        add("Dent", [obscure], [river])
+        add("Bridgeham", [obscure, ("hām", "old-english")])
+        add("Leeds", [river], [("hlȳde", "old-english")])
+        add("Woodgreen", [("Place-name", "unknown")])
+        add("Skeatham", [obscure], source_id="skeat-1901")
+        add("Bradeley", [("Obscure element", "old-english")])
+        add("Bothham", [obscure])
+        add("Bothham", [obscure], source_id="skeat-1901")
+        add("Stratford", [river])
+        populate_and_pick(
+            db,
+            _insert_toponym(db, "Stratford"),
+            "Stratford",
+            _word_db_for(_two_morpheme_subjects()),
+        )
+        db.commit()
+        out = collect_canonical_decompositions(db)
+
+    assert {n: e.get("scholar_label") for n, e in out.items()} == {
+        "London": "Obscure element",
+        "Dover": "River-name",
+        "Stratford": "River-name",
+    }
+    assert out["London"] == {"scholar_label": "Obscure element"}
+    assert out["Stratford"]["source"] == "unique-zero-unaccounted"
+
+
 def test_collect_canonical_decompositions_skips_manorial_affix_toponyms(
     fresh_db: Path,
 ) -> None:
@@ -2363,6 +2417,15 @@ def test_load_canonical_decompositions_dict_shape() -> None:
     assert set(out.keys()) == {"Stratford", "Bridgford"}
     assert out["Stratford"] == {"signature": "abc123", "source": "scholar"}
     assert out["Bridgford"] == {"signature": "def456", "source": ""}
+
+
+def test_load_canonical_decompositions_keeps_scholar_labels() -> None:
+    from wyrd.generators.kenning.runtime.meaning import load_canonical_decompositions
+
+    label_only = {"scholar_label": "Obscure element"}
+    both = {"signature": "a" * 40, "source": "tiebreaker", "scholar_label": "River-name"}
+    bundle = {"canonical_decompositions": {"London": label_only, "Dover": both, "Bad": {}}}
+    assert load_canonical_decompositions(bundle) == {"London": label_only, "Dover": both}
 
 
 def test_load_canonical_decompositions_legacy_list_shape() -> None:
