@@ -632,6 +632,7 @@ def _pieces(result) -> list[str]:
         ("Bishopston", None, ["bishop", "s", "ton"]),
         ("Bishopston", ["ston"], ["bishop", "ston"]),
         ("Bishopston Green", ["green"], ["bishop", "s", "ton", "green"]),
+        ("West Alston", None, ["west", "al", "s", "ton"]),
         ("Alwestton", None, ["al", "west", "ton"]),
         ("Ston", None, ["ston"]),
         ("Baston", None, ["baston"]),
@@ -651,9 +652,12 @@ def test_the_end_of_a_name_follows_the_scholars(monkeypatch, bundle_swapper, nam
     )
     with bundle_swapper(_endings_bundle(**({name: endings} if endings else {}))):
         rs = KenningExplain().generate_all({"name": name}, 0)
+    assumed = not endings and name.endswith("ston") and leads[-1] == "ton"
+    assert ("is an assumption" in rs[0].explanation) is assumed
+    rs = [r for r in rs if r.components]
     assert _pieces(rs[0]) == leads
     if "s" in leads:
-        assert 's "\'s (possessive)"' in rs[0].explanation
+        assert 's "possessive ’s"' in rs[0].explanation
 
 
 _EXPLAIN = "wyrd.generators.kenning.generators.kenning_explain"
@@ -668,7 +672,8 @@ def _explain_with(monkeypatch, bundle_swapper, name, entry=None, prior=None):
         monkeypatch.setattr(
             f"{_EXPLAIN}._load_canonical_decompositions", lambda: {name: entry} if entry else {}
         )
-        return KenningExplain().generate_all({"name": name}, 0)
+        rs = KenningExplain().generate_all({"name": name}, 0)
+    return [r for r in rs if "is an assumption" not in r.explanation]
 
 
 def _stored_split(name, *pieces):
@@ -688,13 +693,27 @@ def _stored_split(name, *pieces):
 def test_a_name_read_two_ways_gets_a_note_and_both_readings(monkeypatch, bundle_swapper):
     entry = {"scholar_endings": ["ston", "ton"]}
     note, *readings = _explain_with(monkeypatch, bundle_swapper, "Alston", entry)
-    assert "in two ways, “ston” and “ton”" in note.explanation
+    assert "in two ways, “ston” (stone) and “ton” (town), often" in note.explanation
     assert [_pieces(r)[-1] for r in readings[:2]] == ["ton", "ston"]
+
+
+def test_the_long_spellings_are_glossed_too(monkeypatch, bundle_swapper):
+    entry = {"scholar_endings": ["stone", "tone"]}
+    note, *_ = _explain_with(monkeypatch, bundle_swapper, "Alston", entry)
+    assert "“stone” (stone) and “tone” (town)" in note.explanation
+
+
+def test_an_obscure_name_in_ston_keeps_its_own_note(monkeypatch, bundle_swapper):
+    entry = {"scholar_label": "Obscure element"}
+    note, reading, *_ = _explain_with(monkeypatch, bundle_swapper, "Alston", entry)
+    assert "obscure" in note.explanation
+    assert _pieces(reading) == ["al", "s", "ton"]
 
 
 def test_an_ending_no_reading_has_changes_nothing(monkeypatch, bundle_swapper):
     entry = {"scholar_endings": ["ton", "zton"]}
-    _, *readings = _explain_with(monkeypatch, bundle_swapper, "Alston", entry)
+    note, *readings = _explain_with(monkeypatch, bundle_swapper, "Alston", entry)
+    assert "“ton” (town) and “zton”, often" in note.explanation
     assert readings == _explain_with(monkeypatch, bundle_swapper, "Alston")
 
 
