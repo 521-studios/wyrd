@@ -105,6 +105,21 @@ def test_element_on_a_merged_etymon_counts_as_its_survivor(tmp_path):
     assert (r.canonical_form, r.residual) == ("hōh", "hough")
 
 
+def test_breakdown_listing_one_etymon_twice_is_skipped(tmp_path):
+    db = _db(tmp_path)
+    hoh = _etymon(db, "hōh")
+    tun = _etymon(db, "tūn")
+    merged = _etymon(db, "tun")
+    _reflex(db, "ton", "post", tun)
+    _breakdown(db, "Houghtonton", [(hoh, 0), (tun, 1), (merged, 2)])
+    db.conn.execute(
+        "UPDATE etymon SET merged_into_id = ?, cognate_id = NULL WHERE id = ?", (tun, merged)
+    )
+    db.commit()
+
+    assert extract_implied_reflexes(db) == []
+
+
 def test_winterborne_residual_attribution(tmp_path):
     db = _db(tmp_path)
     winter = _etymon(db, "winter")  # anchor — known reflex "winter"

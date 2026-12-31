@@ -638,6 +638,8 @@ def _load_breakdowns(db: LexiconDB, index: ClusterIndex) -> list[_Breakdown]:
         tid, nm = meta[teid]
         if not nm or any(c in _NOISE_CHARS for c in nm):
             continue  # v1: single-token only (raw, pre-fold)
+        if len({r["eid"] for r in erows}) < len(erows):
+            continue  # one etymon listed twice: one piece or two? don't guess (D46)
         folded = fold_surface(nm)
         elements = tuple(
             _Element(
