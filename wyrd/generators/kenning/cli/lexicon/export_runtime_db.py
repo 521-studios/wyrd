@@ -365,8 +365,8 @@ def _regen_structure_allowlist(output_path: Path) -> Path:
     just-written ``--dev`` seed DB and write it next to the DB.
 
     A refresh-merge over the CURRENT committed file (read via importlib.resources,
-    so operator ``enabled: false`` curation stays sticky); new structures land
-    enabled, retired ones drop, and the ``+new/-dropped`` summary prints to stderr.
+    so operator ``enabled: false`` curation stays sticky); retired structures drop,
+    and the ``+new/-dropped`` summary prints to stderr.
     The working-tree file is left for the operator to review + commit — NEVER
     auto-committed.
 
