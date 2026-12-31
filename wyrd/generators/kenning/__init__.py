@@ -144,6 +144,28 @@ def _required_name(params: dict[str, Any]) -> str:
     return text
 
 
+def _supplied_words(params: dict[str, Any]) -> list[list[Any]]:
+    """The optional ``words`` param (a generated name's ``morphemes_by_word``), or ``[]``.
+
+    A malformed or oversized value raises ``ValueError`` (→ 400). A name of
+    ``_MAX_NAME_LENGTH`` characters can't have more morphemes than that, so the
+    same limit covers the morpheme count and each usage's length.
+    Shared by rewind and regenerate, whose cost grows with the morpheme count."""
+    words = params.get("words") or []
+    if not isinstance(words, list) or not all(isinstance(word, list) for word in words):
+        raise ValueError("words must be a list of morpheme lists")
+    # An empty word still counts, so a long run of them is over the limit too.
+    if sum(len(word) or 1 for word in words) > _MAX_NAME_LENGTH:
+        raise ValueError(f"words has too many morphemes (limit {_MAX_NAME_LENGTH})")
+    for morph in (morph for word in words for morph in word if isinstance(morph, dict)):
+        usage = morph.get("usage") or ""
+        if not isinstance(usage, str):
+            raise ValueError("every morpheme's usage must be a string")
+        if len(usage) > _MAX_NAME_LENGTH:
+            raise ValueError(f"a usage is too long (limit {_MAX_NAME_LENGTH} characters)")
+    return words
+
+
 def _era_options_by_culture() -> dict[str, list[str]]:
     """Per-culture list of era STAGE labels for the SPA's dependent select.
 

@@ -7,7 +7,13 @@ import logging
 
 import pytest
 
-from wyrd.app import _coerce_count, _coerce_query_params, _configure_logging, create_app
+from wyrd.app import (
+    MAX_BODY_BYTES,
+    _coerce_count,
+    _coerce_query_params,
+    _configure_logging,
+    create_app,
+)
 from wyrd.generators.kenning import CULTURES
 
 
@@ -368,3 +374,24 @@ def test_record_defect_non_string_reason_is_400_not_500():
             resp = client.post("/api/defects", json=body)
             assert resp.status_code == 400, body
             assert resp.get_json()["error"] == "bad_report"
+
+
+@pytest.mark.parametrize("route", ["kenning", "defects"])
+def test_oversized_body_is_a_413(route):
+    client = create_app().test_client()
+    resp = client.post(f"/api/{route}", json={"reason": "a" * MAX_BODY_BYTES})
+    assert resp.status_code == 413
+    assert resp.get_json()["error"] == "body_too_large"
+
+
+def test_body_the_size_of_a_defect_report_is_accepted():
+    client = create_app().test_client()
+    resp = client.post("/api/kenning-explain", json={"name": "Stanton", "x": "a" * 100_000})
+    assert resp.status_code == 200
+
+
+@pytest.mark.parametrize("body", [[1], "x", 5])
+def test_post_body_must_be_an_object(body):
+    resp = create_app().test_client().post("/api/kenning", json=body)
+    assert resp.status_code == 400
+    assert resp.get_json()["error"] == "bad_params"
