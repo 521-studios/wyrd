@@ -751,12 +751,28 @@
           "wall-",
           [
             [
-              "norse",
+              "english",
               [
                 [
-                  "old-norse",
+                  "old-english",
                   [
-                    "vollr",
+                    "wal"
+                  ]
+                ],
+                [
+                  "middle-english",
+                  [
+                    "wal",
+                    "wale",
+                    "walle",
+                    "waule",
+                    "wælh"
+                  ]
+                ],
+                [
+                  "modern-english",
+                  [
+                    "wale",
                     "wall"
                   ]
                 ]
@@ -781,7 +797,7 @@
           ]
         ]
       ],
-      "name": "Vollrthwaite",
+      "name": "Walthwaite",
       "name_modern": "Wallthwaite",
       "seed": 1
     },
@@ -1009,52 +1025,21 @@
                 [
                   "old-english",
                   [
-                    "cornwēalas",
-                    "wealas",
-                    "wealh",
-                    "wel",
-                    "wēhlhl",
-                    "wēhlhlēd",
-                    "wēhlhlġhng"
+                    "wilige",
+                    "wilgum"
                   ]
                 ],
                 [
                   "middle-english",
                   [
-                    "cornwaile",
-                    "cornwale",
-                    "cornwayle",
-                    "wal",
-                    "wale",
-                    "wales",
-                    "wall",
-                    "walle",
-                    "wayle",
-                    "weel",
-                    "weele",
-                    "wel",
-                    "well",
-                    "welle",
-                    "wille",
-                    "wol",
-                    "wolle",
-                    "wæl",
-                    "wælh",
-                    "wælle"
+                    "whily",
+                    "wili"
                   ]
                 ],
                 [
                   "modern-english",
                   [
-                    "wall",
-                    "weal",
-                    "wealh",
-                    "weel",
-                    "weely",
-                    "wel",
-                    "well",
-                    "wells",
-                    "whale"
+                    "wel"
                   ]
                 ]
               ]
@@ -1100,14 +1085,14 @@
           ]
         ]
       ],
-      "name": "Kirkjubýr Welheall",
+      "name": "Kirkjubýr Wilgumheall",
       "name_modern": "Kirby Welhall",
       "seed": 8502015221875428
     },
     {
       "grid": [
         [
-          "lan-",
+          "lam-",
           [
             [
               "english",
@@ -1115,25 +1100,22 @@
                 [
                   "old-english",
                   [
-                    "land",
-                    "lande",
-                    "lond",
-                    "lænd"
+                    "lām"
                   ]
                 ],
                 [
                   "middle-english",
                   [
-                    "lond"
+                    "lam",
+                    "lame"
                   ]
                 ],
                 [
                   "modern-english",
                   [
-                    "land",
-                    "laund",
-                    "lawn",
-                    "lan"
+                    "loam",
+                    "lom",
+                    "lam"
                   ]
                 ]
               ]
@@ -1157,8 +1139,8 @@
           ]
         ]
       ],
-      "name": "Landtré",
-      "name_modern": "Lantre",
+      "name": "Lāmtré",
+      "name_modern": "Lamtre",
       "seed": 7028257956033530
     },
     {
@@ -1361,34 +1343,19 @@
                 [
                   "old-english",
                   [
-                    "hām"
+                    "hamm",
+                    "hammas"
                   ]
                 ],
                 [
                   "middle-english",
                   [
-                    "am",
-                    "ham",
-                    "hame",
-                    "hamel",
-                    "hamelat",
-                    "hamelet",
-                    "hamillet",
-                    "hamlet",
-                    "hamme",
-                    "heem",
-                    "home",
-                    "hoom",
-                    "hoome",
-                    "hōm",
-                    "om",
-                    "whom"
+                    "hammes"
                   ]
                 ],
                 [
                   "modern-english",
                   [
-                    "heam",
                     "ham"
                   ]
                 ]
@@ -1397,7 +1364,7 @@
           ]
         ]
       ],
-      "name": "Cynhām",
+      "name": "Cynhamm",
       "name_modern": "Kingham",
       "seed": 777
     },
@@ -1493,7 +1460,8 @@
                     "wode",
                     "wudu",
                     "wudu-mann",
-                    "wudumǣr"
+                    "wudumǣr",
+                    "wōōd"
                   ]
                 ],
                 [
@@ -1606,7 +1574,7 @@
           ]
         ]
       ],
-      "name": "Wuduterhām",
+      "name": "Woodterhām",
       "name_modern": "Woodterham",
       "seed": 271828
     }
@@ -2576,7 +2544,7 @@
           ]
         ],
         [
-          "-ros",
+          "-ro",
           [
             [
               "english",
@@ -2584,26 +2552,27 @@
                 [
                   "old-english",
                   [
-                    "hors"
+                    "rūh"
                   ]
                 ],
                 [
                   "middle-english",
                   [
-                    "horce",
-                    "horrs",
-                    "horsse",
-                    "ors",
-                    "ross"
+                    "rogh",
+                    "rough",
+                    "roughe",
+                    "row",
+                    "roȝe",
+                    "rugh",
+                    "ruh",
+                    "ruȝ"
                   ]
                 ],
                 [
                   "modern-english",
                   [
-                    "horsey",
-                    "hoss",
-                    "ross",
-                    "ros"
+                    "rouh",
+                    "ro"
                   ]
                 ]
               ]
@@ -2611,8 +2580,8 @@
           ]
         ]
       ],
-      "name": "Penhors",
-      "name_modern": "Penros",
+      "name": "Penrūh",
+      "name_modern": "Penro",
       "seed": 1
     },
     {
@@ -2682,32 +2651,21 @@
           ]
         ],
         [
-          "-cross",
+          "-dale",
           [
             [
-              "english",
+              "brythonic",
               [
                 [
-                  "old-english",
+                  "welsh",
                   [
-                    "cros"
+                    "dale"
                   ]
                 ],
                 [
-                  "middle-english",
+                  "celtic",
                   [
-                    "cros",
-                    "crosce",
-                    "cross",
-                    "crosse",
-                    "croz"
-                  ]
-                ],
-                [
-                  "modern-english",
-                  [
-                    "cross",
-                    "crossing"
+                    "dôl"
                   ]
                 ]
               ]
@@ -2715,8 +2673,8 @@
           ]
         ]
       ],
-      "name": "Anadecros",
-      "name_modern": "Anndecross",
+      "name": "Anadedôl",
+      "name_modern": "Anndedale",
       "seed": 42
     },
     {
@@ -2995,41 +2953,27 @@
                 [
                   "old-english",
                   [
-                    "doa",
-                    "doan",
-                    "doe",
-                    "doæ",
-                    "dūn",
-                    "dūne"
+                    "dene",
+                    "denn",
+                    "denu",
+                    "dæne",
+                    "den"
                   ]
                 ],
                 [
                   "middle-english",
                   [
-                    "do",
-                    "don",
-                    "donne",
-                    "doon",
-                    "doun",
-                    "doune",
-                    "down",
-                    "doyn",
-                    "dun",
-                    "dune",
-                    "dunne"
+                    "dane",
+                    "den",
+                    "dene"
                   ]
                 ],
                 [
                   "modern-english",
                   [
-                    "doe",
-                    "don",
-                    "done",
-                    "down",
-                    "downright",
-                    "dun",
-                    "dune",
-                    "den"
+                    "dean",
+                    "den",
+                    "dene"
                   ]
                 ]
               ]
@@ -3037,7 +2981,7 @@
           ]
         ]
       ],
-      "name": "Burnabardūn",
+      "name": "Burnabarden",
       "name_modern": "Burnbarden",
       "seed": 99
     },
@@ -3153,21 +3097,21 @@
           ]
         ],
         [
-          "-gate",
+          "-glen",
           [
             [
-              "english",
+              "brythonic",
               [
                 [
-                  "old-english",
+                  "welsh",
                   [
-                    "gata"
+                    "glen"
                   ]
                 ],
                 [
-                  "modern-english",
+                  "celtic",
                   [
-                    "gate"
+                    "glen"
                   ]
                 ]
               ]
@@ -3175,8 +3119,8 @@
           ]
         ]
       ],
-      "name": "Glasgata",
-      "name_modern": "Glasgate",
+      "name": "Glasglen",
+      "name_modern": "Glasglen",
       "seed": 777
     },
     {
@@ -3301,7 +3245,7 @@
           ]
         ],
         [
-          "-ham",
+          "-han",
           [
             [
               "english",
@@ -3309,20 +3253,21 @@
                 [
                   "old-english",
                   [
-                    "hamm",
-                    "hammas"
+                    "hana"
                   ]
                 ],
                 [
                   "middle-english",
                   [
-                    "hammes"
+                    "hane",
+                    "hane-crau"
                   ]
                 ],
                 [
                   "modern-english",
                   [
-                    "ham"
+                    "annas",
+                    "han"
                   ]
                 ]
               ]
@@ -3330,8 +3275,8 @@
           ]
         ]
       ],
-      "name": "Trohorshamm",
-      "name_modern": "Trorosham",
+      "name": "Trohorshana",
+      "name_modern": "Troroshan",
       "seed": 271828
     }
   ],
@@ -3339,15 +3284,21 @@
     {
       "grid": [
         [
-          "porth-",
+          "pwll-",
           [
             [
               "brythonic",
               [
                 [
+                  "middle-welsh",
+                  [
+                    "pwll"
+                  ]
+                ],
+                [
                   "welsh",
                   [
-                    "porth"
+                    "pwll"
                   ]
                 ]
               ]
@@ -3394,8 +3345,8 @@
           ]
         ]
       ],
-      "name": "Porthton",
-      "name_modern": "Porthton",
+      "name": "Pwllton",
+      "name_modern": "Pwllton",
       "seed": 1
     },
     {
@@ -3447,11 +3398,38 @@
           "-fair",
           [
             [
-              "goidelic",
+              "english",
               [
                 [
-                  "irish",
+                  "old-english",
                   [
+                    "fæger",
+                    "fæġer"
+                  ]
+                ],
+                [
+                  "middle-english",
+                  [
+                    "fager",
+                    "fageran",
+                    "fagere",
+                    "fageres",
+                    "fagerum",
+                    "faire",
+                    "fayer",
+                    "fayr",
+                    "fayre",
+                    "feir",
+                    "fæȝer"
+                  ]
+                ],
+                [
+                  "modern-english",
+                  [
+                    "fageran",
+                    "fagere",
+                    "fageres",
+                    "fagerum",
                     "fair"
                   ]
                 ]
@@ -3498,27 +3476,15 @@
           ]
         ],
         [
-          "-gor",
+          "-glyn",
           [
             [
-              "goidelic",
+              "brythonic",
               [
                 [
-                  "old-irish",
+                  "welsh",
                   [
-                    "guirid"
-                  ]
-                ],
-                [
-                  "middle-irish",
-                  [
-                    "guirid"
-                  ]
-                ],
-                [
-                  "irish",
-                  [
-                    "gor"
+                    "glyn"
                   ]
                 ]
               ]
@@ -3526,8 +3492,8 @@
           ]
         ]
       ],
-      "name": "Mearcgor",
-      "name_modern": "Margor",
+      "name": "Mearcglyn",
+      "name_modern": "Marglyn",
       "seed": 1337
     },
     {
@@ -3712,26 +3678,28 @@
                   [
                     "bereærn",
                     "earn",
+                    "earnian",
                     "ræsn",
-                    "ærn",
-                    "ærnan"
+                    "ærn"
                   ]
                 ],
                 [
                   "middle-english",
                   [
                     "arn",
-                    "arnes",
-                    "arnum",
+                    "arne",
                     "aryn",
                     "barn",
                     "bern",
                     "bærn",
-                    "chernen",
                     "earn",
+                    "earnin",
+                    "earniæn",
                     "eerne",
                     "ern",
                     "erne",
+                    "ernen",
+                    "ernien",
                     "eron",
                     "rasewe",
                     "rasyn",
@@ -3746,9 +3714,6 @@
                 [
                   "modern-english",
                   [
-                    "arnan",
-                    "arnes",
-                    "arnum",
                     "raisin",
                     "rasen",
                     "ern"
@@ -3759,7 +3724,7 @@
           ]
         ]
       ],
-      "name": "Cornelcàrrærn",
+      "name": "Cornelcàrrern",
       "name_modern": "Cornelcarern",
       "seed": 99
     },
@@ -3977,13 +3942,20 @@
     {
       "grid": [
         [
-          "tref-",
+          "treg-",
           [
             [
               "brythonic",
               [
                 [
                   "welsh",
+                  [
+                    "tref",
+                    "treg"
+                  ]
+                ],
+                [
+                  "celtic",
                   [
                     "tref"
                   ]
@@ -4018,16 +3990,16 @@
           "-gad-",
           [
             [
-              "brythonic",
+              "goidelic",
               [
                 [
-                  "welsh",
+                  "old-irish",
                   [
-                    "gad"
+                    "gat"
                   ]
                 ],
                 [
-                  "celtic",
+                  "irish",
                   [
                     "gad"
                   ]
@@ -4099,7 +4071,7 @@
         ]
       ],
       "name": "Trefygadwel",
-      "name_modern": "Trefygadwell",
+      "name_modern": "Tregygadwell",
       "seed": 271828
     }
   ]
