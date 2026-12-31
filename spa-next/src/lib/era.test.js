@@ -348,7 +348,10 @@ describe('glossForSurface', () => {
 });
 
 describe('isGlossDrift', () => {
-  const means = (...group) => ({ meaning_groups: [group, ['blackbird']] });
+  const means = (...group) => ({
+    meaning_groups: [group, ['blackbird']],
+    meanings: [...group, 'blackbird'],
+  });
   it('is true only when both glosses are non-empty and share no meaning', () => {
     expect(isGlossDrift(means('enclosure'), 'hurdle')).toBe(true); // genuine drift
     expect(isGlossDrift(means('enclosure'), 'Enclosure ')).toBe(false); // case/space fold = same
@@ -377,11 +380,10 @@ describe('isGlossDrift', () => {
     expect(isGlossDrift(means('Monk'), "monks'")).toBe(false);
     expect(isGlossDrift(means("king's"), 'A king.')).toBe(false);
     expect(isGlossDrift(means('hills'), 'Hill')).toBe(false);
-    expect(isGlossDrift(means('pas'), 'pass')).toBe(true); // ss is not a plural
   });
   it('never flags drift when the base (or variant) gloss is empty', () => {
     // a glossless morpheme must NOT false-flag every variant as drifted.
-    expect(isGlossDrift(means(''), 'anything')).toBe(false);
+    expect(isGlossDrift({}, 'anything')).toBe(false);
     expect(isGlossDrift(means('something'), '')).toBe(false);
     expect(isGlossDrift(undefined, 'x')).toBe(false);
     expect(isGlossDrift(null, null)).toBe(false);

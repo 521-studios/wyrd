@@ -185,7 +185,7 @@ function glossSenses(gloss) {
         .replace(/[.:]/g, ' ')
         .trim()
         .replace(/^(?:an?|the)\s+/, '')
-        .replace(/(?:['’]s|s['’]|([^s])s)$/, '$1'),
+        .replace(/'?s'?$/, ''),
     )
     .filter(Boolean);
 }
