@@ -17,13 +17,9 @@
   import { pipeline } from '../lib/pipeline.svelte.js';
   import { appState } from '../lib/appState.svelte.js';
   import { accentForm, graftPosition } from '../lib/accents.js';
-  import { cellForSurface, primaryGloss, isGlossDrift, eraAxis } from '../lib/era.js';
+  import { cellForSurface, isGlossDrift, eraAxis } from '../lib/era.js';
 
   let { morpheme } = $props();
-
-  // wyrd-rogd.1: the morpheme's own meaning — the drift baseline a cell's gloss
-  // is compared against.
-  let baseGloss = $derived(primaryGloss(morpheme));
 
   // Family display labels (the user's "English, Norse, Celtic, …").
   const FAMILY_LABELS = {
@@ -122,7 +118,7 @@
               {@const inferred = !!cell.source?.startsWith('phonology-rule')}
               <!-- wyrd-rogd.1: the cell's own meaning has DRIFTED from the
                    morpheme's (the cognate no longer means the same thing). -->
-              {@const drifted = isGlossDrift(baseGloss, cell.gloss)}
+              {@const drifted = isGlossDrift(morpheme, cell.gloss)}
               {@const current = isCurrent(cell)}
               <!-- wyrd-3vju.3: the morpheme's IDENTITY (its canonical usage). The
                    API marks EVERY cell folding to the usage with is_usage — the

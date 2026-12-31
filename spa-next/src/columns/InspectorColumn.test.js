@@ -173,3 +173,33 @@ describe('InspectorColumn time-warp bar (wyrd-410t)', () => {
     expect(run.mock.calls.at(-1)[0].name).toBe('Welby');
   });
 });
+
+describe('drift marks', () => {
+  it('marks only the forms whose meaning the first group lacks, in the grid and on the active card', async () => {
+    const cell = (form, gloss) => ({ id: form, form, gloss });
+    appState.results[0].morphemes_by_word = [
+      ['lēah', 'lēoht'].map((rendered, i) => ({
+        usage: '-ley',
+        rendered,
+        meaning_groups: [['Meadow', 'clearing'], ['light']],
+        era_grid: [
+          {
+            family: 'english',
+            stages: [
+              { language: 'old-english', forms: [cell('lēah', 'A clearing.'), cell('lēoht', 'light')] },
+            ],
+          },
+        ],
+        _wordIndex: 0,
+        _morphemeIndex: i,
+      })),
+    ];
+    const { container } = render(InspectorColumn, { props: {} });
+    await settle();
+    const marks = (selector) =>
+      [...container.querySelectorAll(selector)].map((el) => el.textContent.includes('≠'));
+    expect(marks('button.cell')).toEqual([false, true, false, true]);
+    // The active card, then the original-name card, which never marks.
+    expect(marks('.ng-gloss')).toEqual([false, true, false, false]);
+  });
+});

@@ -172,8 +172,9 @@ export function glossForSurface(morpheme, surface) {
   return cellForSurface(morpheme, surface)?.cell?.gloss || '';
 }
 
-/** The separate meanings in a gloss, without articles, full stops or bracketed
- *  notes: 'A farm/settlement (enclosed).' -> ['farm', 'settlement']. */
+/** The separate meanings in a gloss, without articles, full stops, bracketed
+ *  notes or a final plural/possessive s: 'A farm/settlements (enclosed).' ->
+ *  ['farm', 'settlement']. */
 function glossSenses(gloss) {
   return String(gloss || '')
     .toLowerCase()
@@ -183,18 +184,22 @@ function glossSenses(gloss) {
       part
         .replace(/[.:]/g, ' ')
         .trim()
-        .replace(/^(?:an?|the)\s+/, ''),
+        .replace(/^(?:an?|the)\s+/, '')
+        .replace(/'?s'?$/, ''),
     )
     .filter(Boolean);
 }
 
 /** wyrd-rogd.1: a HEURISTIC "this variant's meaning differs from the
- *  morpheme's" cue, for the ≠ drift marker: true when the two glosses have no
- *  meaning in common. An empty gloss never drifts, so a glossless morpheme
+ *  morpheme's" cue, for the ≠ drift marker: true when the variant's gloss
+ *  shares no meaning with the morpheme's first sense group. Later groups don't
+ *  count: they are often a different word ('Way, Lane' vs 'blackbird' for
+ *  lon). An empty gloss never drifts, so a glossless morpheme
  *  doesn't flag every cell. Near-synonyms ('small' vs 'little') still read as
  *  drift. Single source of truth so the active card + grid can't diverge. */
-export function isGlossDrift(base, variant) {
-  const senses = glossSenses(base);
+export function isGlossDrift(morpheme, variant) {
+  const base = [primaryGloss(morpheme), ...(morpheme?.meaning_groups?.[0] || [])];
+  const senses = base.flatMap(glossSenses);
   const other = glossSenses(variant);
   return senses.length > 0 && other.length > 0 && !senses.some((s) => other.includes(s));
 }
