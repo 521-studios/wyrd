@@ -829,7 +829,7 @@ def _gloss_parts(gloss: str) -> list[str]:
 def _rank_glosses(rows: list[tuple[int, str]]) -> list[str]:
     """Distinct glosses of ``(etymon_id, gloss)`` rows, best supported first:
     most member etymons carrying the gloss, on its own or inside a longer one,
-    then alphabetical. A longer gloss counts only where it appears whole, so
+    then shortest, then alphabetical. A longer gloss counts only where it appears whole, so
     it follows the parts it repeats (wyrd-6hbv)."""
     carriers: dict[str, set[int]] = {}
     for etymon_id, gloss in rows:
@@ -840,7 +840,7 @@ def _rank_glosses(rows: list[tuple[int, str]]) -> list[str]:
         parts = _gloss_parts(gloss)
         return len(carriers[parts[0] if len(parts) == 1 else gloss])
 
-    return sorted({g for _, g in rows}, key=lambda g: (-support(g), g))
+    return sorted({g for _, g in rows}, key=lambda g: (-support(g), len(g), g))
 
 
 def _fetch_member_glosses(db: LexiconDB, member_ids: list[int]) -> list[str]:

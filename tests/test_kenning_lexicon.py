@@ -12424,13 +12424,13 @@ def test_rank_glosses_puts_the_best_supported_first():
         (3, "town"),
     ]
     assert _rank_glosses(rows) == [
-        "A town.",
         "town",
+        "A town.",
         "enclosure",
         "settlement",
         "abode",
-        "town, or enclosure",
         "town/settlement",
+        "town, or enclosure",
     ]
     assert _rank_glosses(rows[::-1]) == _rank_glosses(rows)
 
