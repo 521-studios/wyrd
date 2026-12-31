@@ -119,17 +119,20 @@ export const rewindTransform = {
       const next = { ...m, usage: deStar(rw.form), renderings: withRespelling(m, rw) };
       if (rw.language) next._lang = rw.language;
       const target = accentFold(deStar(rw.form));
+      let folded;
       for (const section of m.era_grid || []) {
         for (const stage of section?.stages || []) {
           if (!langEq(stage?.language, rw.language)) continue;
           for (const cell of stage?.forms || []) {
-            if (cell?.id && accentFold(cell?.form) === target) {
+            if (cell?.id && cell.id === rw.cell_id) {
               next._cellId = cell.id;
               return next;
             }
+            if (cell?.id && accentFold(cell?.form) === target) folded ??= cell.id;
           }
         }
       }
+      if (folded) next._cellId = folded;
       return next;
     };
 

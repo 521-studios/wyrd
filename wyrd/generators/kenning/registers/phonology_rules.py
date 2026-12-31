@@ -873,31 +873,14 @@ def chain_for(language: str) -> tuple[str, str, tuple[str, ...]] | None:
 def _walk_chain(
     form: str, family: str, chain: tuple[str, ...], i_from: int, i_to: int
 ) -> str | None:
-    """Apply phonology cells along the family ``chain`` from ``i_from`` to
-    ``i_to``, picking the highest-probability candidate at each step.
-
-    Forward when ``i_from < i_to`` — cells ``(chain[i], chain[i+1])`` for ``i`` in
-    ``[i_from, i_to)`` in ``mode="forward"``. Inverse otherwise — cells
-    ``(chain[i-1], chain[i])`` for ``i`` in ``(i_to, i_from]`` in
-    ``mode="inverse"``, so the input treated as the later-era form yields the
-    earlier-era candidate. Returns the transformed form, or ``None`` if a cell
-    produced no candidates. (``apply_rules`` carries its own probability-floor
-    restore so it never returns ``[]``; the ``if not candidates`` checks are
-    belt-and-suspenders against a future change in its API contract.)
-    """
+    """Apply the cells of the family ``chain`` from ``i_from`` up to ``i_to``,
+    taking the likeliest candidate at each step; ``None`` if a cell has none."""
     current = form
-    if i_from < i_to:
-        for i in range(i_from, i_to):
-            candidates = apply_rules(current, family, chain[i], chain[i + 1], mode="forward")
-            if not candidates:
-                return None
-            current = max(candidates, key=lambda c: c[1])[0]
-    else:
-        for i in range(i_from, i_to, -1):
-            candidates = apply_rules(current, family, chain[i - 1], chain[i], mode="inverse")
-            if not candidates:
-                return None
-            current = max(candidates, key=lambda c: c[1])[0]
+    for i in range(i_from, i_to):
+        candidates = apply_rules(current, family, chain[i], chain[i + 1], mode="forward")
+        if not candidates:
+            return None
+        current = max(candidates, key=lambda c: c[1])[0]
     return current
 
 
@@ -916,10 +899,11 @@ def rule_form(
       e.g. Goidelic→Brythonic)
     - both languages map to the same era (no transformation needed;
       caller should prefer the canonical_form directly)
+    - ``to_language`` is the earlier one: run backwards, the rules made up
+      unreadable forms (hill → hġhlhl)
     - the chain walk's final form equals the input (no rule fired)
 
-    The chain walk itself (forward vs inverse direction, the per-cell
-    highest-probability candidate pick) lives in :func:`_walk_chain`. Downstream
+    The chain walk itself lives in :func:`_walk_chain`. Downstream
     consumers wanting multiple readings would need a richer return shape (deferred
     until the KenningRewind explainer surfaces multiple Tier-4 forms — Phase 2).
     """
@@ -944,6 +928,8 @@ def rule_form(
         return None
     i_from = chain.index(from_resolved)
     i_to = chain.index(to_resolved)
+    if i_to < i_from:
+        return None
 
     current = _walk_chain(canonical_form, family, chain, i_from, i_to)
     if current is None or current == canonical_form:

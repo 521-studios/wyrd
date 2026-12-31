@@ -843,25 +843,15 @@ def test_chain_for_returns_none_for_non_chain_language() -> None:
     assert chain_for("latin") is None
 
 
-def test_walk_chain_forward_and_inverse_directions() -> None:
-    """``_walk_chain`` (the per-cell phonology walk extracted from rule_form)
-    selects direction from i_from vs i_to: forward when ``i_from < i_to``, inverse
-    when ``i_from > i_to``. The english chain is (OE, ME, EModE, ModE) at indices
-    0..3; both directions transform a known pair."""
-    from wyrd.generators.kenning.registers.phonology_rules import _walk_chain, chain_for
-
-    _resolved, family, chain = chain_for("modern-english")
-    i_oe, i_mod = chain.index("old-english"), chain.index("modern-english")
-
-    # Inverse walk (later era index -> earlier): the modern 'house' yields its OE form.
-    assert _walk_chain("house", family, chain, i_mod, i_oe) == "hūsē"
-    # Forward walk (earlier era index -> later): the OE 'hūsē' yields the modern form.
-    assert _walk_chain("hūsē", family, chain, i_oe, i_mod) == "house"
+def test_rule_form_only_goes_forward_in_time() -> None:
+    """wyrd-k2gn: backwards, the rules made hill into hġhlhl."""
+    assert rule_form("hūsē", "old-english", "modern-english") == "house"
+    assert rule_form("house", "modern-english", "old-english") is None
+    assert rule_form("caer", "welsh", "old-welsh") is None
 
 
 def test_rule_form_walks_oe_to_me_chain_forward() -> None:
-    """Forward walk from modern-english to old-english applies cells
-    in inverse mode. Pin against a known-firing form so the chain walk
+    """Pin against a known-firing form so the chain walk
     is exercised end-to-end."""
     # Forward walk: OE → ME applies OE_TO_ME cell once.
     out = rule_form("cwen", "old-english", "middle-english")
@@ -901,9 +891,9 @@ def test_rule_form_alias_resolution_produces_same_output() -> None:
     Welsh-chain walk must produce the same result. The function
     re-resolves aliases internally — pin that consumers don't need
     to pre-resolve."""
-    via_alias = rule_form("kaer-uent", "welsh", "old-welsh")
-    via_canonical = rule_form("kaer-uent", "modern-welsh", "old-welsh")
-    assert via_alias == via_canonical
+    via_alias = rule_form("kair", "old-welsh", "welsh")
+    via_canonical = rule_form("kair", "old-welsh", "modern-welsh")
+    assert via_alias == via_canonical == "caer"
 
 
 def test_family_chains_and_language_aliases_are_dict_typed() -> None:

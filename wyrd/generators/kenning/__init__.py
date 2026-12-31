@@ -1711,16 +1711,13 @@ def _build_decomposition_result(
     )
 
 
-def _bundle_era_form(meaning: Meaning, target_language: str | None) -> str:
+def _bundle_era_reflex(meaning: Meaning, target_language: str | None) -> str | None:
     """Pick a target-language reflex from the meaning's bundle data: a recorded
     form over one worked out by sound rules, an attested over a reconstructed
-    (``*``) one, then the closest to the modern spelling. The modern spelling
-    itself when there is none in plain Latin letters.
+    (``*``) one, then the closest to the modern spelling. None when there is
+    none in plain Latin letters.
     """
-    canonical = meaning.usage.replace("-", "")
-    if target_language is None:
-        return canonical
-    plain = _plain_spelling(canonical)
+    plain = _plain_spelling(meaning.usage)
 
     def rank(form: str) -> tuple:
         likeness = SequenceMatcher(None, _plain_spelling(form), plain).ratio()
@@ -1728,11 +1725,18 @@ def _bundle_era_form(meaning: Meaning, target_language: str | None) -> str:
 
     sources = {
         form: source
-        for form, source in meaning.era_reflexes.get(target_language, ())
+        for form, source in meaning.era_reflexes.get(target_language or "", ())
         if _READABLE_FORM.fullmatch(form)
     }
-    # ``(ge)hæg``: the prefix is optional.
-    return re.sub(r"\*|\(\w*\)", "", min(sources, key=rank)) if sources else canonical
+    return min(sources, key=rank, default=None)
+
+
+def _bundle_era_form(meaning: Meaning, reflex: str | None) -> str:
+    """``reflex`` as shown in a name, without its ``*`` or optional ``(ge)``;
+    the modern spelling when there is none."""
+    if reflex is None:
+        return meaning.usage.replace("-", "")
+    return re.sub(r"\*|\(\w*\)", "", reflex)
 
 
 # Latin letters with their accents, plus the scholarly ``*`` and ``(ge)`` marks.
