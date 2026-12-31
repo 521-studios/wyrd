@@ -10,6 +10,7 @@ from wyrd.generators.kenning import (
     _decomposition_matcher,
     _load_meanings,
     _required_name,
+    _supplied_words,
 )
 from wyrd.generators.kenning.runtime.meaning import Meaning
 from wyrd.generators.kenning.runtime.name import Name
@@ -103,7 +104,7 @@ class KenningRewind(Generator):
         from wyrd.generators.kenning.era.rewind import render_form_particle_pairs
 
         text = _required_name(params)
-        supplied_words = params.get("words")
+        supplied_words = _supplied_words(params)
         meaning_db, _ = _load_meanings()
         # wyrd-y9aa: branch on whether the caller supplied pre-picked
         # morphemes. When yes, build the per-word Meaning lists from
