@@ -1594,7 +1594,7 @@ def _apply_joiner_insertion(
 # meanings of each. The component's ``meaning_groups`` carries all of them.
 _EXPLAIN_GROUPS = 2
 _EXPLAIN_MEANINGS = 3
-_POSSESSIVE = "'s (possessive)"
+_POSSESSIVE = "possessive ’s"
 
 
 def _explain_groups(siblings: list[Meaning]) -> list[list[str]]:

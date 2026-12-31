@@ -653,7 +653,7 @@ def test_the_end_of_a_name_follows_the_scholars(monkeypatch, bundle_swapper, nam
         rs = KenningExplain().generate_all({"name": name}, 0)
     assert _pieces(rs[0]) == leads
     if "s" in leads:
-        assert 's "\'s (possessive)"' in rs[0].explanation
+        assert 's "possessive ’s"' in rs[0].explanation
 
 
 _EXPLAIN = "wyrd.generators.kenning.generators.kenning_explain"
@@ -688,13 +688,14 @@ def _stored_split(name, *pieces):
 def test_a_name_read_two_ways_gets_a_note_and_both_readings(monkeypatch, bundle_swapper):
     entry = {"scholar_endings": ["ston", "ton"]}
     note, *readings = _explain_with(monkeypatch, bundle_swapper, "Alston", entry)
-    assert "in two ways, “ston” and “ton”" in note.explanation
+    assert "in two ways, “ston” (stone) and “ton” (town), often" in note.explanation
     assert [_pieces(r)[-1] for r in readings[:2]] == ["ton", "ston"]
 
 
 def test_an_ending_no_reading_has_changes_nothing(monkeypatch, bundle_swapper):
     entry = {"scholar_endings": ["ton", "zton"]}
-    _, *readings = _explain_with(monkeypatch, bundle_swapper, "Alston", entry)
+    note, *readings = _explain_with(monkeypatch, bundle_swapper, "Alston", entry)
+    assert "“ton” (town) and “zton”, often" in note.explanation
     assert readings == _explain_with(monkeypatch, bundle_swapper, "Alston")
 
 

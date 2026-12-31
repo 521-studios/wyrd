@@ -39,9 +39,10 @@ _LIKELY_SPLIT = 0.75
 
 # The two readings can be of different places (Alveston) or of one (Middlestone).
 _TWO_ENDINGS_NOTE = (
-    "Scholars read the end of this name in two ways, “{}” and “{}”, "
-    "often because more than one place has it."
+    "Scholars read the end of this name in two ways, {} and {}, "
+    "often because several places share the name."
 )
+_ENDING_MEANINGS = {"ston": "stone", "stone": "stone", "ton": "town", "tone": "town"}
 
 # Shown ahead of the readings for names whose scholars give no breakdown.
 _SCHOLAR_NOTES = {
@@ -162,7 +163,12 @@ class KenningExplain(Generator):
         note = _SCHOLAR_NOTES.get(canonical_entry.get("scholar_label", ""))
         if len(endings) > 1:
             ordered = _one_of_each_ending_first(ordered, endings, glossless)
-            note = _TWO_ENDINGS_NOTE.format(*endings)
+            note = _TWO_ENDINGS_NOTE.format(
+                *(
+                    f"“{e}” ({_ENDING_MEANINGS[e]})" if e in _ENDING_MEANINGS else f"“{e}”"
+                    for e in endings
+                )
+            )
         notes = [GenerationResult(result=text, explanation=note)] if note else []
         return notes + [
             _build_decomposition_result(
