@@ -524,7 +524,8 @@ def _load_joiners() -> dict[str, list[tuple[str, int]]]:
 @lru_cache(maxsize=1)
 def _load_canonical_decompositions() -> dict[str, dict[str, str]]:
     """Load the bundle's per-toponym canonical decomposition map
-    (wyrd-h8k1). Returns ``{modern_name: {"signature", "source"}}``."""
+    (wyrd-h8k1). Returns ``{modern_name: {"signature", "source"}}``, some
+    with a ``"scholar_label"`` as well or instead (wyrd-h28r)."""
     return load_canonical_decompositions(_runtime_db_bundle_dict())
 
 

@@ -50,7 +50,9 @@ def collect_canonical_decompositions(db: LexiconDB) -> dict[str, dict[str, str]]
     matcher's alternatives (wyrd-h8k1).
 
     Output shape:
-    ``{modern_name: {"signature": sha1_hex, "source": canonical_source}}``.
+    ``{modern_name: {"signature": sha1_hex, "source": canonical_source}}``,
+    plus ``"scholar_label"`` where :func:`_scholar_labels` has one. A name
+    with a label but no canonical pick carries only the label.
 
     Multiple toponym rows sharing a ``modern_name`` (one per region)
     collapse to one canonical: a scholar pick if any row has one, then the
@@ -114,4 +116,34 @@ def collect_canonical_decompositions(db: LexiconDB) -> dict[str, dict[str, str]]
             "signature": row["decomposition_signature"],
             "source": row["canonical_source"] or "",
         }
+    for name, label in _scholar_labels(db).items():
+        out.setdefault(name, {})["scholar_label"] = label
     return out
+
+
+def _scholar_labels(db: LexiconDB) -> dict[str, str]:
+    """``{modern_name: "Obscure element" | "River-name"}`` for names where that
+    is all the Key to English Place-Names (KEPN) records, so no breakdown into
+    words has a scholar behind it (wyrd-h28r).
+
+    KEPN's other placeholders (saint, family, place and tribal names) are left
+    out: those names often do break down, as in Woodgreen. So is a name whose
+    entries disagree, or that has any real element in any region.
+    """
+    return dict(
+        db.conn.execute(
+            """
+            SELECT t.modern_name, MIN(e.canonical_form)
+              FROM toponym t
+              JOIN toponym_etymology te ON te.toponym_id = t.id
+              JOIN toponym_etymology_element tee ON tee.toponym_etymology_id = te.id
+              JOIN etymon e ON e.id = tee.etymon_id
+             GROUP BY t.modern_name
+            HAVING COUNT(DISTINCT e.canonical_form) = 1
+               AND MIN(e.canonical_form) IN ('Obscure element', 'River-name')
+               AND MIN(e.language) = 'unknown' AND MAX(e.language) = 'unknown'
+               AND MIN(te.source_id) = 'kepn' AND MAX(te.source_id) = 'kepn'
+             ORDER BY t.modern_name
+            """
+        ).fetchall()
+    )

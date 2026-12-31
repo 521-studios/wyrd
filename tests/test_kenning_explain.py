@@ -517,6 +517,29 @@ def test_canonical_outside_the_populators_cap_is_still_marked(monkeypatch):
 
 
 @pytest.mark.parametrize(
+    ("label", "says"), [("Obscure element", "obscure"), ("River-name", "river name")]
+)
+@pytest.mark.parametrize("stored_pick", [False, True])
+def test_scholar_label_leads_and_the_readings_follow(monkeypatch, label, says, stored_pick):
+    """wyrd-h28r: London led with lon + don, though scholars call it obscure."""
+    entry = {}
+    if stored_pick:
+        per_word = _splits_of("Saint Mary")
+        glossless = _glossless_usages(per_word, _load_meanings()[0])
+        [(_, best)] = _best_readings(per_word, glossless, 1)
+        entry = {"signature": _stored_signature(best), "source": "tiebreaker"}
+    target = "wyrd.generators.kenning.generators.kenning_explain._load_canonical_decompositions"
+    monkeypatch.setattr(target, lambda: {"Saint Mary": entry})
+    plain = KenningExplain().generate_all({"name": "Saint Mary"}, 0)
+    monkeypatch.setattr(target, lambda: {"Saint Mary": {**entry, "scholar_label": label}})
+    note, *readings = KenningExplain().generate_all({"name": "Saint Mary"}, 0)
+    assert says in note.explanation
+    assert (note.result, note.components, note.canonical) == ("Saint Mary", [], False)
+    assert readings == plain
+    assert plain[0].canonical is stored_pick
+
+
+@pytest.mark.parametrize(
     "generator", ["kenning-explain", "kenning-render", "kenning-creature", "kenning-rewind"]
 )
 def test_overlong_name_is_a_400(client, generator):

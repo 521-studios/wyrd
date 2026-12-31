@@ -29,6 +29,18 @@ from wyrd.registry import GenerationResult, Generator
 # search of 64 combinations misses 275, 1,000 misses 8 and 10,000 misses 3.
 _CANONICAL_SEARCH_COMBOS = 10_000
 
+# Shown ahead of the readings for names whose scholars give no breakdown.
+_SCHOLAR_NOTES = {
+    "Obscure element": (
+        "Scholars list the origin of this name as obscure (Key to English Place-Names). "
+        "The breakdowns below only match its spelling."
+    ),
+    "River-name": (
+        "Scholars trace this name to a river name (Key to English Place-Names). "
+        "The breakdowns below only match its spelling."
+    ),
+}
+
 
 class KenningExplain(Generator):
     # Co-located in the `kenning` package rather than `wyrd/generators/kenning_explain/`
@@ -99,9 +111,9 @@ class KenningExplain(Generator):
         # ``canonical_decompositions`` field — this codepath is
         # transparent to legacy data.
         canonical_map = _load_canonical_decompositions()
-        canonical_entry = canonical_map.get(text)
-        canonical_signature = canonical_entry["signature"] if canonical_entry else None
-        canonical_source = canonical_entry["source"] if canonical_entry else None
+        canonical_entry = canonical_map.get(text) or {}
+        canonical_signature = canonical_entry.get("signature")
+        canonical_source = canonical_entry.get("source")
 
         # A usage's other senses (-y as both "district" and "island") are
         # combined inside _build_explanation_part.
@@ -126,7 +138,9 @@ class KenningExplain(Generator):
             ordered = [canonical_words, *others][:_MAX_DECOMPOSITIONS]
         else:
             ordered = [words for _, words in readings]
-        return [
+        note = _SCHOLAR_NOTES.get(canonical_entry.get("scholar_label", ""))
+        notes = [GenerationResult(result=text, explanation=note)] if note else []
+        return notes + [
             _build_decomposition_result(
                 text,
                 words,

@@ -901,7 +901,9 @@ def load_canonical_decompositions(data) -> dict[str, dict[str, str]]:
     """Extract the per-toponym canonical decomposition map from a
     bundle (wyrd-h8k1 Phase 3b).
 
-    Returns ``{modern_name: {"signature": sha1_hex, "source": label}}``.
+    Returns ``{modern_name: {"signature": sha1_hex, "source": label}}``,
+    with ``"scholar_label"`` where the bundle has one (wyrd-h28r). An entry
+    may carry only that label, and then has no ``signature``.
     Empty for legacy list-shape bundles AND for dict-shape bundles
     that don't carry a ``canonical_decompositions`` field. Callers
     (the explainer) can rely on ``.get(name)`` returning ``None`` when
@@ -922,13 +924,14 @@ def load_canonical_decompositions(data) -> dict[str, dict[str, str]]:
     for name, entry in raw.items():
         if not isinstance(entry, dict):
             continue
+        kept: dict[str, str] = {}
         signature = entry.get("signature")
-        if not isinstance(signature, str) or not signature:
-            continue
-        out[name] = {
-            "signature": signature,
-            "source": entry.get("source") or "",
-        }
+        if isinstance(signature, str) and signature:
+            kept = {"signature": signature, "source": entry.get("source") or ""}
+        if entry.get("scholar_label"):
+            kept["scholar_label"] = entry["scholar_label"]
+        if kept:
+            out[name] = kept
     return out
 
 
