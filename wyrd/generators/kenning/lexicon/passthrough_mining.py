@@ -150,6 +150,7 @@ def _load_breakdowns(
         JOIN toponym t ON t.id = te.toponym_id
         JOIN toponym_etymology_element tee ON tee.toponym_etymology_id = te.id
         JOIN etymon e ON e.id = tee.etymon_id
+        WHERE e.merged_into_id IS NULL
         """
     ):
         name[row["tid"]] = row["nm"]

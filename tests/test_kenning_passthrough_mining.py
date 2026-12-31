@@ -124,6 +124,17 @@ def test_extracts_cross_scholar_passthrough(tmp_path):
     assert p.sample_toponyms == ("Aldington",)
 
 
+def test_breakdown_elements_on_a_merged_etymon_are_skipped(tmp_path):
+    init_schema(tmp_path / "lexicon.db")
+    db, ids = _world(tmp_path)
+    merged = _etymon(db, "Alda")
+    db.conn.execute("UPDATE etymon SET merged_into_id = ? WHERE id = ?", (ids["ald"], merged))
+    _breakdown(db, 1, [merged])
+    passthroughs = extract_cross_scholar_passthroughs(db, index=load_cluster_index(db))
+    db.close()
+    assert [p.composite_form for p in passthroughs] == ["ington"]
+
+
 def test_emits_validated_composed_of_assertions(tmp_path):
     init_schema(tmp_path / "lexicon.db")
     db, ids = _world(tmp_path)
