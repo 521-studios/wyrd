@@ -763,7 +763,32 @@ def test_all_decompositions_keeps_the_best_split_when_capped():
 
     assert [str(m.usage) for m in decomps[0]] == [word]
     assert len(decomps) == MAX_DECOMPOSITIONS_PER_POSITION
+
+
+def test_all_decompositions_flags_an_exactly_full_cap():
+    """100 x 100 splits via ``x`` fill the cap exactly, so ``xy`` is dropped."""
+    units = {"x": 100, "y": 99, "xy": 1}
+    trie = build_morpheme_trie({u: [_meaning(u) for _ in range(k)] for u, k in units.items()})
+
+    with pytest.warns(DecompositionTruncatedWarning):
+        decomps = all_decompositions("xy", trie)
+
+    assert [str(m.usage) for m in decomps[0]] == ["xy"]
+
+
+def test_all_decompositions_does_not_repeat_best_splits_when_capped():
+    trie = build_morpheme_trie({"a": [_meaning("a"), _meaning("a-")]})
+
+    with pytest.warns(DecompositionTruncatedWarning):
+        decomps = all_decompositions("a" * 20 + "zz", trie)
+
     assert len({tuple(d) for d in decomps}) == len(decomps)
+
+
+def test_all_decompositions_keeps_walk_order_when_not_capped():
+    trie = build_morpheme_trie({u: [_meaning(u)] for u in ("a", "aaa")})
+
+    assert [str(m.usage) for m in all_decompositions("aaa", trie)[0]] == ["a", "a", "a"]
 
 
 def test_all_decompositions_does_not_warn_on_normal_inputs():
