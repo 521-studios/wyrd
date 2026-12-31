@@ -17,6 +17,7 @@ from wyrd.generators.kenning import (
     _resolve_era_param,
     _resolve_era_render_language,
     _resolve_stratum_param,
+    _supplied_words,
 )
 from wyrd.generators.kenning.errors import EmptyEligiblePool
 from wyrd.generators.kenning.runtime.word import (
@@ -360,12 +361,12 @@ def _validate_target(params: dict[str, Any]) -> tuple[list[list[str]], int, int]
     """Validate ``words`` / ``word_index`` / ``morpheme_index`` and return the
     per-word usage strings plus the target indices. Raises ValueError (→ 400
     bad_params) on any malformed input."""
-    words = params.get("words")
-    if not isinstance(words, list) or not words:
+    words = _supplied_words(params)
+    if not words:
         raise ValueError("words is required (the morphemes_by_word breakdown)")
     usages: list[list[str]] = []
     for word in words:
-        if not isinstance(word, list) or not word:
+        if not word:
             raise ValueError("words must be a non-empty list of non-empty morpheme lists")
         word_usages = []
         for morph in word:

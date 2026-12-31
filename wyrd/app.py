@@ -16,6 +16,8 @@ from wyrd.generators.kenning.errors import EmptyEligiblePool
 from wyrd.seed import MAX_SAFE_INTEGER, resolve_seed, rng_for
 
 MAX_COUNT = 10
+# The largest real body, a defect report, is about 50 kB.
+MAX_BODY_BYTES = 512 * 1024
 
 _logger = logging.getLogger(__name__)
 
@@ -50,6 +52,7 @@ def create_app() -> Flask:
     _configure_logging()
     registry.discover()
     app = Flask(__name__)
+    app.config["MAX_CONTENT_LENGTH"] = MAX_BODY_BYTES
 
     # wyrd-20pz: SPA-serving moved out of Flask. Production: CloudFront
     # serves the SPA from S3; Lambda handles /api/* only. Dev: run
@@ -109,6 +112,11 @@ def create_app() -> Flask:
     @app.errorhandler(404)
     def not_found(_):
         return jsonify({"error": "not_found"}), 404
+
+    @app.errorhandler(413)
+    def body_too_large(_):
+        detail = f"request body is over {MAX_BODY_BYTES} bytes"
+        return jsonify({"error": "body_too_large", "detail": detail}), 413
 
     # wyrd-g1wp: SnapStart. create_app() runs at Lambda INIT (lambda_handler
     # imports + calls it at module load), so this is the snapshot point. Register

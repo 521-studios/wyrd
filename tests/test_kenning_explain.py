@@ -22,6 +22,7 @@ from wyrd.generators.kenning import (
     _decomposition_signature,
     _load_meanings,
     _required_name,
+    _supplied_words,
 )
 from wyrd.generators.kenning.generators.kenning_explain import (
     _best_readings,
@@ -593,6 +594,35 @@ def test_overlong_name_is_a_400(client, generator):
     resp = client.post(f"/api/{generator}", json={"name": "a" * (_MAX_NAME_LENGTH + 1)})
     assert resp.status_code == 400
     assert "too long" in resp.get_json()["detail"]
+
+
+_AT_LIMIT = [[{"usage": "-ton"}] * _MAX_NAME_LENGTH]
+
+
+@pytest.mark.parametrize("generator", ["kenning-rewind", "kenning-regenerate-morpheme"])
+@pytest.mark.parametrize(
+    ("words", "says"),
+    [
+        ([*_AT_LIMIT, [{"usage": "-ton"}]], "too many"),
+        ([[]] * (_MAX_NAME_LENGTH + 1), "too many"),
+        ([[{"usage": "a" * (_MAX_NAME_LENGTH + 1)}]], "too long"),
+        ([[{"usage": 5}]], "must be a string"),
+        ([5], "list of morpheme lists"),
+        (5, "list of morpheme lists"),
+    ],
+)
+def test_bad_words_are_a_400(client, generator, words, says):
+    """wyrd-ycge: 20,000 morphemes took regenerate 24 s and 1.2 GB."""
+    target = {"name": "Stanton", "word_index": 0, "morpheme_index": 0}
+    resp = client.post(f"/api/{generator}", json={**target, "words": words})
+    assert resp.status_code == 400
+    assert says in resp.get_json()["detail"]
+
+
+def test_words_at_the_limit_are_accepted():
+    assert _supplied_words({"words": _AT_LIMIT}) == _AT_LIMIT
+    longest = [[{"usage": "a" * _MAX_NAME_LENGTH}]]
+    assert _supplied_words({"words": longest}) == longest
 
 
 def test_name_limit_counts_collapsed_whitespace():
