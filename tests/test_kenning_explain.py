@@ -682,10 +682,10 @@ def _stored_split(name, *pieces):
     )
 
 
-def test_namesakes_with_different_endings_get_a_note_and_both_readings(monkeypatch, bundle_swapper):
+def test_a_name_read_two_ways_gets_a_note_and_both_readings(monkeypatch, bundle_swapper):
     entry = {"scholar_endings": ["ston", "ton"]}
     note, *readings = _explain_with(monkeypatch, bundle_swapper, "Alston", entry)
-    assert "More than one place has this name" in note.explanation
+    assert "in two ways, “ston” and “ton”" in note.explanation
     assert [_pieces(r)[-1] for r in readings[:2]] == ["ton", "ston"]
 
 
@@ -698,6 +698,18 @@ def test_an_ending_no_reading_has_changes_nothing(monkeypatch, bundle_swapper):
 def test_every_word_of_a_name_counts_its_unlikely_ending(monkeypatch, bundle_swapper):
     lead = _explain_with(monkeypatch, bundle_swapper, "Alston Bishopston")[0]
     assert _pieces(lead) == ["al", "s", "ton", "bishop", "s", "ton"]
+
+
+def test_the_scholars_ending_is_only_for_the_last_word(monkeypatch, bundle_swapper):
+    entry = {"scholar_endings": ["ston"]}
+    lead = _explain_with(monkeypatch, bundle_swapper, "Alston Bishopston", entry)[0]
+    assert _pieces(lead) == ["al", "s", "ton", "bishop", "ston"]
+
+
+def test_an_s_that_starts_a_word_is_not_a_possessive(monkeypatch, bundle_swapper):
+    readings = _explain_with(monkeypatch, bundle_swapper, "ston")
+    assert ["s", "ton"] in [_pieces(r) for r in readings]
+    assert not any("possessive" in r.explanation for r in readings)
 
 
 def test_an_automatic_pick_yields_to_the_likelier_ending(monkeypatch, bundle_swapper):

@@ -493,8 +493,8 @@ def extract_genitive_priors(
 def scholar_endings(db: LexiconDB) -> dict[str, list[str]]:
     """``{modern_name: endings}``: how the scholars read the end of each name
     that has a genitive-overlap pair. ``["ton"]`` is a town, ``["ston"]`` a
-    stone, and both when places sharing the name differ. Places they don't
-    settle are left out."""
+    stone, and both when entries for the name differ. Entries that don't
+    settle it are left out."""
     data = load_classifier_data(db)
     has_s = {
         row["id"]

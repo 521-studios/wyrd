@@ -197,6 +197,9 @@ def test_scholar_endings_per_name(db, ston_world):
     w = {**ston_world, "worth": _etymon(db, "worð", cluster=True)}
     _reflex(db, "worth", "post", w["worth"])
     _reflex(db, "sworth", "post", w["worth"])
+    for form, surface in (("lēah", "ley"), ("lǣge", "sley"), ("tūr", "tour"), ("Stūr", "stour")):
+        w[form] = _etymon(db, form, cluster=True)
+        _reflex(db, surface, "post", w[form])
     breakdowns = (
         ("Bishopston", "Kent", ["bishop", "tun"]),
         ("Rudston", "Kent", ["rud", "stan"]),
@@ -207,6 +210,8 @@ def test_scholar_endings_per_name(db, ston_world):
         ("Bishopton", "Kent", ["bishop", "tun"]),
         ("Elstón", "Kent", ["tun"]),
         ("Rudsworth", "Kent", ["rud", "worth"]),
+        ("Rudsley", "Kent", ["rud", "lǣge"]),
+        ("East Stour", "Kent", ["Stūr"]),
     )
     for name, region, elements in breakdowns:
         cur = db.conn.execute(
@@ -218,8 +223,10 @@ def test_scholar_endings_per_name(db, ston_world):
     db.commit()
     expected = {
         "Bishopston": ["ton"],
+        "East Stour": ["stour"],
         "Elstón": ["ton"],
         "Kinston": ["ton"],
+        "Rudsley": ["ley"],
         "Rudston": ["ston"],
         "Rudsworth": ["worth"],
         "Twoston": ["ston", "ton"],

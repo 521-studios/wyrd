@@ -37,8 +37,10 @@ _CANONICAL_SEARCH_COMBOS = 10_000
 # and ``scot`` (2026-12-31 bundle). The next, 0.67, rests on a name or two.
 _LIKELY_SPLIT = 0.75
 
-_NAMESAKES_NOTE = (
-    "More than one place has this name. Scholars read “{}” at the end of some and “{}” in others."
+# The two readings can be of different places (Alveston) or of one (Middlestone).
+_TWO_ENDINGS_NOTE = (
+    "Scholars read the end of this name in two ways, “{}” and “{}”, "
+    "often because more than one place has it."
 )
 
 # Shown ahead of the readings for names whose scholars give no breakdown.
@@ -160,7 +162,7 @@ class KenningExplain(Generator):
         note = _SCHOLAR_NOTES.get(canonical_entry.get("scholar_label", ""))
         if len(endings) > 1:
             ordered = _one_of_each_ending_first(ordered, endings, glossless)
-            note = _NAMESAKES_NOTE.format(*endings)
+            note = _TWO_ENDINGS_NOTE.format(*endings)
         notes = [GenerationResult(result=text, explanation=note)] if note else []
         return notes + [
             _build_decomposition_result(
