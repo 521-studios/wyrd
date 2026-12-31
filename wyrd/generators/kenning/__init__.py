@@ -1208,13 +1208,13 @@ def _gloss_dedup_key(gloss: str) -> str:
     return k.strip(" .,;:").strip()
 
 
-def _without_shown_opening(gloss: str, shown: set[str]) -> str:
-    """``"A cottage.; Lane"`` -> ``"Lane"`` once ``"A cottage."`` is shown.
-    ``shown`` holds ``_gloss_dedup_key`` values."""
+def _without_shown_opening(gloss: str, shown: str) -> str:
+    """``"A cottage.; Lane"`` -> ``"Lane"`` when ``shown`` is the
+    ``_gloss_dedup_key`` of ``"A cottage."``."""
     parts = gloss.split(";")
-    for i in range(len(parts) - 1, 0, -1):
-        if _gloss_dedup_key(";".join(parts[:i])) in shown:
-            return re.sub(r"^(?:or|and)\s+", "", ";".join(parts[i:]).strip())
+    for i in range(1, len(parts)):
+        if _gloss_dedup_key(";".join(parts[:i])) == shown:
+            return ";".join(parts[i:]).strip()
     return gloss
 
 
@@ -1226,7 +1226,7 @@ def _meaning_groups(meanings: list[Meaning]) -> list[list[str]]:
     ~50-item list (the 'denu-' mess) — lets the card show the senses visually
     separated. Within each group, glosses are deduped article/case/punct-
     insensitively (keeping the shortest representative), and a gloss that opens
-    with one already shown keeps only what it adds. Pure-derivative
+    with the one right before it keeps only what it adds. Pure-derivative
     siblings (no semantic gloss) are dropped. Order follows _rank_siblings."""
     groups: list[list[str]] = []
     seen_global: set[str] = set()  # a gloss shows once, in its FIRST group
@@ -1235,7 +1235,8 @@ def _meaning_groups(meanings: list[Meaning]) -> list[list[str]]:
         rep: dict[str, str] = {}
         order: list[str] = []
         for g in semantic:
-            g = _without_shown_opening(g, seen_global | rep.keys())
+            if order:
+                g = _without_shown_opening(g, order[-1])
             k = _gloss_dedup_key(g)
             if not k or k in seen_global:
                 continue
