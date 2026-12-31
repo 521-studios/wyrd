@@ -95,9 +95,6 @@ class KenningExplain(Generator):
         text = _required_name(params)
         meaning_db, _ = _load_meanings()
         name_obj = Name(text)
-        # Not the pickled matcher: it holds every homograph, and the repeats
-        # would crowd the canonical split out of the matcher's cap. This
-        # smaller trie also builds faster than the pickle loads.
         find_all_splits(name_obj, meaning_db)
         per_word = [name_obj.words[word] for word in text.split()]
         if not per_word:
