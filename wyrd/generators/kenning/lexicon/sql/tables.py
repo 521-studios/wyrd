@@ -430,6 +430,9 @@ toponym_etymology_element = Table(
         Text,
         CheckConstraint("confidence IN ('high', 'medium', 'low')"),
     ),
+    # wyrd-z3me: 0-based order in the modern name (derive-surface-order).
+    # ``ordinal`` is the scholar's order. NULL = not derived.
+    Column("surface_ordinal", Integer),
     PrimaryKeyConstraint("toponym_etymology_id", "ordinal"),
 )
 # wyrd-53ep: the PK is (toponym_etymology_id, ordinal), so a `WHERE etymon_id = ?`

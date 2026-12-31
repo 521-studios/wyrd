@@ -37,8 +37,7 @@ def lexicon_recompute_reflex_productivity(db_path: Path) -> None:
     """Recompute reflex.productivity counts from corpus observations.
 
     Reads ``toponym_etymology_element`` joined against ``reflex_etymon``
-    + ``reflex`` (matching on etymon + the (ordinal, element_count)-
-    derived position), counts distinct toponyms per reflex, and writes
+    + ``reflex`` (matching on etymon + position), counts distinct toponyms per reflex, and writes
     the result back to ``reflex.productivity``.
 
     Atomic + idempotent. Safe to re-run after corpus updates — the

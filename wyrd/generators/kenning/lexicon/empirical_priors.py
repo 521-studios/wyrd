@@ -53,6 +53,7 @@ from wyrd.generators.kenning.lexicon import LexiconDB
 # package couples correctness to __init__ statement order; the submodule import is
 # ordering-independent (bundle carries no back-edge to empirical_priors).
 from wyrd.generators.kenning.lexicon.bundle import _LANG_CODE_TO_JSON_FIELD
+from wyrd.generators.kenning.lexicon.sql.queries.reflex import ELEMENT_SLOTS
 from wyrd.generators.kenning.vectors.schemas import EmpiricalPriors
 
 # Culture inference from toponym.country. v1 covers the English slice
@@ -159,13 +160,13 @@ def era_midpoint_for_culture(culture: str, year: int) -> int | None:
     return None
 
 
-def _position_label(ordinal: int, element_count: int) -> PositionLabel:
-    """Derive a position label from (ordinal, element_count).
+def _position_label(slot: int, element_count: int) -> PositionLabel:
+    """Derive a position label from (slot, element_count).
 
     Single-element 'words' use ``'bare'`` — the sole morpheme, matching
     D40's derived-position vocabulary (sole piece → ``bare``, first →
     ``pre``, interior → ``inner``, last → ``post``). Multi-element
-    compounds use ``'pre'`` / ``'inner'`` / ``'post'`` by ordinal.
+    compounds use ``'pre'`` / ``'inner'`` / ``'post'`` by slot.
 
     wyrd-nkiq: this MUST agree with the runtime lookup label
     (``runtime.vector_name_select._slot_position_label``), which resolves
@@ -177,9 +178,9 @@ def _position_label(ordinal: int, element_count: int) -> PositionLabel:
     """
     if element_count == 1:
         return "bare"
-    if ordinal == 0:
+    if slot == 0:
         return "pre"
-    if ordinal == element_count - 1:
+    if slot == element_count - 1:
         return "post"
     return "inner"
 
@@ -275,23 +276,17 @@ class ExtractionResult:
 # SQL: one row per (toponym_etymology_element x tag). Etymon_tag is
 # LEFT-joined so untagged etymons come through with tag=NULL and get
 # counted into ``skipped_no_tag`` rather than silently dropped at the
-# SQL layer. The ``cnt`` derived-table subquery counts elements per
-# etymology so we can derive position via (ordinal, element_count).
-_EXTRACT_SQL = """
+# SQL layer.
+_EXTRACT_SQL = f"""
 SELECT
-    tee.ordinal                AS ordinal,
-    cnt.element_count          AS element_count,
+    tee.slot                   AS slot,
+    tee.element_count          AS element_count,
     t.country                  AS country,
     te.attested_year           AS attested_year,
     e.canonical_form           AS canonical_form,
     e.language                 AS language,
     tag.tag                    AS tag
-FROM toponym_etymology_element tee
-JOIN (
-    SELECT toponym_etymology_id, COUNT(*) AS element_count
-    FROM toponym_etymology_element
-    GROUP BY toponym_etymology_id
-) cnt ON cnt.toponym_etymology_id = tee.toponym_etymology_id
+FROM ({ELEMENT_SLOTS}) tee
 JOIN toponym_etymology te ON te.id = tee.toponym_etymology_id
 JOIN toponym t              ON t.id = te.toponym_id
 JOIN etymon e               ON e.id = tee.etymon_id
@@ -376,7 +371,7 @@ def _classify_prior_row(row) -> tuple[str, _NativeKey | None, _LoanKey | None]:
     if tag is None:
         return "skipped_no_tag", None, None
 
-    position = _position_label(row["ordinal"], row["element_count"])
+    position = _position_label(row["slot"], row["element_count"])
     # wyrd-3x9e: normalize the celtic family to its runtime representative for the
     # lemma_ref key ONLY. loan_key.donor below keeps the raw language — donor
     # identity is a separate axis, outside this celtic-scoped fix.
