@@ -625,6 +625,12 @@ def test_words_at_the_limit_are_accepted():
     assert _supplied_words({"words": longest}) == longest
 
 
+def test_rewind_skips_words_entries_without_a_usage(client):
+    words = [[{"usage": "-ton"}, {"usage": None}, {}, None]]
+    resp = client.post("/api/kenning-rewind", json={"name": "Stanton", "words": words})
+    assert resp.status_code == 200
+
+
 def test_name_limit_counts_collapsed_whitespace():
     at_limit = "a " * (_MAX_NAME_LENGTH // 2 - 1) + "aa"
     assert len(at_limit) == _MAX_NAME_LENGTH

@@ -98,6 +98,9 @@ def create_app() -> Flask:
     @app.post("/api/<generator_name>")
     def generate_post(generator_name: str):
         body = request.get_json(silent=True) or {}
+        if not isinstance(body, dict):
+            detail = "body must be a JSON object"
+            return jsonify({"error": "bad_params", "detail": detail}), 400
         return _dispatch(generator_name, body)
 
     @app.post("/api/defects")
