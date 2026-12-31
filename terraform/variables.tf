@@ -43,7 +43,7 @@ variable "enabled_feature_flags" {
   # wyrd-e2b4: cohesion is now functional (slot-relative tag co-occurrence
   # bias) + validated diversity-safe across all 5 cultures, so surface its
   # slider in production alongside novelty.
-  default = ["novelty", "cohesion"]
+  default = ["novelty", "cohesion", "rewind"]
 }
 
 # wyrd-rogd.13: naked<->structured threshold for bare word-sequence placement
