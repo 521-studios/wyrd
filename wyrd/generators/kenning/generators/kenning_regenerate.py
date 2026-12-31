@@ -266,19 +266,31 @@ class KenningRegenerateMorpheme(Generator):
         require_tags = (
             required_tags if required_tags and required_tags.isdisjoint(prior_tags) else frozenset()
         )
-        weighted = _weighted_pool_with_fallback(
-            name_gen,
-            non_position_eligible,
-            position=position,
-            qualifier=qualifier,
-            bucket_key=bucket_key,
-            request=request,
-            priors=priors,
-            knobs=knobs,
-            prior_tags=prior_tags,
-            slot_base_scores=slot_base_scores,
-            require_tags=require_tags,
+        after_saint = (
+            wi > 0
+            and len(usages[wi]) == len(usages[wi - 1]) == 1
+            and _slot_qualifier(ranked_first[wi - 1][0], usages[wi - 1][0]) == "saint"
         )
+        if after_saint and name_gen.saint_names:
+            weighted = name_gen.saint_pool(
+                novelty=knobs["novelty"],
+                exclude_tags=frozenset(knobs["exclude_tags"]),
+                require_tags=require_tags,
+            )
+        else:
+            weighted = _weighted_pool_with_fallback(
+                name_gen,
+                non_position_eligible,
+                position=position,
+                qualifier=qualifier,
+                bucket_key=bucket_key,
+                request=request,
+                priors=priors,
+                knobs=knobs,
+                prior_tags=prior_tags,
+                slot_base_scores=slot_base_scores,
+                require_tags=require_tags,
+            )
 
         # Operator decision (wyrd-y0lx): exclude the replaced morpheme and
         # every morpheme already in use elsewhere in the name. Fold by

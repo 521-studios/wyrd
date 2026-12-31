@@ -28,14 +28,22 @@ These tests pin:
 
 from __future__ import annotations
 
+import copy
+import random
+
+import pytest
+
 from wyrd.generators.kenning import (
     Kenning,
+    KenningRegenerateMorpheme,
+    _load_culture,
     _load_meanings,
     _load_saint_personal_names,
     _saint_personal_name_subjects,
     available_tags,
 )
 from wyrd.generators.kenning.runtime.meaning import Meaning
+from wyrd.generators.kenning.runtime.proportions import _with_saint_names
 from wyrd.generators.kenning.runtime.trie_matcher import (
     build_morpheme_trie,
     canonical_decomposition,
@@ -217,8 +225,9 @@ def test_synthesized_saint_meaning_does_not_break_kenning_generate() -> None:
             # whitespace would make 'John not in [\"John-tun\"]' pass
             # because the string-membership check compares whole tokens.
             words = result.result.replace("-", " ").split()
+            usages = {c["usage"] for c in result.components}
             for token in saint_tokens:
-                assert token not in words, (
+                assert token not in words or "saint" in usages, (
                     f"config={config} seed={s}: base name {result.result!r} "
                     f"unexpectedly contains saint token {token!r}; synthesized "
                     f"subjects may be leaking into the standard generation pool"
@@ -243,3 +252,88 @@ def test_saint_morphemes_use_correct_language_field() -> None:
     assert "old_french" in giles_post[0].sources, (
         f"Giles should source from old_french; got {list(giles_post[0].sources)!r}"
     )
+
+
+# --- wyrd-3vim: the name after ``Saint`` is a saint's ---
+
+_S = (("bare", "saint", "single"),)
+_N = (("bare", "name", "single"),)
+_WORD = (("bare", "single"),)
+_COMPOUND = (("pre",), ("post",))
+
+
+@pytest.mark.parametrize(
+    ("struct", "expected"),
+    [
+        ((_S, _WORD), (_S, _N)),
+        ((_S, _COMPOUND, _WORD), (_S, _N, _WORD)),
+        ((_COMPOUND, _S), (_COMPOUND, _S, _N)),
+        ((_COMPOUND, _WORD), (_COMPOUND, _WORD)),
+        ((((("pre", "saint"), ("post",))), _WORD), ((("pre", "saint"), ("post",)), _WORD)),
+    ],
+)
+def test_one_lone_name_follows_each_saint(struct, expected) -> None:
+    assert _with_saint_names(struct) == expected
+
+
+@pytest.fixture
+def saint_generator():
+    """The english generator, cut down to ``Saint`` structures of a few shapes."""
+    gen, _ = _load_culture("english")
+    cut = copy.copy(gen)
+    cut.structs = {
+        _with_saint_names(s): 1 for s in ((_S, _COMPOUND), (_COMPOUND, _S), (_S, _WORD, _WORD))
+    }
+    return cut
+
+
+def _names(generator, monkeypatch, seeds, **params):
+    monkeypatch.setattr(
+        "wyrd.generators.kenning.generators.kenning._load_culture", lambda _: (generator, None)
+    )
+    params = {"culture": "english", "era": "present-day", **params}
+    return [Kenning().generate(params, seed=s).result.split() for s in range(seeds)]
+
+
+def test_saint_is_followed_by_a_saints_name(saint_generator, monkeypatch) -> None:
+    saints = {entry["name"] for entry in _load_saint_personal_names()}
+    names = _names(saint_generator, monkeypatch, 30)
+    after = [words[words.index("Saint") + 1] for words in names]
+    assert set(after) <= saints
+    assert len(set(after)) > 3
+
+
+def test_a_required_tag_survives_the_saints_name() -> None:
+    gen, _ = _load_culture("english")
+    water = Meaning("mere", ["water"], [], {})
+    kwargs = {"novelty": 0, "exclude_tags": frozenset(), "required_tags": frozenset({"water"})}
+    rng = random.Random(0)
+    assert gen._name_saints(rng, (_S, _N), [None, water], **kwargs) == []
+    assert gen._name_saints(rng, (_S, _N, _WORD), [None, None, water], **kwargs)[2] is water
+
+
+def test_no_saint_when_their_tag_is_excluded(monkeypatch) -> None:
+    gen, _ = _load_culture("english")
+    assert gen.saint_pool(novelty=0, exclude_tags=frozenset({"personal-name"})) == []
+    rng = random.Random(0)
+    picked = [None, None]
+    kwargs = {"novelty": 0, "exclude_tags": frozenset({"saint"}), "required_tags": frozenset()}
+    assert gen._name_saints(rng, (_S, _N), picked, **kwargs) == []
+    assert gen._name_saints(rng, (_WORD, _N), picked, **kwargs) is picked
+
+
+def test_common_dedications_are_likelier() -> None:
+    gen, _ = _load_culture("english")
+    weights = {m.usage: w for m, w in gen.saint_pool(novelty=0, exclude_tags=frozenset())}
+    assert weights["Mary"] > 5 * weights["Bede"]
+    flat = {w for _, w in gen.saint_pool(novelty=1, exclude_tags=frozenset())}
+    assert max(flat) == pytest.approx(min(flat))
+
+
+def test_rerolling_a_saints_name_gives_another_saint() -> None:
+    saints = {entry["name"] for entry in _load_saint_personal_names()} - {"Mary"}
+    words = [[{"usage": "Saint"}], [{"usage": "Mary"}]]
+    for seed in range(10):
+        params = {"culture": "english", "words": words, "word_index": 1, "morpheme_index": 0}
+        [result] = KenningRegenerateMorpheme().generate_all(params, seed)
+        assert result.morphemes_by_word[1][0]["usage"] in saints
