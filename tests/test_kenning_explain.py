@@ -632,6 +632,7 @@ def _pieces(result) -> list[str]:
         ("Bishopston", None, ["bishop", "s", "ton"]),
         ("Bishopston", ["ston"], ["bishop", "ston"]),
         ("Bishopston Green", ["green"], ["bishop", "s", "ton", "green"]),
+        ("West Alston", None, ["west", "al", "s", "ton"]),
         ("Alwestton", None, ["al", "west", "ton"]),
         ("Ston", None, ["ston"]),
         ("Baston", None, ["baston"]),
@@ -694,6 +695,19 @@ def test_a_name_read_two_ways_gets_a_note_and_both_readings(monkeypatch, bundle_
     note, *readings = _explain_with(monkeypatch, bundle_swapper, "Alston", entry)
     assert "in two ways, “ston” (stone) and “ton” (town), often" in note.explanation
     assert [_pieces(r)[-1] for r in readings[:2]] == ["ton", "ston"]
+
+
+def test_the_long_spellings_are_glossed_too(monkeypatch, bundle_swapper):
+    entry = {"scholar_endings": ["stone", "tone"]}
+    note, *_ = _explain_with(monkeypatch, bundle_swapper, "Alston", entry)
+    assert "“stone” (stone) and “tone” (town)" in note.explanation
+
+
+def test_an_obscure_name_in_ston_keeps_its_own_note(monkeypatch, bundle_swapper):
+    entry = {"scholar_label": "Obscure element"}
+    note, reading, *_ = _explain_with(monkeypatch, bundle_swapper, "Alston", entry)
+    assert "obscure" in note.explanation
+    assert _pieces(reading) == ["al", "s", "ton"]
 
 
 def test_an_ending_no_reading_has_changes_nothing(monkeypatch, bundle_swapper):
