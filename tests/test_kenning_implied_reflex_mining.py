@@ -89,16 +89,17 @@ def test_houghton_residual_attribution(tmp_path):
     assert r.support == 1
 
 
-def test_element_on_a_merged_etymon_counts_as_its_survivor(tmp_path):
+def test_elements_on_merged_etymons_count_as_their_survivors(tmp_path):
     db = _db(tmp_path)
-    hoh = _etymon(db, "hōh")
-    tun = _etymon(db, "tūn")
-    merged = _etymon(db, "tun")
+    hoh, tun = _etymon(db, "hōh"), _etymon(db, "tūn")
+    merged_hoh, merged_tun = _etymon(db, "hoh"), _etymon(db, "tun")
     _reflex(db, "ton", "post", tun)
-    _breakdown(db, "Houghton", [(hoh, 0), (merged, 1)])
-    db.conn.execute(
-        "UPDATE etymon SET merged_into_id = ?, cognate_id = NULL WHERE id = ?", (tun, merged)
-    )
+    _breakdown(db, "Houghton", [(merged_hoh, 0), (merged_tun, 1)])
+    for merged, survivor in ((merged_hoh, hoh), (merged_tun, tun)):
+        db.conn.execute(
+            "UPDATE etymon SET merged_into_id = ?, cognate_id = NULL WHERE id = ?",
+            (survivor, merged),
+        )
     db.commit()
 
     (r,) = extract_implied_reflexes(db)
@@ -112,12 +113,14 @@ def test_breakdown_listing_one_etymon_twice_is_skipped(tmp_path):
     merged = _etymon(db, "tun")
     _reflex(db, "ton", "post", tun)
     _breakdown(db, "Houghtonton", [(hoh, 0), (tun, 1), (merged, 2)])
+    _breakdown(db, "Houghton", [(hoh, 0), (tun, 1)])
     db.conn.execute(
         "UPDATE etymon SET merged_into_id = ?, cognate_id = NULL WHERE id = ?", (tun, merged)
     )
     db.commit()
 
-    assert extract_implied_reflexes(db) == []
+    (r,) = extract_implied_reflexes(db)
+    assert r.sample_toponyms == ("Houghton",)
 
 
 def test_winterborne_residual_attribution(tmp_path):
