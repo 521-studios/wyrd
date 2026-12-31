@@ -346,7 +346,8 @@ def _scholar_form_sequences(db: LexiconDB, toponym_id: int) -> list[list[tuple[s
     for a toponym.
 
     One sequence per ``toponym_etymology`` row (one scholar's claim).
-    Each sequence is the etymon list ordered by ``ordinal``, with each
+    Each sequence is the etymon list in name order where that was derived
+    (``surface_ordinal``), else by ``ordinal``, with each
     etymon's ``language`` translated to its bundle ``lang_field`` via
     ``_LANG_CODE_TO_JSON_FIELD``. Etymons whose language doesn't map to
     a bundle field — OR whose ``canonical_form`` is empty — are dropped
@@ -364,7 +365,7 @@ def _scholar_form_sequences(db: LexiconDB, toponym_id: int) -> list[list[tuple[s
           JOIN toponym_etymology_element tee ON tee.toponym_etymology_id = te.id
           JOIN etymon e ON e.id = tee.etymon_id
          WHERE te.toponym_id = ?
-         ORDER BY te.id, tee.ordinal
+         ORDER BY te.id, COALESCE(tee.surface_ordinal, tee.ordinal)
         """,
         (toponym_id,),
     ).fetchall()

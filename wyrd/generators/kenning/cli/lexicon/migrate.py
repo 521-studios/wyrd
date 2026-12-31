@@ -8,6 +8,7 @@ import click
 
 from wyrd.generators.kenning.cli.utils import _DEFAULT_LEXICON_PATH
 from wyrd.generators.kenning.lexicon import LexiconDB, migrate_schema
+from wyrd.generators.kenning.lexicon.sql import upgrade_head
 from wyrd.generators.kenning.paths import LEXICON_DB_DEFAULT_DISPLAY
 
 
@@ -22,9 +23,16 @@ from wyrd.generators.kenning.paths import LEXICON_DB_DEFAULT_DISPLAY
 def lexicon_migrate(db_path: Path) -> None:
     """Apply pending schema migrations to an existing lexicon DB.
 
-    Idempotent. Currently brings older DBs up to the lemma_id /
-    inflection schema and rebuilds the etymon_consensus view.
+    Idempotent. Applies pending Alembic migrations, then brings
+    pre-Alembic DBs up to the lemma_id / inflection schema and rebuilds
+    the etymon_consensus view.
     """
+    with LexiconDB(db_path) as db:
+        stamped = db.conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE name = 'alembic_version'"
+        ).fetchone()
+    if stamped:  # an unstamped DB would replay every migration onto existing tables
+        upgrade_head(db_path)
     with LexiconDB(db_path) as db:
         applied = migrate_schema(db)
     click.echo("Migrations:", err=True)

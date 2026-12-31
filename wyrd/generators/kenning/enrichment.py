@@ -12,8 +12,8 @@ in ``L2_L3_BOUNDARY.md``.
 :func:`run_full_enrichment` is the canonical orchestrator. It walks
 the L3 chain in dependency order:
 
-    cluster-ocr → link-lemmas → apply-curation → decompose →
-    cluster-cognates → classify-stratum → derive-english-shaped →
+    cluster-ocr → link-lemmas → apply-curation → cluster-cognates →
+    derive-surface-order → decompose → classify-stratum → derive-english-shaped →
     tag-phonological-vectors → project-period-forms
 
 Each pass keeps its existing standalone CLI command for operators
@@ -55,6 +55,7 @@ from .lexicon.phonological_vector_enrichment import (
 from .lexicon.pronunciation_backfill import derive_pronunciation_ipa
 from .lexicon.relational_projection import project_descent_assertions
 from .lexicon.strata import classify_stratum_all
+from .lexicon.surface_order import derive_surface_order
 from .runtime.decomposition import decompose_all
 
 # Method-version provenance currently lives in code (the writer-side
@@ -1472,32 +1473,35 @@ def run_full_enrichment(
        assignments. Collapses (wyrd-y651) fold form-of/variant etymons
        into their lemma; they run here, before the L3 derivations, so
        decompose / cluster / proportions see the post-collapse graph.
-    4. ``decompose_all`` — matcher-derived toponym decompositions.
-       Matches the toponym's modern_name against the live
-       ``meanings.json`` bundle, so it doesn't strictly need OCR /
-       lemma settled — but running it after the auto-clustering +
-       curation passes means the etymon ids the canonical breakdowns
-       reference correspond to the post-cluster canonical rows, not
-       tombstoned ones.
-    5. ``cluster_cognates`` — walks the ``etymon_descent`` graph
+    4. ``cluster_cognates`` — walks the ``etymon_descent`` graph
        from each Proto-* root and assigns ``cognate_id`` to every
        reachable descendant. The OCR pass populates
        ``merged_into_id`` (tombstone pointer), which cluster_cognates
        respects when picking the canonical etymon for each cluster;
        so OCR must precede this step.
-    6. ``classify_stratum_all`` — per-language stratum buckets. Reads
+    5. ``derive_surface_order`` — order of a breakdown's elements in the
+       modern name. Uses cluster mates as spellings, so it follows
+       cluster_cognates.
+    6. ``decompose_all`` — matcher-derived toponym decompositions.
+       Matches the toponym's modern_name against the live
+       ``meanings.json`` bundle, so it doesn't strictly need OCR /
+       lemma settled — but running it after the auto-clustering +
+       curation passes means the etymon ids the canonical breakdowns
+       reference correspond to the post-cluster canonical rows, not
+       tombstoned ones. Scholar picks read the order from step 5.
+    7. ``classify_stratum_all`` — per-language stratum buckets. Reads
        ``etymon.language`` + the ``etymon_descent`` parent edges
        populated by L2 replay; idempotent under the
        ``stratum IS NULL`` gate.
-    7. ``derive_english_shaped_all`` — non-Latin-script
+    8. ``derive_english_shaped_all`` — non-Latin-script
        transliteration. Reads ``etymon.canonical_form`` +
        ``transliteration`` + ``pronunciation_ipa``; independent of the
        earlier passes' column writes, but placed after them so a
        round-trip rebuild has stable canonical_form values by the
        time english_shaped derivation runs.
-    8. ``project_period_forms`` — wyrd-unuo Phase 3.3: Tier-3
+    9. ``project_period_forms`` — wyrd-unuo Phase 3.3: Tier-3
        period-form fallback. Reads ``toponym_attestation`` rows + the
-       cognate_id assignments from step 5 (cluster mates contribute
+       cognate_id assignments from step 4 (cluster mates contribute
        suffix candidates), so cluster_cognates must precede this
        step.
 
@@ -1532,6 +1536,7 @@ def run_full_enrichment(
     }
     slot_counts = _run_curation_slot_passes(db, slot_states, order, apply=apply)
 
+    surface_order_result: dict[str, Any] | None = None
     decompose_result: dict[str, Any] | None = None
     descent_result: dict[str, Any] | None = None
     cognate_result: dict[str, Any] | None = None
@@ -1544,8 +1549,6 @@ def run_full_enrichment(
     canonical_result: dict[str, Any] | None = None
 
     if not skip_l3_derivations:
-        decompose_result = decompose_all(db, apply=apply)
-        order.append("decompose")
         # wyrd-zrce.1: project Family-B descends-from assertions into etymon_descent
         # BEFORE cluster_cognates, so mined cognate-descent edges (uplift 1b) feed the
         # cognate_id rollup in this same run. Relational + EARLY (unlike the terminal
@@ -1564,6 +1567,10 @@ def run_full_enrichment(
             order.append("project-descent")
         cognate_result = cluster_cognates(db, apply=apply)
         order.append("cluster-cognates")
+        surface_order_result = derive_surface_order(db, apply=apply)
+        order.append("derive-surface-order")
+        decompose_result = decompose_all(db, apply=apply)
+        order.append("decompose")
         stratum_result = classify_stratum_all(db, apply=apply)
         order.append("classify-stratum")
         english_shaped_result = derive_english_shaped_all(db, apply=apply)
@@ -1632,6 +1639,7 @@ def run_full_enrichment(
         "element_glosses": slot_counts["element_glosses"],
         "tag_additions": slot_counts["tag_additions"],
         "pronunciation_ipa": pronunciation_result,
+        "surface_order": surface_order_result,
         "decompose": decompose_result,
         "descent": descent_result,
         "cognates": cognate_result,
@@ -1754,6 +1762,16 @@ def format_enrichment_status(status: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def _format_surface_order_section(s: dict[str, Any]) -> list[str]:
+    return [
+        "### Element order in the modern name",
+        f"- Breakdowns scanned: {s['scanned']}",
+        f"- In order: {s['in_order']}",
+        f"- Reversed: {s['reversed']}",
+        f"- Unclear: {s['unclear']}",
+    ]
+
+
 def _format_decompose_section(d: dict[str, Any]) -> list[str]:
     return [
         "### Decomposition",
@@ -1826,6 +1844,7 @@ def _format_surface_in_modern_section(p: dict[str, Any]) -> list[str]:
 # pass: append a (key, render_fn) tuple and write a _format_<x>_section
 # helper. No edits to format_enrichment_run needed.
 _OPTIONAL_SECTIONS: tuple[tuple[str, Any], ...] = (
+    ("surface_order", _format_surface_order_section),
     ("decompose", _format_decompose_section),
     ("cognates", _format_cognates_section),
     ("stratum", _format_stratum_section),

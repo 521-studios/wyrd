@@ -85,11 +85,8 @@ def lexicon_rebuild_from_jsonl(
        are merged: glosses + tags are unioned; scalar fields follow
        last-write-wins by file order.
     3. (with ``--with-enrichment``) Runs the full L3 enrichment chain
-       via ``run_full_enrichment`` (wyrd-hidb Phase 2): normalize-ocr →
-       link-lemmas → apply-curation → decompose → cluster-cognates →
-       classify-stratum → derive-english-shaped → project-period-forms.
-       All eight passes run in one invocation; standalone CLI commands
-       remain for targeted reruns (e.g. with ``--force``).
+       via ``run_full_enrichment`` (wyrd-hidb Phase 2); standalone CLI
+       commands remain for targeted reruns (e.g. with ``--force``).
     """
     # Deferred imports: jsonl.build pulls the heavy alembic-driven
     # init_schema chain; init_schema itself imports the alembic Config
