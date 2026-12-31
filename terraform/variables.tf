@@ -30,7 +30,7 @@ variable "log_level" {
 
 # wyrd-0gou: SPA feature flags. Staging gets WYRD_FF_ALL=true via the env
 # conditional in main.tf (every gated option on for validation); production
-# defaults all off and turns validated options on one-by-one by listing their
+# turns validated options on one-by-one by listing their
 # flag names here (e.g. ["novelty", "culture.welsh", "moods"]). Each becomes a
 # WYRD_FF_<NAME>=true Lambda env var.
 variable "enabled_feature_flags" {

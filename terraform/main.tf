@@ -236,8 +236,8 @@ resource "aws_lambda_function" "api" {
 
   environment {
     # wyrd-0gou: SPA feature flags. Staging flips WYRD_FF_ALL=true so every
-    # gated config option shows for validation; production defaults all off
-    # and enables validated flags one-by-one via var.enabled_feature_flags
+    # gated config option shows for validation; production
+    # enables validated flags one-by-one via var.enabled_feature_flags
     # (each → WYRD_FF_<NAME>=true) and option default-value overrides via
     # var.feature_flag_defaults (each → WYRD_DEFAULT_<OPTION>). The Flask app
     # resolves these onto /api/manifest; see wyrd/feature_flags.py.
