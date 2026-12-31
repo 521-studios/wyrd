@@ -997,7 +997,7 @@ def _tier4_phonology_coverage(
 ) -> int:
     """Metric F Tier-4 (wyrd-pmne). Count of etymons in ``language``
     whose ``canonical_form`` produces a transformed reflex for at
-    least one other era in the same phonology chain when routed
+    least one later era in the same phonology chain when routed
     through ``phonology_rules.rule_form`` (wyrd-98cs Tier-4 fallback).
 
     Returns ``-1`` for languages without a registered phonology chain

@@ -19,6 +19,8 @@ from wyrd.generators.kenning import (
     _MAX_NAME_LENGTH,
     KenningExplain,
     _build_decomposition_result,
+    _bundle_era_form,
+    _bundle_era_reflex,
     _decomposition_signature,
     _load_meanings,
     _required_name,
@@ -28,6 +30,7 @@ from wyrd.generators.kenning.generators.kenning_explain import (
     _best_readings,
     _glossless_usages,
 )
+from wyrd.generators.kenning.generators.kenning_rewind import _apply_meaning
 from wyrd.generators.kenning.runtime.decomposition import (
     _decomposition_payload,
     _option_rank,
@@ -35,7 +38,7 @@ from wyrd.generators.kenning.runtime.decomposition import (
     find_all_splits,
     find_canonical_words,
 )
-from wyrd.generators.kenning.runtime.meaning import load_meanings
+from wyrd.generators.kenning.runtime.meaning import Meaning, load_meanings
 from wyrd.generators.kenning.runtime.name import Name
 
 
@@ -802,3 +805,47 @@ def test_longest_real_name_is_accepted(client):
     name = "Llanfairpwllgwyngyllgogerychwyrndrobwyllllantysiliogogogoch"
     resp = client.post("/api/kenning-explain", json={"name": name})
     assert resp.status_code == 200
+
+
+@pytest.mark.parametrize(
+    ("usage", "forms", "expected"),
+    [
+        ("green", {"ghrēēhn": "phonology-rule:v1", "grēne": "cluster"}, "grēne"),
+        ("lea", {"leagum": "phonology-rule:v1"}, "leagum"),
+        ("north", {"*norþ": "cluster", "norþ": "cluster"}, "norþ"),
+        ("wold", {"*cēlweald": "cluster"}, "cēlweald"),
+        ("wold", {"*wold": "cluster", "weald": "cluster"}, "weald"),
+        ("wold", {"*wold": "cluster", "weald": "phonology-rule:v1"}, "wold"),
+        ("green", {"grœ\u0304ne": "cluster"}, "grœ\u0304ne"),
+        ("holm", {"ḥolm": "cluster"}, "ḥolm"),
+        ("hay", {"o' Hæg-tūn wīc": "cluster"}, "o' Hæg-tūn wīc"),
+        ("ton", {"misteltān": "cluster", "tān": "cluster"}, "tān"),
+        ("-Dún", {"dan": "cluster", "dūn": "cluster"}, "dūn"),
+        ("haw", {"(ge)hæg": "cluster"}, "hæg"),
+        ("flood", {"ᚠᛚᚩᛞᚢ": "cluster", "del, dele": "cluster"}, "flood"),
+        ("ville", {}, "ville"),
+    ],
+)
+def test_rewind_picks_a_readable_recorded_form(usage, forms, expected):
+    """wyrd-k2gn: rewind took the alphabetically first form, marks and all."""
+    meaning = Meaning(usage, [], [], {}, era_reflexes={"old-english": sorted(forms.items())})
+    assert _bundle_era_form(meaning, _bundle_era_reflex(meaning, "old-english")) == expected
+    assert _bundle_era_reflex(meaning, None) is None
+    assert _bundle_era_form(meaning, None) == usage.replace("-", "")
+
+
+def test_rewind_names_the_grid_cell_it_chose():
+    """The cell keeps the marks the shown form leaves out."""
+    reflexes = {
+        "old-english": [("(ge)hæg", "cluster")],
+        "modern-english": [("hawe", "cluster")],
+    }
+    meaning = Meaning("haw", [], [], {}, era_reflexes=reflexes)
+    for language, form, cell in (
+        ("old-english", "hæg", "old-english:(ge)hæg"),
+        ("middle-english", "haw", None),
+        ("modern-english", "haw", None),
+    ):
+        shown = []
+        _apply_meaning(meaning, language, shown)
+        assert (shown[0]["form"], shown[0].get("cell_id")) == (form, cell)

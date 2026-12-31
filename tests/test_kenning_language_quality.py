@@ -1186,16 +1186,13 @@ def test_form_fires_tier4_firing_and_non_firing() -> None:
     from wyrd.generators.kenning.language_quality.audits import _form_fires_tier4
     from wyrd.generators.kenning.registers.phonology_rules import chain_for
 
-    resolved, _family, chain = chain_for("modern-english")
-    i_self = chain.index(resolved)
-    targets = sorted(
-        (s for s in chain if s != resolved), key=lambda s: abs(chain.index(s) - i_self)
-    )
+    resolved, _family, chain = chain_for("old-english")
+    targets = [s for s in chain if s != resolved]
 
-    assert _form_fires_tier4("house", resolved, targets) is True  # transformed across eras
+    assert _form_fires_tier4("stān", resolved, targets) is True  # transformed across eras
     assert _form_fires_tier4("zzzz", resolved, targets) is False  # no rule touches it
     assert _form_fires_tier4("", resolved, targets) is False  # falsy form never fires
-    assert _form_fires_tier4("house", resolved, []) is False  # no targets -> never fires
+    assert _form_fires_tier4("stān", resolved, []) is False  # no targets -> never fires
 
 
 def test_tier4_phonology_coverage_returns_negative_one_for_no_chain() -> None:
@@ -1215,30 +1212,13 @@ def test_tier4_phonology_coverage_returns_zero_for_empty_language() -> None:
     assert _tier4_phonology_coverage(conn, "middle-english") == 0
 
 
-def test_tier4_phonology_coverage_counts_firing_etymons() -> None:
-    """Etymons whose canonical_form produces a transformed Tier-4
-    reflex (via phonology_rules.rule_form) for at least one chain stop
-    count. Tests run against the live phonology_rules cells (wyrd-98cs
-    et al.), so the count reflects real rule firing rather than a
-    fixed expected value — empty canonical_form gets skipped.
-
-    Bound the assertion to a range rather than a fixed number so cell-
-    rule re-tuning doesn't break this test for the wrong reason; the
-    invariant is 'at least one of {house, ham, cot} fires Tier-4 for
-    at least one other English-chain era'."""
+def test_tier4_phonology_coverage_counts_only_forms_the_export_makes() -> None:
+    """The rules only go forward in time, so a modern word never counts."""
     conn = _seed_tier4_fixture_db()
-    count = _tier4_phonology_coverage(conn, "modern-english")
-    # Three real modern-english forms in the fixture; empirically the
-    # rules fire for every form that has letters that the cells
-    # transform (~99% in production). One empty-form row must not
-    # crash and must not count.
-    assert 0 <= count <= 3
-    # Skip the strict lower-bound assertion if the rules library has
-    # been disabled — fail loud if rules are wired but nothing fires.
-    from wyrd.generators.kenning.registers.phonology_rules import rule_form
-
-    if rule_form("house", "modern-english", "old-english") is not None:
-        assert count >= 1, "phonology rules fire on 'house' but T4 count says 0"
+    assert _tier4_phonology_coverage(conn, "modern-english") == 0
+    conn.execute("UPDATE etymon SET language = 'old-english'")
+    conn.execute("UPDATE etymon SET canonical_form = 'stān' WHERE canonical_form = 'house'")
+    assert _tier4_phonology_coverage(conn, "old-english") >= 1
 
 
 def test_compute_scorecard_compute_tier4_false_skips_walk() -> None:

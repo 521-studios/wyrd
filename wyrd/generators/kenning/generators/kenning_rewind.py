@@ -7,6 +7,7 @@ from typing import Any
 from wyrd.generators.kenning import (
     _LEGEND,
     _bundle_era_form,
+    _bundle_era_reflex,
     _load_meanings,
     _required_name,
     _supplied_words,
@@ -321,10 +322,10 @@ def _apply_meaning(
     """
     from wyrd.generators.kenning.era.rewind import _is_free_particle
 
-    form = _bundle_era_form(meaning, target_language)
-    if target_language == "modern-english":
-        form = meaning.usage.replace("-", "")
-    form = form.strip("-")
+    # Modern names keep their own spelling.
+    modern = target_language == "modern-english"
+    reflex = None if modern else _bundle_era_reflex(meaning, target_language)
+    form = _bundle_era_form(meaning, reflex).strip("-")
     respelling = meaning.respelling_for(form, target_language) if target_language else None
     component = {
         "form": form,
@@ -344,6 +345,8 @@ def _apply_meaning(
     # canonical↔usage strings — the string match drifted under accent/transform
     # edits, dropped morphemes, and fell back to bare morphemes with no era_grid
     # / active_form_id, so the inspector couldn't show which forms were selected.
+    if reflex is not None:
+        component["cell_id"] = f"{target_language}:{reflex}"
     if source_index is not None:
         component["source_index"] = source_index
     morpheme_components.append(component)

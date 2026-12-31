@@ -126,6 +126,23 @@ describe('time-warp pins the era-grid selection to the warped cell (wyrd-warpsel
     expect(m.active_form_id).toBe('modern-english:ton');
   });
 
+  it('pins the cell the server names, else the first that reads the same', async () => {
+    const state = structuredClone(gridState);
+    const forms = state.morphemes_by_word[0][0].era_grid[0].stages[1].forms;
+    for (const form of ['*tun', '(ge)tūn']) forms.unshift({ id: `old-english:${form}`, form });
+    for (const [cell_id, pinned] of [
+      ['old-english:(ge)tūn', 'old-english:(ge)tūn'],
+      ['old-english:tūn', 'old-english:tūn'],
+      [undefined, 'old-english:*tun'],
+    ]) {
+      rewindWithMorphemes.mockResolvedValue(
+        envelope([{ form: 'tūn', cell_id, language: 'old-english', source_index: 0, canonical: 'ton' }]),
+      );
+      const out = await rewindTransform.apply(state, { era: 'oe-late' });
+      expect(out.morphemes_by_word.flat()[0]._cellId).toBe(pinned);
+    }
+  });
+
   it('leaves no _cellId pin when the warped form is absent from the era_grid', async () => {
     rewindWithMorphemes.mockResolvedValue(
       envelope([{ form: 'zzz', language: 'old-english', source_index: 0, canonical: 'ton' }]),
