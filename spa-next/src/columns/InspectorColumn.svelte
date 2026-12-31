@@ -191,7 +191,7 @@
             reader: slot.reader_pronunciation,
             ipa: slot.ipa,
             gloss,
-            drift: isGlossDrift(base, variant),
+            drift: isGlossDrift(m, variant),
           };
         }),
     );
