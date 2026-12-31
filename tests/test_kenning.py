@@ -1105,6 +1105,34 @@ def test_meaning_groups_dedups_within_and_groups_by_sibling():
     assert groups == [["valley", "Dale"], ["Hill", "down"]]
 
 
+def test_meaning_groups_prints_a_repeated_opening_once():
+    """A gloss that opens with the one right before it keeps only what it adds
+    (bd_521Studios-lyhyc). With another meaning between, it stays whole: the
+    rest would read as a remark on that meaning."""
+    from wyrd.generators.kenning import _meaning_groups
+    from wyrd.generators.kenning.runtime.meaning import Meaning
+
+    def sibling(root, *meanings):
+        return Meaning("bur", tags=[], meanings=list(meanings), sources={"old_english": [root]})
+
+    cottage = "A cottage, a dwelling; a chamber."
+    milk = "Milk; probably used of rich pastures."
+    groups = _meaning_groups(
+        [
+            sibling("bur", cottage, f"{cottage}; Lane; Fort", "Forts; huts"),
+            sibling("mel", "Milk", "a personal name", milk, "Side", "Sides; hills"),
+            sibling("burg", "A side; a fort", "Pit"),
+            sibling("pytt", "Pit; a hole"),
+        ]
+    )
+    assert groups == [
+        [cottage, "Lane; Fort", "Forts; huts"],
+        ["Milk", "a personal name", milk, "Side", "Sides; hills"],
+        ["A side; a fort", "Pit"],
+        ["Pit; a hole"],
+    ]
+
+
 def test_meaning_groups_drops_pure_derivative_siblings():
     """wyrd-0y3k: a sibling whose glosses are ALL morphological pointers
     contributes no sense group."""
