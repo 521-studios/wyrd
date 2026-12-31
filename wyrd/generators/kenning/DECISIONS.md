@@ -3207,12 +3207,20 @@ diff; new structures land as clean added lines.
 `dump-structures` is a **refresh-merge**, not a regen: it reads the existing
 committed file, the operator's `enabled` value wins for any label already present
 (every `false` is sticky), a NEW label gets the default (`true`, except
-single-morpheme `<Bare>` → `false`), and a structure no longer in the corpus drops
+single-morpheme `<Bare>` and the wyrd-3neu long words → `false`), and a structure no longer in the corpus drops
 out. It prints a per-culture `+new / -dropped` summary (with the new labels' freq)
 to **stderr** — an explicit "go filter these" signal on top of the git diff. The
 flat (pre-hzqs) format is hard-cut: an old flat file fails the loader loudly (its
 `{enabled: bool}` values aren't section mappings) — re-dump to migrate. Auto-regen
 on rebuild + a CI drift-guard is the follow-up (wyrd-x7w4).
+
+### At most three pieces per word outside English (wyrd-3neu, 2026-12-31)
+
+Irish, Welsh, Scottish and Breton names have no structure with more than three
+morphemes in one word (Devon's call). Of 694 one-word names from Ireland, Wales
+and Scotland with a scholar's breakdown, 2 have four elements and none has more,
+yet 4-12% of generated names did (Farranhencorrgorrder). Cost: a real four-piece
+shape like Llanthony can't be generated. English is not limited.
 
 ### Posture
 

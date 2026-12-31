@@ -267,6 +267,24 @@ def test_dump_refresh_merge_preserves_false_defaults_new_drops_gone(tmp_path):
     assert "new" in err and "NEW:" in err
 
 
+def test_long_words_are_off_outside_english(tmp_path):
+    """wyrd-3neu: at most three pieces per word, in the shipped file and for any
+    shape a later dump sees for the first time."""
+    base = tmp_path / "empty.yaml"
+    base.write_text("", encoding="utf-8")
+    out, _ = _dump_to_file(tmp_path, ["--merge-from", str(base)])
+    fresh = load_structure_allowlist_from_text(out.read_text(encoding="utf-8"))
+    for allowlist in (fresh, sa._load_bundled_cached()):
+        for culture in ("irish", "welsh", "scottish", "breton"):
+            pieces = {
+                max(word.count("+") + 1 for word in label.split(" "))
+                for label, enabled in allowlist[culture].items()
+                if enabled
+            }
+            assert max(pieces) == 3, culture
+    assert fresh["english"]["(pre+inner+inner+post)"] is True
+
+
 def test_dump_merge_from_missing_path_errors(tmp_path):
     """A typo'd --merge-from must error (exists=True), not silently fall back to an
     empty base and wipe all curation on the next write (Gemini review, PR #714)."""
