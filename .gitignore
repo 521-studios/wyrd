@@ -45,7 +45,7 @@ data/mining/os_open_names.jsonl
 # story.
 !wyrd/generators/kenning/data/seed-runtime.db
 .beads-credential-key
-# Issues sync through the Dolt remote (refs/dolt/data), never through main.
+# Issues sync through the Dolt remote, never through this repo.
 .beads/issues.jsonl
 
 # Local Claude Code agent state — do not commit

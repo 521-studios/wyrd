@@ -65,8 +65,8 @@ worktree keeps each PR scoped to exactly its own change.
 checkout.** Always check `git status` before any `git add -A`.
 
 **Beads never go through `main`.** `main` only takes changes by PR. Issues live
-in the Dolt store and sync through the Dolt remote on origin
-(`refs/dolt/data`): run `bd dolt pull` at session start and `bd dolt push`
+in the Dolt store and sync through its own Dolt remote (`sync.remote` in
+`.beads/config.yaml`), not this repo: run `bd dolt pull` at session start and `bd dolt push`
 after changes. `.beads/issues.jsonl` is an ignored local export; don't commit it.
 
 ## Build & Test
