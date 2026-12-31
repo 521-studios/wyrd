@@ -248,6 +248,12 @@
     text-align: left;
     min-width: 0;
   }
+  @media (pointer: coarse) {
+    .cell {
+      min-height: 44px;
+      justify-content: center;
+    }
+  }
   .cell:hover {
     border-color: var(--accent);
   }
