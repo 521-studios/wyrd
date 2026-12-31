@@ -1682,7 +1682,6 @@ def _decomposition_signature(words: tuple[Word, ...]) -> tuple:
                 # glue) is position-neutral + non-content and contributes nothing
                 # to the structural signature — skip it explicitly so the
                 # signature stays consistent with ``_decomposition_payload``.
-                # Under D-1 no connective reaches this path; defensive only.
                 continue
             elif isinstance(chunk, str) and chunk:
                 sig.append(("S", chunk))

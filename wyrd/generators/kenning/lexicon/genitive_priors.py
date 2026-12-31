@@ -493,9 +493,20 @@ def extract_genitive_priors(
 def scholar_endings(db: LexiconDB) -> dict[str, list[str]]:
     """``{modern_name: endings}``: how the scholars read the end of each name
     that has a genitive-overlap pair. ``["ton"]`` is a town, ``["ston"]`` a
-    stone, and both when they disagree. Names they don't settle are left out."""
+    stone, and both when places sharing the name differ. Places they don't
+    settle are left out."""
     data = load_classifier_data(db)
-    pair_clusters = _pair_clusters(data, discover_candidate_pairs(set(data.surface_etymons)))
+    has_s = {
+        row["id"]
+        for row in db.conn.execute("SELECT id, canonical_form FROM etymon")
+        if "s" in fold_surface(row["canonical_form"])
+    }
+    # ``sworth`` is also recorded for worð, whose own spelling has no ``s``.
+    pair_clusters = {}
+    for long, short in discover_candidate_pairs(set(data.surface_etymons)).items():
+        literal = {data.cluster_of[e] for e in data.surface_etymons[long] & has_s}
+        borrowed = data.clusters_for_surface(long) | data.clusters_for_surface(short)
+        pair_clusters[(long, short)] = (borrowed - literal, literal)
     pair_stems = pair_genitive_stems(data, pair_clusters)
     topo_name, topo_clusters = _load_toponyms(db, data)
     topo_forms = _load_historical_forms(db)
@@ -505,17 +516,15 @@ def scholar_endings(db: LexiconDB) -> dict[str, list[str]]:
         for (long, short), clusters in pair_clusters.items():
             if not folded.endswith(long):
                 continue
-            verdict, _, skipped = _resolve(
+            verdict, _, _ = _resolve(
                 topo_clusters[tid],
                 clusters,
                 pair_stems[(long, short)],
                 topo_forms.get(tid, []),
                 name,
             )
-            if verdict == "split" or skipped == "both":
-                found[name].add(short)
-            if verdict == "literal" or skipped == "both":
-                found[name].add(long)
+            if verdict is not None:
+                found[name].add(short if verdict == "split" else long)
     return {name: sorted(endings) for name, endings in sorted(found.items())}
 
 

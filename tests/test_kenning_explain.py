@@ -629,6 +629,8 @@ def _pieces(result) -> list[str]:
         ("Bishopston", None, ["bishop", "s", "ton"]),
         ("Bishopston", ["ston"], ["bishop", "ston"]),
         ("Bishopston Green", ["green"], ["bishop", "s", "ton", "green"]),
+        ("Alwestton", None, ["al", "west", "ton"]),
+        ("Ston", None, ["ston"]),
         ("Baston", None, ["baston"]),
         ("Baston", ["ton"], ["ba", "s", "ton"]),
         ("Westminster", ["ster"], ["west", "minster"]),
@@ -651,27 +653,84 @@ def test_the_end_of_a_name_follows_the_scholars(monkeypatch, bundle_swapper, nam
         assert 's "\'s (possessive)"' in rs[0].explanation
 
 
-def test_scholars_who_disagree_get_a_note_and_both_readings(bundle_swapper):
-    with bundle_swapper(_endings_bundle(Alston=["ston", "ton"])):
-        note, first, second, *_ = KenningExplain().generate_all({"name": "Alston"}, 0)
-    assert "Scholars disagree" in note.explanation
-    assert (_pieces(first)[-1], _pieces(second)[-1]) == ("ston", "ton")
+_EXPLAIN = "wyrd.generators.kenning.generators.kenning_explain"
+
+
+def _explain_with(monkeypatch, bundle_swapper, name, entry=None, prior=None):
+    """``name`` explained with one stored entry and the ``ston`` prior."""
+    monkeypatch.setattr(
+        f"{_EXPLAIN}._load_genitive_prior", lambda: prior or {("ston", "ton"): 0.93}
+    )
+    with bundle_swapper(_endings_bundle()):
+        monkeypatch.setattr(
+            f"{_EXPLAIN}._load_canonical_decompositions", lambda: {name: entry} if entry else {}
+        )
+        return KenningExplain().generate_all({"name": name}, 0)
+
+
+def _stored_split(name, *pieces):
+    """The signature stored for ``name`` split into each word's ``pieces``."""
+    split = Name(name)
+    find_all_splits(split, load_meanings(_endings_bundle())[0])
+    return _stored_signature(
+        next(
+            w
+            for w in split.words[word]
+            if [getattr(c, "usage", c) for c in w.word if c != ""] == list(parts)
+        )
+        for word, parts in zip(name.split(), pieces, strict=True)
+    )
+
+
+def test_namesakes_with_different_endings_get_a_note_and_both_readings(monkeypatch, bundle_swapper):
+    entry = {"scholar_endings": ["ston", "ton"]}
+    note, *readings = _explain_with(monkeypatch, bundle_swapper, "Alston", entry)
+    assert "More than one place has this name" in note.explanation
+    assert [_pieces(r)[-1] for r in readings[:2]] == ["ton", "ston"]
+
+
+def test_an_ending_no_reading_has_changes_nothing(monkeypatch, bundle_swapper):
+    entry = {"scholar_endings": ["ton", "zton"]}
+    _, *readings = _explain_with(monkeypatch, bundle_swapper, "Alston", entry)
+    assert readings == _explain_with(monkeypatch, bundle_swapper, "Alston")
+
+
+def test_every_word_of_a_name_counts_its_unlikely_ending(monkeypatch, bundle_swapper):
+    lead = _explain_with(monkeypatch, bundle_swapper, "Alston Bishopston")[0]
+    assert _pieces(lead) == ["al", "s", "ton", "bishop", "s", "ton"]
 
 
 def test_an_automatic_pick_yields_to_the_likelier_ending(monkeypatch, bundle_swapper):
-    target = "wyrd.generators.kenning.generators.kenning_explain"
-    with bundle_swapper(_endings_bundle()):
-        name = Name("Alston")
-        find_all_splits(name, _load_meanings()[0])
-        stone = next(w for w in name.words["Alston"] if [str(c) for c in w.word][-1:] == ["ston"])
-        monkeypatch.setattr(f"{target}._load_genitive_prior", lambda: {("ston", "ton"): 0.93})
-        for source, leads in (("tiebreaker", "ton"), ("scholar", "ston")):
-            entry = {"signature": _stored_signature([stone]), "source": source}
-            monkeypatch.setattr(
-                f"{target}._load_canonical_decompositions", lambda entry=entry: {"Alston": entry}
-            )
-            rs = KenningExplain().generate_all({"name": "Alston"}, 0)
-            assert (_pieces(rs[0])[-1], rs[0].canonical) == (leads, source == "scholar")
+    signature = _stored_split("Alston", ["al", "ston"])
+    for source, leads in (("tiebreaker", "ton"), ("scholar", "ston")):
+        entry = {"signature": signature, "source": source}
+        lead = _explain_with(monkeypatch, bundle_swapper, "Alston", entry)[0]
+        assert (_pieces(lead)[-1], lead.canonical) == (leads, source == "scholar")
+
+
+def test_an_unlikely_ending_inside_a_stored_pick_counts(monkeypatch, bundle_swapper):
+    signature = _stored_split("Alston Green", ["al", "ston"], ["green"])
+    entry = {"signature": signature, "source": "tiebreaker"}
+    lead = _explain_with(monkeypatch, bundle_swapper, "Alston Green", entry)[0]
+    assert (_pieces(lead), lead.canonical) == (["al", "s", "ton", "green"], False)
+
+
+def test_a_scholars_pick_leads_whatever_its_namesakes_are(monkeypatch, bundle_swapper):
+    entry = {
+        "signature": _stored_split("Alston", ["al", "ston"]),
+        "source": "scholar",
+        "scholar_endings": ["ston", "ton"],
+    }
+    _, first, second, *_ = _explain_with(monkeypatch, bundle_swapper, "Alston", entry)
+    assert (_pieces(first)[-1], first.canonical) == ("ston", True)
+    assert _pieces(second)[-1] == "ton"
+
+
+def test_a_stored_pick_with_a_possessive_shows_once(monkeypatch, bundle_swapper):
+    entry = {"signature": _stored_split("Alston", ["al", "s", "ton"]), "source": "scholar"}
+    rs = _explain_with(monkeypatch, bundle_swapper, "Alston", entry)
+    assert (_pieces(rs[0]), rs[0].canonical) == (["al", "s", "ton"], True)
+    assert [_pieces(r) for r in rs].count(["al", "s", "ton"]) == 1
 
 
 @pytest.mark.parametrize(

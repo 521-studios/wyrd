@@ -194,26 +194,34 @@ def test_extract_skips_both_and_unclassified(db, ston_world):
 
 
 def test_scholar_endings_per_name(db, ston_world):
-    w = ston_world
-    for name, elements in (
-        ("Bishopston", ["bishop", "tun"]),
-        ("Rudston", ["rud", "stan"]),
-        ("Bothston", ["tun", "stan"]),
-        ("Twoston", ["tun"]),
-        ("Twoston", ["stan"]),
-        ("Plainston", ["bishop"]),
-        ("Bishopton", ["bishop", "tun"]),
-    ):
+    w = {**ston_world, "worth": _etymon(db, "worð", cluster=True)}
+    _reflex(db, "worth", "post", w["worth"])
+    _reflex(db, "sworth", "post", w["worth"])
+    breakdowns = (
+        ("Bishopston", "Kent", ["bishop", "tun"]),
+        ("Rudston", "Kent", ["rud", "stan"]),
+        ("Stantunston", "Kent", ["tun", "stan"]),
+        ("Twoston", "Kent", ["tun"]),
+        ("Twoston", "Surrey", ["stan"]),
+        ("Plainston", "Kent", ["bishop"]),
+        ("Bishopton", "Kent", ["bishop", "tun"]),
+        ("Elstón", "Kent", ["tun"]),
+        ("Rudsworth", "Kent", ["rud", "worth"]),
+    )
+    for name, region, elements in breakdowns:
         cur = db.conn.execute(
             "INSERT INTO toponym (modern_name, country, region) VALUES (?, 'England', ?)",
-            (name, elements[0]),
+            (name, region),
         )
         _etymology(db, cur.lastrowid, [w[e] for e in elements])
+    _etymology(db, _toponym(db, "Kinston"), [w["bishop"]], historical_form="Cyningeston")
     db.commit()
     expected = {
         "Bishopston": ["ton"],
-        "Bothston": ["ston", "ton"],
+        "Elstón": ["ton"],
+        "Kinston": ["ton"],
         "Rudston": ["ston"],
+        "Rudsworth": ["worth"],
         "Twoston": ["ston", "ton"],
     }
     assert scholar_endings(db) == expected

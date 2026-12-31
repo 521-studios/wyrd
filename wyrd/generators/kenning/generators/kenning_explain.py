@@ -37,7 +37,9 @@ _CANONICAL_SEARCH_COMBOS = 10_000
 # and ``scot`` (2026-12-31 bundle). The next, 0.67, rests on a name or two.
 _LIKELY_SPLIT = 0.75
 
-_DISAGREEMENT_NOTE = "Scholars disagree about the end of this name: some read “{}”, others “{}”."
+_NAMESAKES_NOTE = (
+    "More than one place has this name. Scholars read “{}” at the end of some and “{}” in others."
+)
 
 # Shown ahead of the readings for names whose scholars give no breakdown.
 _SCHOLAR_NOTES = {
@@ -158,7 +160,7 @@ class KenningExplain(Generator):
         note = _SCHOLAR_NOTES.get(canonical_entry.get("scholar_label", ""))
         if len(endings) > 1:
             ordered = _one_of_each_ending_first(ordered, endings, glossless)
-            note = _DISAGREEMENT_NOTE.format(*endings)
+            note = _NAMESAKES_NOTE.format(*endings)
         notes = [GenerationResult(result=text, explanation=note)] if note else []
         return notes + [
             _build_decomposition_result(
@@ -214,7 +216,7 @@ def _doubts(
     ending: str | None,
 ) -> tuple[int, int, int, int]:
     """What counts against a reading, worst first: an ending the scholars don't
-    give (``ending``, when they agree on one), its gaps, then how many of its
+    give (``ending``, when they give only one), its gaps, then how many of its
     words end in a way scholars' names rarely do."""
     wrong = ending is not None and not _ends_in(words[-1], ending, glossless)
     lasts = (_bare_surface(next(c for c in reversed(w.word) if c != "")) for w in words)
@@ -228,12 +230,14 @@ def _doubts(
 def _one_of_each_ending_first(
     readings: list[tuple[Word, ...]], endings: list[str], glossless: set[str]
 ) -> list[tuple[Word, ...]]:
-    first = [
-        r
+    """The best reading for each ending, then the rest, both in the order given."""
+    first = {
+        next((i for i, r in enumerate(readings) if _ends_in(r[-1], e, glossless)), 0)
         for e in endings
-        if (r := next((r for r in readings if _ends_in(r[-1], e, glossless)), None))
+    }
+    return [readings[i] for i in sorted(first)] + [
+        r for i, r in enumerate(readings) if i not in first
     ]
-    return first + [r for r in readings if not any(r is f for f in first)]
 
 
 def _glossless_usages(per_word: list[list[Word]], meaning_db: dict[str, list[Meaning]]) -> set[str]:

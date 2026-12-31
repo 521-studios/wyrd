@@ -48,12 +48,14 @@ def test_preload_runtime_warms_every_default_path_cache(monkeypatch):
 
     runtime_db.reset_runtime_db_cache()
     kg._load_empirical_priors.cache_clear()
+    kg._load_genitive_prior.cache_clear()
     monkeypatch.setenv("AWS_LAMBDA_INITIALIZATION_TYPE", "snap-start")
     snapstart.preload_runtime()
     assert runtime_db._conn is not None
     assert runtime_db._bundle_version_cache is not None
     # the loader that re-resolves the DB directly must be warm
     assert kg._load_empirical_priors.cache_info().currsize == 1
+    assert kg._load_genitive_prior.cache_info().currsize == 1
 
 
 def test_post_restore_generate_does_not_reresolve_db(monkeypatch):

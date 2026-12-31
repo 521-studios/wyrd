@@ -49,6 +49,7 @@ def preload_runtime() -> None:
             _load_culture,
             _load_empirical_priors,
             _load_fantasy_morphemes,
+            _load_genitive_prior,
             _load_joiners,
             _tags_options_by_culture,
             available_tags,
@@ -66,6 +67,7 @@ def preload_runtime() -> None:
         _load_canonical_decompositions()
         _load_fantasy_morphemes()
         _load_empirical_priors()
+        _load_genitive_prior()
         for culture in CULTURES:
             _load_culture(culture)  # proportions + NameGenerator per culture
         # wyrd-ah53: the manifest's per-culture tag options iterate every culture's

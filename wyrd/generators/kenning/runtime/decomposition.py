@@ -98,10 +98,7 @@ def _decomposition_payload(decomposition: list) -> list:
             # wyrd-aicu.9 (D-1 defensive): a connective (genitive ``-s-`` glue)
             # is free + non-content and must NOT be serialized as an unaccounted
             # fragment — that would corrupt the canonical signature and inflate
-            # the unaccounted-char count. Under D-1 no connective reaches the
-            # signature/payload path (``all_decompositions`` has no connective
-            # branch), so this guard is defensive only; full connective rendering
-            # in the explainer is the documented follow-on.
+            # the unaccounted-char count.
             continue
         else:
             payload.append(["unaccounted", str(slot)])
