@@ -5590,26 +5590,22 @@ def test_etymon_era_reflexes_phonology_tier_skipped_when_cluster_present(
     assert [(r.form, r.source) for r in reflexes] == [("dei", "cluster")]
 
 
-def test_etymon_era_reflexes_phonology_tier_inverse_walk(
-    fresh_db: Path,
+@pytest.mark.parametrize(
+    ("form", "language", "target"),
+    [
+        ("hill", "modern-english", "old-english"),
+        ("ston", "middle-english", "old-english"),
+        ("caer", "welsh", "old-welsh"),
+    ],
+)
+def test_sound_rules_never_make_up_an_earlier_form(
+    fresh_db: Path, form: str, language: str, target: str
 ) -> None:
-    """Inverse direction: ME etymon with no cluster/descent gets a
-    phonology-rule-derived OE form via inverse-mode rule walking.
-    Inverse mode is inherently lossy (50/50 branching) but produces a
-    deterministic top candidate."""
+    """wyrd-k2gn: rewind showed hill as hġhlhl."""
     with LexiconDB(fresh_db) as db:
-        eid = db.upsert_etymon("ston", "middle-english")
+        eid = db.upsert_etymon(form, language)
         db.commit()
-        reflexes = etymon_era_reflexes(db, eid, target_language="old-english")
-    assert len(reflexes) == 1
-    assert reflexes[0].source == "phonology-rule:v1"
-    assert reflexes[0].language == "old-english"
-    # Inverse of ā → o: ston → stān is one branch; the picker takes
-    # the highest-probability candidate. Either 'ston' (didn't fire)
-    # or 'stān' (fired) is plausible, but if the result equals input
-    # we suppress per the no-rule-fired check, so non-empty means
-    # 'stān'-shaped.
-    assert reflexes[0].form != "ston"
+        assert etymon_era_reflexes(db, eid, target_language=target) == []
 
 
 def test_etymon_era_reflexes_phonology_tier_no_op_when_form_passes_through(

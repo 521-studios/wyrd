@@ -1712,22 +1712,36 @@ def _build_decomposition_result(
 
 
 def _bundle_era_form(meaning: Meaning, target_language: str | None) -> str:
-    """Pick a target-language reflex from the meaning's bundle data.
-
-    Preference: case-insensitive match for the morpheme's modern
-    canonical (matches the CLI rewinder's tier-1 picker rule), else
-    the alphabetically-first reflex, else the modern canonical
-    fallback.
+    """Pick a target-language reflex from the meaning's bundle data: a recorded
+    form over one worked out by sound rules, an attested over a reconstructed
+    (``*``) one, then the closest to the modern spelling. The modern spelling
+    itself when there is none in plain Latin letters.
     """
     canonical = meaning.usage.replace("-", "")
     if target_language is None:
         return canonical
-    reflexes = meaning.era_reflex_for(target_language)
-    if not reflexes:
-        return canonical
-    canonical_lower = canonical.lower()
-    matching = [r for r in reflexes if r.lower() == canonical_lower]
-    return matching[0] if matching else reflexes[0]
+    plain = _plain_spelling(canonical)
+
+    def rank(form: str) -> tuple:
+        likeness = SequenceMatcher(None, _plain_spelling(form), plain).ratio()
+        return (sources[form].startswith("phonology-rule"), form.startswith("*"), -likeness)
+
+    sources = {
+        form: source
+        for form, source in meaning.era_reflexes.get(target_language, ())
+        if _READABLE_FORM.fullmatch(form)
+    }
+    # ``(ge)hæg``: the prefix is optional.
+    return re.sub(r"\*|\(\w*\)", "", min(sources, key=rank)) if sources else canonical
+
+
+# Latin letters with their accents, plus the scholarly ``*`` and ``(ge)`` marks.
+_READABLE_FORM = re.compile(r"(?:[a-zA-Z\u00c0-\u024f\u0300-\u036f\u1e00-\u1eff' *-]|\(ge\))+")
+
+
+def _plain_spelling(form: str) -> str:
+    decomposed = unicodedata.normalize("NFD", form.lower())
+    return "".join(c for c in decomposed if c.isalpha())
 
 
 def _format_creature_explanation(entry: dict[str, Any]) -> str:

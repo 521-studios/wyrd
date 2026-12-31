@@ -37,6 +37,7 @@ from dataclasses import dataclass
 
 from wyrd.generators.kenning.era.cells import canonical_language_for_cell, era_year_range
 from wyrd.generators.kenning.lexicon.db import LexiconDB
+from wyrd.generators.kenning.registers.phonology_rules import chain_for
 from wyrd.generators.kenning.registers.phonology_rules import rule_form as phonology_rule_form
 
 
@@ -110,7 +111,7 @@ def etymon_era_reflexes(
        isolated OE etymons.
     4. **Phonology rule** (wyrd-98cs) — derives the target-era form
        via ``phonology_rules.rule_form`` (which chains apply_rules
-       under the hood) for forward / inverse cell walks.
+       under the hood), forward in time only.
        Lower precision (no mining evidence); reflexes carry
        ``source='phonology-rule:v1'`` so consumers can mark inferred
        forms differently from attested ones.
@@ -275,12 +276,18 @@ def _tier4_phonology_reflexes(
 ) -> list[EraReflex]:
     """Tier 4: phonology-rule fallback (wyrd-98cs). Walks the
     registered sound-change cells (registers/phonology_rules.py: OE→ME,
-    ME→EModE, EModE→ModE, OW→ModW) forward or inverse to derive a
-    target-era form from ``canonical_form``. Lower precision than
+    ME→EModE, EModE→ModE, OW→ModW) to derive a later form from
+    ``canonical_form``. Run backwards, the rules made up unreadable forms
+    (hill → hġhlhl), so an earlier target gets none. Lower precision than
     Tier 1-3 (no mining evidence behind it), so the resulting
     EraReflex carries ``source='phonology-rule:v1'`` for callers
     that want to mark inferred forms differently. Returns empty when
     no rule fires (the form passes through unchanged)."""
+    source, target = chain_for(source_language), chain_for(target_language)
+    if source and target and source[2] == target[2]:
+        chain = source[2]
+        if chain.index(target[0]) < chain.index(source[0]):
+            return []
     phon_form = phonology_rule_form(canonical_form, source_language, target_language)
     if phon_form is None:
         return []
