@@ -511,7 +511,7 @@
   .warp-stage.active {
     background: var(--accent);
     border-color: var(--accent);
-    color: #fff;
+    color: #1a1a1c;
     font-weight: 600;
   }
   .section-head {
@@ -640,6 +640,10 @@
     color: var(--fg-muted);
   }
   @media (pointer: coarse) {
+    .warp-stage,
+    .m-reroll {
+      min-height: 44px;
+    }
     .meaning-group summary {
       line-height: 44px;
     }
