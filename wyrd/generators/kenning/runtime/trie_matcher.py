@@ -322,7 +322,8 @@ def all_decompositions(word: str, trie: MorphemeTrie) -> list[list[Any]]:
     ``MAX_DECOMPOSITIONS_PER_POSITION`` so adversarial / very long
     inputs (the 58-char Welsh village name was the trigger) can't
     blow memory. When the cap fires the returned list is a
-    deterministic non-exhaustive subset of the full enumeration —
+    deterministic non-exhaustive subset of the full enumeration that
+    starts with the best-scoring parses —
     a ``DecompositionTruncatedWarning`` is raised so callers like
     KenningExplain that surface 'every valid reading' to the user
     can flag the truncation in their UI. Most callers can ignore
@@ -372,7 +373,9 @@ def all_decompositions(word: str, trie: MorphemeTrie) -> list[list[Any]]:
         cache[pos] = results
         return results
 
-    raw = walk(0)
+    # Compress runs of single-character unaccounted strings into one
+    # contiguous string — the legacy matcher's output shape.
+    results = [_compact_unaccounted(d) for d in walk(0)]
     if truncated[0]:
         warnings.warn(
             f"all_decompositions on {word!r} (len={n}) hit the "
@@ -383,9 +386,11 @@ def all_decompositions(word: str, trie: MorphemeTrie) -> list[list[Any]]:
             DecompositionTruncatedWarning,
             stacklevel=2,
         )
-    # Compress runs of single-character unaccounted strings into one
-    # contiguous string — the legacy matcher's output shape.
-    return [_compact_unaccounted(d) for d in raw]
+        # The cap keeps the first splits found, not the best (wyrd-kiby).
+        best = canonical_decompositions(word, trie)
+        seen = {tuple(d) for d in best}
+        results = best + [d for d in results if tuple(d) not in seen]
+    return results[:MAX_DECOMPOSITIONS_PER_POSITION]
 
 
 def _compact_unaccounted(decomposition: list[Any]) -> list[Any]:
