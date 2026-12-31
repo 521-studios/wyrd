@@ -23,7 +23,10 @@ from wyrd.generators.kenning import (
     _load_meanings,
     _required_name,
 )
-from wyrd.generators.kenning.generators.kenning_explain import _best_readings
+from wyrd.generators.kenning.generators.kenning_explain import (
+    _best_readings,
+    _glossless_usages,
+)
 from wyrd.generators.kenning.runtime.decomposition import (
     _decomposition_payload,
     _option_rank,
@@ -31,6 +34,7 @@ from wyrd.generators.kenning.runtime.decomposition import (
     find_all_splits,
     find_canonical_words,
 )
+from wyrd.generators.kenning.runtime.meaning import load_meanings
 from wyrd.generators.kenning.runtime.name import Name
 
 
@@ -287,6 +291,86 @@ def test_explain_marks_canonical_among_homographs(bundle_swapper):
     assert "bally sense 29" in str(rs[0].components)
 
 
+@pytest.mark.parametrize(
+    ("glossed", "source", "first"),
+    [
+        ("goon bell", None, ["goon", "bell"]),
+        # Half an explanation still beats an unrecognized whole name.
+        ("bell", None, ["goon", "bell"]),
+        ("goon bell", "tiebreaker", ["goon", "bell"]),
+        ("goon bell", "scholar", ["goonbell"]),
+        ("goon bell", "scholar-disagreement", ["goonbell"]),
+        # No reading says more than the automatic pick, so it keeps the lead.
+        ("", "tiebreaker", ["goonbell"]),
+    ],
+)
+def test_explain_leads_with_the_reading_that_has_meanings(bundle_swapper, glossed, source, first):
+    usages = ["goon", "bell"] + (["goonbell"] if source or glossed != "bell" else [])
+    subjects = [
+        {
+            "meaning": [f"{usage} sense"] if usage in glossed.split() else [],
+            "modifier_tags": [],
+            "modifier_type": None,
+            "words": [{"modern_usage": usage, "old_english": [usage]}],
+        }
+        for usage in usages
+    ]
+    pick = _signature_for_payload([["morpheme", "goonbell"]])
+    stored = {"Goonbell": {"signature": pick, "source": source}} if source else {}
+    with bundle_swapper({"subjects": subjects, "canonical_decompositions": stored}):
+        rs = KenningExplain().generate_all({"name": "Goonbell"}, 0)
+    assert [p["fragment"] for p in rs[0].components[0]["parts"]] == first
+    assert rs[0].canonical is (source is not None and first == ["goonbell"])
+
+
+def test_automatic_pick_with_an_unaccounted_piece_loses_the_lead(bundle_swapper):
+    subjects = [
+        {
+            "meaning": [],
+            "modifier_tags": [],
+            "modifier_type": None,
+            "words": [{"modern_usage": usage, "old_english": [usage]}],
+        }
+        for usage in ("goon", "bell")
+    ]
+    pick = _signature_for_payload([["morpheme", "goon"], ["unaccounted", "bell"]])
+    stored = {"Goonbell": {"signature": pick, "source": "tiebreaker"}}
+    with bundle_swapper({"subjects": subjects, "canonical_decompositions": stored}):
+        rs = KenningExplain().generate_all({"name": "Goonbell"}, 0)
+    assert [p["type"] for p in rs[0].components[0]["parts"]] == ["matched", "matched"]
+    assert not any(r.canonical for r in rs)
+
+
+@pytest.mark.parametrize(
+    ("homographs", "blank"),
+    [
+        # (sense, has a historical root). Any sense that is shown counts...
+        ([(None, True), ("marsh", True), (None, True)], False),
+        # ...but a modern-only homograph is not shown beside a rooted one.
+        ([("thug", False), (None, True)], True),
+    ],
+)
+def test_glossless_usages_match_what_explain_shows(bundle_swapper, homographs, blank):
+    subjects = [
+        {
+            "meaning": [sense] if sense else [],
+            "modifier_tags": [],
+            "modifier_type": None,
+            "words": [
+                {"modern_usage": "goon", **({"old_english": [f"goon{i}"]} if rooted else {})}
+            ],
+        }
+        for i, (sense, rooted) in enumerate(homographs)
+    ]
+    db, _ = load_meanings({"subjects": subjects})
+    name = Name("goon")
+    find_all_splits(name, db)
+    assert _glossless_usages([name.words["goon"]], db) == ({"goon"} if blank else set())
+    with bundle_swapper({"subjects": subjects}):
+        shown = KenningExplain().generate_all({"name": "goon"}, 0)[0].components[0]["parts"][0]
+    assert (shown["meanings"] == []) is blank
+
+
 def test_explain_no_canonical_when_bundle_lacks_map(monkeypatch):
     """Legacy bundles (list-shape, no canonical_decompositions field)
     should leave every reading with ``canonical=False`` and sort by
@@ -369,14 +453,18 @@ def _splits_of(text):
 def test_best_readings_match_ranking_every_combination(name):
     """wyrd-ctvl: building the list word by word must not change the answer."""
     per_word = _splits_of(name)
+    glossless = _glossless_usages(per_word, _load_meanings()[0])
+    assert glossless
     ranked = {}
     for words in itertools.product(*per_word):
         chunks = [c for w in words for c in w.word if c != ""]
         sig = _decomposition_signature(words)
-        ranked.setdefault(sig, (sum(isinstance(c, str) for c in chunks), len(chunks), sig))
+        unaccounted = sum(isinstance(c, str) for c in chunks)
+        blank = sum(getattr(c, "usage", None) in glossless for c in chunks)
+        ranked.setdefault(sig, (unaccounted, blank, len(chunks), sig))
     for limit in (1, 7, 25):
-        got = [sig for sig, _ in _best_readings(per_word, limit)]
-        assert got == [sig for _, _, sig in sorted(ranked.values())[:limit]]
+        got = [sig for sig, _ in _best_readings(per_word, glossless, limit)]
+        assert got == [sig for *_, sig in sorted(ranked.values())[:limit]]
 
 
 def test_many_words_do_not_multiply_the_work():
@@ -393,7 +481,9 @@ def test_canonical_leads_once_wherever_it_ranks(monkeypatch, place):
     """The stored scholar reading leads, whether it is among the best 25 or
     below them, and is not listed a second time."""
     per_word = _splits_of("Saint Mary")
-    ranked = [words for _, words in _best_readings(per_word, 10**6)]
+    db = _load_meanings()[0]
+    glossless = _glossless_usages(per_word, db)
+    ranked = [words for _, words in _best_readings(per_word, glossless, 10**6)]
     assert len(ranked) > 25
     pick = ranked.pop(place)
     monkeypatch.setattr(
@@ -406,7 +496,6 @@ def test_canonical_leads_once_wherever_it_ranks(monkeypatch, place):
     )
     rs = KenningExplain().generate_all({"name": "Saint Mary"}, 0)
     assert [r.canonical for r in rs] == [True] + [False] * 24
-    db = _load_meanings()[0]
     expected = [_build_decomposition_result("Saint Mary", w, db) for w in [pick, *ranked[:24]]]
     assert [r.components for r in rs] == [r.components for r in expected]
 

@@ -67,7 +67,8 @@ _MAX_CROSS_PRODUCT_COMBOS: int = 64
 # Only scholar picks override the matcher when a consumer counts usages. The
 # automatic picks (unique-zero, tiebreaker) restate the matcher's own score
 # without its culture and genitive tiebreaks, so honouring them can only lose
-# the better sense or split. They still mark the explainer's lead reading.
+# the better sense or split. The explainer still leads with one unless another
+# reading explains more of the name.
 SCHOLAR_SOURCES = frozenset({"scholar", "scholar-disagreement"})
 
 
