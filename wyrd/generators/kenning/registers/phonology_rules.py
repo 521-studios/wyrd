@@ -804,8 +804,7 @@ def _dedupe_candidates(
 #
 # Rule-cell ``family`` is the first element of the (language, from_era,
 # to_era) tuple keys in ``_RULES`` (``english``, ``welsh``). ``chain``
-# is the era-tuple in timeline order: walking from index i to j>i
-# applies forward cells; j<i applies inverse cells in reverse.
+# is the era-tuple in timeline order.
 
 _ENGLISH_CHAIN: tuple[str, ...] = (
     "old-english",

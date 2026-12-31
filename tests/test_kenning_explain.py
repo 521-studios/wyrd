@@ -672,11 +672,16 @@ def test_rewind_picks_a_readable_recorded_form(usage, forms, expected):
     meaning = Meaning(usage, [], [], {}, era_reflexes={"old-english": sorted(forms.items())})
     assert _bundle_era_form(meaning, _bundle_era_reflex(meaning, "old-english")) == expected
     assert _bundle_era_reflex(meaning, None) is None
+    assert _bundle_era_form(meaning, None) == usage.replace("-", "")
 
 
 def test_rewind_names_the_grid_cell_it_chose():
     """The cell keeps the marks the shown form leaves out."""
-    meaning = Meaning("haw", [], [], {}, era_reflexes={"old-english": [("(ge)hæg", "cluster")]})
+    reflexes = {
+        "old-english": [("(ge)hæg", "cluster")],
+        "modern-english": [("hawe", "cluster")],
+    }
+    meaning = Meaning("haw", [], [], {}, era_reflexes=reflexes)
     for language, form, cell in (
         ("old-english", "hæg", "old-english:(ge)hæg"),
         ("middle-english", "haw", None),

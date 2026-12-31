@@ -783,6 +783,9 @@ The dashboard's per-language F line now reads:
   this language: N/D (N%).
 ```
 
+**Out of date since wyrd-k2gn:** the rules now only run forward in time, so
+modern-english reads 0 and the other readings below no longer reproduce.
+
 Selected post-fix Tier-4 readings (the count of etymons that fire
 at least one Tier-4 reflex; numerator/total_etymons percentage):
 
