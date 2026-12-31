@@ -364,17 +364,6 @@ class Kenning(Generator):
                         "data update."
                     ),
                 },
-                "priors_path": {
-                    "type": "string",
-                    "description": (
-                        "wyrd-ecjp.5 PR C: filesystem path to a JSON "
-                        "empirical-priors sidecar (emitted by 'lexicon "
-                        "dump-empirical-priors'). Supplies the vector "
-                        "scoring path's baseline axis. When absent, the "
-                        "baseline axis contributes 0 and the score falls "
-                        "back to phon + sem + pos."
-                    ),
-                },
                 "scoring_weights": {
                     "type": "object",
                     "description": (

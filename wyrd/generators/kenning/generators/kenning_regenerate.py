@@ -177,7 +177,6 @@ class KenningRegenerateMorpheme(Generator):
                 },
                 "include_fiction": {"type": "boolean", "default": False},
                 "include_unglossed": {"type": "boolean", "default": False},
-                "priors_path": {"type": "string"},
                 "scoring_weights": {"type": "object"},
                 "packs": {"type": "array", "items": {"type": "object"}},
             },
