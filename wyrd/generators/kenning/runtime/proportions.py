@@ -1978,13 +1978,15 @@ class NewName:
         # PASS 1 — identity repeats (era-invariant; D44).
         seen: dict[str, set[str]] = {}  # folded usage -> languages already used
         for wi, word in enumerate(self.name):
+            after_saint = wi and self.struct and is_saint_word(self.struct[wi - 1])
             for ei, usage in enumerate(word):
                 if usage is None:
                     continue
                 fold = usage.replace("-", "").lower()
                 siblings = _rank_siblings(_resolve_surface(self.meaning_db, usage))
                 canon = siblings[0] if siblings else None
-                if fold not in seen:
+                # A repeated saint stays: a re-pick would be an ordinary word.
+                if fold not in seen or after_saint:
                     seen[fold] = self._meaning_langs([canon]) if canon else set()
                     continue
                 # Repeat: resolve it (cross-language synonym → re-pick → leave).

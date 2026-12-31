@@ -42,8 +42,10 @@ from wyrd.generators.kenning import (
     _saint_personal_name_subjects,
     available_tags,
 )
+from wyrd.generators.kenning.errors import EmptyEligiblePool
+from wyrd.generators.kenning.generators.kenning_regenerate import NoEligibleReplacementError
 from wyrd.generators.kenning.runtime.meaning import Meaning
-from wyrd.generators.kenning.runtime.proportions import _with_saint_names
+from wyrd.generators.kenning.runtime.proportions import NameGenerator, NewName, _with_saint_names
 from wyrd.generators.kenning.runtime.trie_matcher import (
     build_morpheme_trie,
     canonical_decomposition,
@@ -225,9 +227,12 @@ def test_synthesized_saint_meaning_does_not_break_kenning_generate() -> None:
             # whitespace would make 'John not in [\"John-tun\"]' pass
             # because the string-membership check compares whole tokens.
             words = result.result.replace("-", " ").split()
-            usages = {c["usage"] for c in result.components}
-            for token in saint_tokens:
-                assert token not in words or "saint" in usages, (
+            usages = [c["usage"] for c in result.components]
+            dedications = {
+                b for a, b in zip(usages, usages[1:], strict=False) if a.lower() == "saint"
+            }
+            for token in saint_tokens - dedications:
+                assert token not in words, (
                     f"config={config} seed={s}: base name {result.result!r} "
                     f"unexpectedly contains saint token {token!r}; synthesized "
                     f"subjects may be leaking into the standard generation pool"
@@ -320,12 +325,23 @@ def test_no_saint_when_their_tag_is_excluded(monkeypatch) -> None:
     kwargs = {"novelty": 0, "exclude_tags": frozenset({"saint"}), "required_tags": frozenset()}
     assert gen._name_saints(rng, (_S, _N), picked, **kwargs) == []
     assert gen._name_saints(rng, (_WORD, _N), picked, **kwargs) is picked
+    assert gen._name_saints(rng, (_S, _N), [], **{**kwargs, "exclude_tags": frozenset()}) == []
+    bare = copy.copy(gen)
+    bare.saint_names = []
+    assert bare._name_saints(rng, (_S, _N), picked, **kwargs) is picked
+
+
+def test_a_requested_tag_is_never_lost_to_a_saint(saint_generator, monkeypatch) -> None:
+    saint_generator.structs = {(_S, _N): 1}
+    with pytest.raises(EmptyEligiblePool):
+        _names(saint_generator, monkeypatch, 1, tags=["descriptive"])
 
 
 def test_common_dedications_are_likelier() -> None:
     gen, _ = _load_culture("english")
     weights = {m.usage: w for m, w in gen.saint_pool(novelty=0, exclude_tags=frozenset())}
     assert weights["Mary"] > 5 * weights["Bede"]
+    assert not any("-" in usage for usage in weights)
     flat = {w for _, w in gen.saint_pool(novelty=1, exclude_tags=frozenset())}
     assert max(flat) == pytest.approx(min(flat))
 
@@ -337,3 +353,61 @@ def test_rerolling_a_saints_name_gives_another_saint() -> None:
         params = {"culture": "english", "words": words, "word_index": 1, "morpheme_index": 0}
         [result] = KenningRegenerateMorpheme().generate_all(params, seed)
         assert result.morphemes_by_word[1][0]["usage"] in saints
+
+
+@pytest.fixture
+def saint_pool_calls(monkeypatch):
+    calls = []
+    real = NameGenerator.saint_pool
+
+    def spy(self, **kwargs):
+        calls.append(kwargs)
+        return real(self, **kwargs)
+
+    monkeypatch.setattr(NameGenerator, "saint_pool", spy)
+    return calls
+
+
+def _reroll(words, word_index, **params):
+    words = [[{"usage": u} for u in word] for word in words]
+    params = {"culture": "english", "words": words, "word_index": word_index, **params}
+    return KenningRegenerateMorpheme().generate_all({"morpheme_index": 0, **params}, 0)
+
+
+@pytest.mark.parametrize(
+    ("words", "word_index"),
+    [
+        ([["Green"], ["Saint"]], 0),
+        ([["Saint"], ["al-", "-ton"]], 1),
+        ([["Saint", "-ton"], ["Green"]], 1),
+    ],
+)
+def test_only_a_lone_word_after_saint_rerolls_to_a_saint(saint_pool_calls, words, word_index):
+    assert _reroll(words, word_index)
+    assert saint_pool_calls == []
+
+
+def test_rerolling_a_saint_keeps_the_request(saint_pool_calls) -> None:
+    with pytest.raises(NoEligibleReplacementError):
+        _reroll([["Saint"], ["Mary"]], 1, tags=["descriptive"], novelty=0.5)
+    [call] = saint_pool_calls
+    assert (call["novelty"], call["require_tags"]) == (0.5, {"descriptive"})
+    assert call["exclude_tags"]
+
+
+def test_rerolling_works_where_no_saints_are_known(monkeypatch) -> None:
+    gen, inflections = _load_culture("english")
+    bare = copy.copy(gen)
+    bare.saint_names = []
+    monkeypatch.setattr(
+        "wyrd.generators.kenning.generators.kenning_regenerate._load_culture",
+        lambda _: (bare, inflections),
+    )
+    assert _reroll([["Saint"], ["Mary"]], 1)
+
+
+def test_a_repeated_saint_is_not_swapped_for_an_ordinary_word() -> None:
+    meaning_db = _load_culture("english")[0].meaning_db
+    words = [["Thomas"], ["Saint"], ["Thomas"]]
+    assert str(NewName((_WORD, _S, _N), meaning_db, words)) == "Thomas Saint Thomas"
+    assert str(NewName((_WORD, _WORD, _WORD), meaning_db, words)) != "Thomas Saint Thomas"
