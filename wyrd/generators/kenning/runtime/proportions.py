@@ -677,6 +677,27 @@ def is_structurally_grammatical(struct_key: tuple) -> bool:
     return not any(_is_ungrammatical_word_template(w) for w in struct_key)
 
 
+_SAINT_NAME_TAGS = frozenset({"personal-name", "saint", "religious"})
+
+
+def is_saint_word(word_key: tuple) -> bool:
+    """Whether a word slot is the lone particle of ``Saint Albans``."""
+    return len(word_key) == 1 and "saint" in word_key[0] and "name" not in word_key[0]
+
+
+def _with_saint_names(struct_key: tuple) -> tuple:
+    """``struct_key`` with one lone name after each ``Saint``. The corpus also has
+    ``Saint`` before other shapes, or last: names its split got wrong (wyrd-3vim)."""
+    out: list[tuple] = []
+    for i, word in enumerate(struct_key):
+        if i and is_saint_word(struct_key[i - 1]):
+            continue
+        out.append(word)
+        if is_saint_word(word):
+            out.append((("bare", "name", "single"),))
+    return tuple(out)
+
+
 def _era_reflex_raw_choice(meanings, era_render_language: str | None) -> str | None:
     """wyrd-3vju.1: the RAW ``era_reflexes`` entry (``*`` reconstruction marker
     PRESERVED) that the era render selects for ``meanings`` at
@@ -1199,6 +1220,7 @@ class NameGenerator:
         culture_attested_meanings: dict[str, frozenset[str]] | None = None,
         tag_marginal: dict[str, int] | None = None,
         culture: str | None = None,
+        single_usages: dict[str, int] | None = None,
     ):
         self.meaning_db = meaning_db
         self.meaning_gen = meaning_gen
@@ -1262,6 +1284,19 @@ class NameGenerator:
             for k, v in structs.items()
             if is_structurally_grammatical(k) and is_structure_enabled(k, culture)
         }
+        # The curated dedications, by how often this culture's places use each.
+        self.saint_names: list[tuple[Meaning, float]] = [
+            (m, 1 + (single_usages or {}).get(usage.lower(), 0))
+            for usage, meanings in meaning_db.items()
+            if not usage.endswith("-")
+            for m in meanings
+            if set(m.tags) >= _SAINT_NAME_TAGS
+        ]
+        if self.saint_names:
+            named: Counter = Counter()
+            for k, v in self.structs.items():
+                named[_with_saint_names(k)] += v
+            self.structs = dict(named)
         # Loud-failure guard (generator-contract-reviewer P2, round 1):
         # if the filters empty an otherwise-non-empty structs dict, the
         # vector path would crash on a None struct from weighted_choice(rng,
@@ -1364,6 +1399,40 @@ class NameGenerator:
         for bucket_key, gen in self.meaning_gen.generators.items():
             out[bucket_key] = dict(gen.elements)
         return out
+
+    def saint_pool(
+        self,
+        *,
+        novelty: float,
+        exclude_tags: frozenset[str],
+        require_tags: frozenset[str] = frozenset(),
+    ) -> list[tuple[Meaning, float]]:
+        """The names that may follow ``Saint``, weighted."""
+        from wyrd.generators.kenning.runtime.vector_name_select import _blend_uniform_by_novelty
+
+        pool = [
+            (m, w)
+            for m, w in self.saint_names
+            if exclude_tags.isdisjoint(m.tags)
+            and (not require_tags or not require_tags.isdisjoint(m.tags))
+        ]
+        return _blend_uniform_by_novelty(pool, novelty)
+
+    def _name_saints(self, rng, struct, picked, *, novelty, exclude_tags, required_tags):
+        """``picked`` with a saint's name after each ``Saint``; ``[]`` (try another
+        structure) when none is allowed or a required tag would be lost."""
+        slots = [i for i, word in enumerate(struct) if i and is_saint_word(struct[i - 1])]
+        if not picked or not self.saint_names or not slots:
+            return picked
+        pool = self.saint_pool(novelty=novelty, exclude_tags=exclude_tags)
+        if not pool:
+            return []
+        picked = list(picked)
+        for i in slots:
+            picked[sum(len(word) for word in struct[:i])] = weighted_choice(rng, pool)
+        if required_tags and not any(m and not required_tags.isdisjoint(m.tags) for m in picked):
+            return []
+        return picked
 
     def select_via_vector(
         self,
@@ -1493,7 +1562,7 @@ class NameGenerator:
         # graceful-degradation fallback below.
         def _score(candidate_struct, *, permissive):
             positions, qualifiers, bucket_keys = _flatten_struct_slots(candidate_struct)
-            return select_via_vector_scoring(
+            picked = select_via_vector_scoring(
                 rng,
                 self.meaning_db,
                 structure=positions,
@@ -1511,6 +1580,14 @@ class NameGenerator:
                 usage_frequency_by_bucket=self.usage_frequency_by_bucket,
                 novelty=novelty,
                 permissive=permissive,
+            )
+            return self._name_saints(
+                rng,
+                candidate_struct,
+                picked,
+                novelty=novelty,
+                exclude_tags=exclude_tags_fz,
+                required_tags=request.gate.required_tags,
             )
 
         struct, picked = self._pick_struct_via_vector(rng, items, _score)
@@ -1901,13 +1978,15 @@ class NewName:
         # PASS 1 — identity repeats (era-invariant; D44).
         seen: dict[str, set[str]] = {}  # folded usage -> languages already used
         for wi, word in enumerate(self.name):
+            after_saint = wi and self.struct and is_saint_word(self.struct[wi - 1])
             for ei, usage in enumerate(word):
                 if usage is None:
                     continue
                 fold = usage.replace("-", "").lower()
                 siblings = _rank_siblings(_resolve_surface(self.meaning_db, usage))
                 canon = siblings[0] if siblings else None
-                if fold not in seen:
+                # A repeated saint stays: a re-pick would be an ordinary word.
+                if fold not in seen or after_saint:
                     seen[fold] = self._meaning_langs([canon]) if canon else set()
                     continue
                 # Repeat: resolve it (cross-language synonym → re-pick → leave).
@@ -2934,6 +3013,7 @@ def load_proportions(data, meaning_db, tag_db, culture: str | None = None):
         culture_attested_meanings=culture_attested_meanings,
         tag_marginal=tag_marginal,
         culture=culture,
+        single_usages=single_usages,
     )
 
 

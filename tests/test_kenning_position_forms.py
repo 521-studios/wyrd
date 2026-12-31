@@ -309,10 +309,8 @@ def test_is_connector_particle():
     assert not Meaning("-ton", ["settlement"], [], {}).is_connector_particle()
     assert not Meaning("Green-", [], [], {}).is_connector_particle()
     assert not Meaning("Magna-", [], [], {}).is_connector_particle()  # 'Wigston Magna' is real
-    # The saint particle is NOT surface-excluded here — it has a legitimate
-    # saint-slot dedication mechanism (`Saint <name>`); only the pure
-    # complement-requiring connectors are surface-excluded.
-    assert not Meaning("St-", ["religious"], ["Saint"], {}).is_connector_particle()
+    assert Meaning("St-", ["religious"], ["Saint"], {}).is_connector_particle()
+    # `Saint` has its own slot.
     assert not Meaning("Saint-", ["saint"], [], {}).is_connector_particle()
 
 

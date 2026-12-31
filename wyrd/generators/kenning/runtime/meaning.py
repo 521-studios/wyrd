@@ -34,12 +34,9 @@ _PROPER_NOUN_TAGS = frozenset(
 # (`_apply_joiner_insertion`), which draws from a separate joiner pool — not the
 # base pool — and these connector surfaces are not yet wired into that pool.
 # Conservative set: only unambiguous connectors. NOT included: `magna` /
-# `parva` (real standalone qualifiers — `Wigston Magna`), and `saint` / `st`
-# (the dedication particle has a legitimate saint-SLOT mechanism — `Saint
-# <name>` — so excluding it would break valid dedications; the rarer trailing-
-# `St` dangle + `Saint <common-noun>` oddities are a separate saint-slot-quality
-# concern).
-_CONNECTOR_PARTICLE_SURFACES = frozenset({"cum", "le", "la", "sur", "sous", "juxta"})
+# `parva` (real standalone qualifiers — `Wigston Magna`), and `saint`, which has
+# its own slot. `st` / `st.` don't: they'd dangle (`St Hill`, wyrd-3vim).
+_CONNECTOR_PARTICLE_SURFACES = frozenset({"cum", "le", "la", "sur", "sous", "juxta", "st", "st."})
 
 # Suffix used in meanings.json to mark per-language variant pools, e.g.
 # "old_english" canonical forms have their variants in "old_english_variants".
@@ -403,12 +400,11 @@ class Meaning:
 
     def is_connector_particle(self):
         """wyrd-gwj3: True when this morpheme's bare surface is a connector that
-        requires a complement (`cum`, `le`, `la`, `sur`, `sous`, `juxta`). These
+        requires a complement (`cum`, `le`, `st`). These
         are never a valid standalone English place-name word; excluded from the
         base generation pool so they don't dangle as a lone word (`Newton Cum`).
         Matched by SURFACE because they leaked in as untagged etymons (no
-        connector tag). The saint particle is deliberately NOT here — see
-        ``_CONNECTOR_PARTICLE_SURFACES``."""
+        connector tag)."""
         return self.usage.replace("-", "").lower() in _CONNECTOR_PARTICLE_SURFACES
 
     def is_pure_proper_noun(self):
