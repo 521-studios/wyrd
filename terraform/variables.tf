@@ -30,7 +30,7 @@ variable "log_level" {
 
 # wyrd-0gou: SPA feature flags. Staging gets WYRD_FF_ALL=true via the env
 # conditional in main.tf (every gated option on for validation); production
-# defaults all off and turns validated options on one-by-one by listing their
+# turns validated options on one-by-one by listing their
 # flag names here (e.g. ["novelty", "culture.welsh", "moods"]). Each becomes a
 # WYRD_FF_<NAME>=true Lambda env var.
 variable "enabled_feature_flags" {
@@ -43,7 +43,7 @@ variable "enabled_feature_flags" {
   # wyrd-e2b4: cohesion is now functional (slot-relative tag co-occurrence
   # bias) + validated diversity-safe across all 5 cultures, so surface its
   # slider in production alongside novelty.
-  default = ["novelty", "cohesion"]
+  default = ["novelty", "cohesion", "rewind"]
 }
 
 # wyrd-rogd.13: naked<->structured threshold for bare word-sequence placement

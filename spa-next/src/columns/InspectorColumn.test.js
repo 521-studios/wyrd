@@ -81,7 +81,7 @@ describe('InspectorColumn reactive wiring (wyrd-c6o1.1 / wyrd-200v)', () => {
 // wyrd-410t: the time-warp button bar (Section 2). One button per era stage,
 // flag-gated behind 'rewind'; pressing a stage drives pipeline.setRewind.
 describe('InspectorColumn time-warp bar (wyrd-410t)', () => {
-  it('is hidden when the rewind flag is off (prod default)', async () => {
+  it('is hidden when the rewind flag is off', async () => {
     appState.manifest = null; // config → null → flagOn false
     const { queryByRole } = render(InspectorColumn, { props: {} });
     await settle();

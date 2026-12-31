@@ -309,7 +309,7 @@ class PipelineState {
         const t = getTransform(step.kind);
         // wyrd-nwpa: a flag-gated transform (e.g. Rewind) whose flag is off is
         // skipped as a pass-through, so a restored/shared workspace can't run
-        // it in prod (where the palette also hides it). wyrd-obvc: mark it
+        // it. wyrd-obvc: mark it
         // disabled so the step card shows a "disabled" marker rather than a
         // "→ <name>" preview that misleadingly looks like the step ran.
         if (t.flag && !flagOn(appState.config, t.flag)) {
