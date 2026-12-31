@@ -902,8 +902,9 @@ def load_canonical_decompositions(data) -> dict[str, dict[str, str]]:
     bundle (wyrd-h8k1 Phase 3b).
 
     Returns ``{modern_name: {"signature": sha1_hex, "source": label}}``,
-    with ``"scholar_label"`` where the bundle has one (wyrd-h28r). An entry
-    may carry only that label, and then has no ``signature``.
+    with ``"scholar_label"`` (wyrd-h28r) and ``"scholar_endings"`` (wyrd-lk7s)
+    where the bundle has them. An entry may carry only those, and then has no
+    ``signature``.
     Empty for legacy list-shape bundles AND for dict-shape bundles
     that don't carry a ``canonical_decompositions`` field. Callers
     (the explainer) can rely on ``.get(name)`` returning ``None`` when
@@ -930,6 +931,8 @@ def load_canonical_decompositions(data) -> dict[str, dict[str, str]]:
             kept = {"signature": signature, "source": entry.get("source") or ""}
         if entry.get("scholar_label"):
             kept["scholar_label"] = entry["scholar_label"]
+        if entry.get("scholar_endings"):
+            kept["scholar_endings"] = entry["scholar_endings"]
         if kept:
             out[name] = kept
     return out

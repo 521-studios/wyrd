@@ -567,16 +567,7 @@ def _load_genitive_prior() -> dict[tuple[str, str], float]:
     """wyrd-aicu.9: load the bundled genitive-split prob-map from the L4 runtime
     DB (``genitive_split_prior`` singleton row — an additive/optional table, no
     schema bump). Returns the precomputed ``{(long_form, short_form):
-    split_probability}`` float map for the decomposition matcher's
-    ``_prefer_genitive_credible`` tiebreaker.
-
-    STAGED, not yet consumed at runtime. The connective fix currently flows via
-    EXPORT-time proportions training (``_compute_proportions_inline`` passes the
-    map into ``find_meaning``), so the shipped bundle's proportions already
-    reflect it. This runtime loader is for a FUTURE consumer — wiring the prior
-    into the LIVE generation/explain decompose path (wyrd-aicu.9 follow-on);
-    until then nothing calls it (kept tested + bundled so the consumer is a
-    one-line change).
+    split_probability}`` float map, which ``KenningExplain`` uses to rank readings.
 
     Returns ``{}`` when the row/table is absent (a wipe-without-remine L4, a
     pre-aicu.9 seed lacking the additive table, or one predating
@@ -1603,6 +1594,7 @@ def _apply_joiner_insertion(
 # meanings of each. The component's ``meaning_groups`` carries all of them.
 _EXPLAIN_GROUPS = 2
 _EXPLAIN_MEANINGS = 3
+_POSSESSIVE = "'s (possessive)"
 
 
 def _explain_groups(siblings: list[Meaning]) -> list[list[str]]:
@@ -1629,6 +1621,8 @@ def _build_explanation_part(chunk, meaning_db: dict[str, list[Meaning]]) -> str:
         groups = _explain_groups(siblings)
         senses = "; ".join(" / ".join(g[:_EXPLAIN_MEANINGS]) for g in groups[:_EXPLAIN_GROUPS])
         return f'{fragment} "{senses}" ({roots_str})'
+    if is_connective(chunk):
+        return f'{chunk} "{_POSSESSIVE}"'
     return f"[{chunk}]"
 
 
@@ -1659,6 +1653,18 @@ def _build_component_part(chunk, meaning_db: dict[str, list[Meaning]]) -> dict[s
             "tags": tags,
             "roots": _all_roots(siblings),
         }
+    if is_connective(chunk):
+        return {
+            "type": "matched",
+            "fragment": str(chunk),
+            "usage": str(chunk),
+            "location": "inner",
+            "meanings": [_POSSESSIVE],
+            "meaning_groups": [[_POSSESSIVE]],
+            "derivative_meanings": [],
+            "tags": [],
+            "roots": [],
+        }
     return {"type": "unaccounted", "fragment": chunk}
 
 
@@ -1676,7 +1682,6 @@ def _decomposition_signature(words: tuple[Word, ...]) -> tuple:
                 # glue) is position-neutral + non-content and contributes nothing
                 # to the structural signature — skip it explicitly so the
                 # signature stays consistent with ``_decomposition_payload``.
-                # Under D-1 no connective reaches this path; defensive only.
                 continue
             elif isinstance(chunk, str) and chunk:
                 sig.append(("S", chunk))

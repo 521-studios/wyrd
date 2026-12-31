@@ -15,7 +15,11 @@ import pytest
 from click.testing import CliRunner
 
 from wyrd.generators.kenning.cli import cli as cli_root
-from wyrd.generators.kenning.lexicon import LexiconDB, init_schema
+from wyrd.generators.kenning.lexicon import (
+    LexiconDB,
+    collect_canonical_decompositions,
+    init_schema,
+)
 from wyrd.generators.kenning.lexicon.genitive_priors import (
     PairCounts,
     _compile_town_regex,
@@ -28,8 +32,10 @@ from wyrd.generators.kenning.lexicon.genitive_priors import (
     global_split_rate,
     load_genitive_priors_from_json,
     mine_genitive_priors,
+    scholar_endings,
     split_probability,
 )
+from wyrd.generators.kenning.runtime.meaning import load_canonical_decompositions
 
 
 @pytest.fixture
@@ -185,6 +191,50 @@ def test_extract_skips_both_and_unclassified(db, ston_world):
     assert ("ston", "ton") not in counts  # nothing classified
     assert summary.skipped_both == 1
     assert summary.skipped_unclassified == 1
+
+
+def test_scholar_endings_per_name(db, ston_world):
+    w = {**ston_world, "worth": _etymon(db, "worð", cluster=True)}
+    _reflex(db, "worth", "post", w["worth"])
+    _reflex(db, "sworth", "post", w["worth"])
+    for form, surface in (("lēah", "ley"), ("lǣge", "sley"), ("tūr", "tour"), ("Stūr", "stour")):
+        w[form] = _etymon(db, form, cluster=True)
+        _reflex(db, surface, "post", w[form])
+    breakdowns = (
+        ("Bishopston", "Kent", ["bishop", "tun"]),
+        ("Rudston", "Kent", ["rud", "stan"]),
+        ("Stantunston", "Kent", ["tun", "stan"]),
+        ("Twoston", "Kent", ["tun"]),
+        ("Twoston", "Surrey", ["stan"]),
+        ("Plainston", "Kent", ["bishop"]),
+        ("Bishopton", "Kent", ["bishop", "tun"]),
+        ("Elstón", "Kent", ["tun"]),
+        ("Rudsworth", "Kent", ["rud", "worth"]),
+        ("Rudsley", "Kent", ["rud", "lǣge"]),
+        ("East Stour", "Kent", ["Stūr"]),
+    )
+    for name, region, elements in breakdowns:
+        cur = db.conn.execute(
+            "INSERT INTO toponym (modern_name, country, region) VALUES (?, 'England', ?)",
+            (name, region),
+        )
+        _etymology(db, cur.lastrowid, [w[e] for e in elements])
+    _etymology(db, _toponym(db, "Kinston"), [w["bishop"]], historical_form="Cyningeston")
+    db.commit()
+    expected = {
+        "Bishopston": ["ton"],
+        "East Stour": ["stour"],
+        "Elstón": ["ton"],
+        "Kinston": ["ton"],
+        "Rudsley": ["ley"],
+        "Rudston": ["ston"],
+        "Rudsworth": ["worth"],
+        "Twoston": ["ston", "ton"],
+    }
+    assert scholar_endings(db) == expected
+    exported = collect_canonical_decompositions(db)
+    assert exported == {n: {"scholar_endings": e} for n, e in expected.items()}
+    assert load_canonical_decompositions({"canonical_decompositions": exported}) == exported
 
 
 def test_overlap_cluster_disambiguates_toward_literal(db, ston_world):

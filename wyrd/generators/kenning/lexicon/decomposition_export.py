@@ -16,6 +16,7 @@ import json
 from importlib import resources
 
 from wyrd.generators.kenning.lexicon.db import LexiconDB
+from wyrd.generators.kenning.lexicon.genitive_priors import scholar_endings
 
 
 def _load_norman_manorial_family_tokens() -> frozenset[str]:
@@ -49,8 +50,9 @@ def collect_canonical_decompositions(db: LexiconDB) -> dict[str, dict[str, str]]
 
     Output shape:
     ``{modern_name: {"signature": sha1_hex, "source": canonical_source}}``,
-    plus ``"scholar_label"`` where :func:`_scholar_labels` has one. A name
-    with a label but no canonical pick carries only the label.
+    plus ``"scholar_label"`` where :func:`_scholar_labels` has one and
+    ``"scholar_endings"`` where :func:`scholar_endings` does. A name with no
+    canonical pick carries only those.
 
     Multiple toponym rows sharing a ``modern_name`` (one per region)
     collapse to one canonical: a scholar pick if any row has one, then the
@@ -116,6 +118,8 @@ def collect_canonical_decompositions(db: LexiconDB) -> dict[str, dict[str, str]]
         }
     for name, label in _scholar_labels(db).items():
         out.setdefault(name, {})["scholar_label"] = label
+    for name, endings in scholar_endings(db).items():
+        out.setdefault(name, {})["scholar_endings"] = endings
     return out
 
 

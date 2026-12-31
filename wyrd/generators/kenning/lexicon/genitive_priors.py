@@ -490,6 +490,44 @@ def extract_genitive_priors(
     return result_counts, summary
 
 
+def scholar_endings(db: LexiconDB) -> dict[str, list[str]]:
+    """``{modern_name: endings}``: how the scholars read the end of each name
+    that has a genitive-overlap pair. ``["ton"]`` is a town, ``["ston"]`` a
+    stone, and both when entries for the name differ. Entries that don't
+    settle it are left out."""
+    data = load_classifier_data(db)
+    has_s = {
+        row["id"]
+        for row in db.conn.execute("SELECT id, canonical_form FROM etymon")
+        if "s" in fold_surface(row["canonical_form"])
+    }
+    # ``sworth`` is also recorded for worð, whose own spelling has no ``s``.
+    pair_clusters = {}
+    for long, short in discover_candidate_pairs(set(data.surface_etymons)).items():
+        literal = {data.cluster_of[e] for e in data.surface_etymons[long] & has_s}
+        borrowed = data.clusters_for_surface(long) | data.clusters_for_surface(short)
+        pair_clusters[(long, short)] = (borrowed - literal, literal)
+    pair_stems = pair_genitive_stems(data, pair_clusters)
+    topo_name, topo_clusters = _load_toponyms(db, data)
+    topo_forms = _load_historical_forms(db)
+    found: dict[str, set[str]] = defaultdict(set)
+    for tid, name in topo_name.items():
+        folded = fold_surface(name)
+        for (long, short), clusters in pair_clusters.items():
+            if not folded.endswith(long):
+                continue
+            verdict, _, _ = _resolve(
+                topo_clusters[tid],
+                clusters,
+                pair_stems[(long, short)],
+                topo_forms.get(tid, []),
+                name,
+            )
+            if verdict is not None:
+                found[name].add(short if verdict == "split" else long)
+    return {name: sorted(endings) for name, endings in sorted(found.items())}
+
+
 def _replace_priors(db: LexiconDB, counts: dict[tuple[str, str], PairCounts]) -> None:
     """Clear and repopulate ``genitive_split_prior`` atomically (replace-not-
     merge — a stale pair from a removed observation must not survive)."""
