@@ -418,3 +418,10 @@ def test_deeply_nested_body_is_a_400(route):
     client = create_app().test_client()
     resp = client.post(f"/api/{route}", data="[" * 100_000, content_type="application/json")
     assert resp.status_code == 400
+
+
+@pytest.mark.parametrize("body", [b"", b"not json"])
+def test_missing_or_unreadable_body_uses_the_defaults(body):
+    client = create_app().test_client()
+    resp = client.post("/api/kenning", data=body, content_type="application/json")
+    assert resp.status_code == 200
