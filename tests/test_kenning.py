@@ -1119,15 +1119,17 @@ def test_meaning_groups_prints_a_repeated_opening_once():
     milk = "Milk; probably used of rich pastures."
     groups = _meaning_groups(
         [
-            sibling("bur", cottage, f"{cottage}; Lane", "Cottages; huts"),
-            sibling("mel", "Milk", "a personal name", milk),
-            sibling("burg", "A milk; a fort"),
+            sibling("bur", cottage, f"{cottage}; Lane; Fort", "Forts; huts"),
+            sibling("mel", "Milk", "a personal name", milk, "Side", "Sides; hills"),
+            sibling("burg", "A side; a fort", "Pit"),
+            sibling("pytt", "Pit; a hole"),
         ]
     )
     assert groups == [
-        [cottage, "Lane", "Cottages; huts"],
-        ["Milk", "a personal name", milk],
-        ["A milk; a fort"],
+        [cottage, "Lane; Fort", "Forts; huts"],
+        ["Milk", "a personal name", milk, "Side", "Sides; hills"],
+        ["A side; a fort", "Pit"],
+        ["Pit; a hole"],
     ]
 
 
