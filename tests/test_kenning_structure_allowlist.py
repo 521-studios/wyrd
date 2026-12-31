@@ -283,6 +283,8 @@ def test_long_words_are_off_outside_english(tmp_path):
             }
             assert max(pieces) == 3, culture
     assert fresh["english"]["(pre+inner+inner+post)"] is True
+    # The limit is per word: two words may hold four pieces between them.
+    assert fresh["irish"]["(pre+post) (pre+post)"] is True
 
 
 def test_dump_merge_from_missing_path_errors(tmp_path):

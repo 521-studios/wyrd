@@ -3219,7 +3219,8 @@ on rebuild + a CI drift-guard is the follow-up (wyrd-x7w4).
 Irish, Welsh, Scottish and Breton names have no structure with more than three
 morphemes in one word (Devon's call). Of 694 one-word names from Ireland, Wales
 and Scotland with a scholar's breakdown, 2 have four elements and none has more,
-yet 4-12% of generated names did (Farranhencorrgorrder). Cost: a real four-piece
+yet 5-13% of generated names did (Farranhencorrgorrder). A shape the file doesn't
+list yet is still enabled until `dump-structures` runs. Cost: a real four-piece
 shape like Llanthony can't be generated. English is not limited.
 
 ### Posture
