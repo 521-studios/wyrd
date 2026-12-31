@@ -77,12 +77,15 @@ def _group_families_into_subjects(families: list[dict[str, Any]]) -> list[dict[s
         groups.setdefault(key, []).append(fam)
 
     subjects: list[dict[str, Any]] = []
-    for (mod_type, glosses_tuple, tags_tuple), fams in groups.items():
+    for (mod_type, _glosses, tags_tuple), fams in groups.items():
         words = _build_words_for_group(fams)
         if not words:
             continue
         subject: dict[str, Any] = {
-            "meaning": list(glosses_tuple),
+            # Families here share glosses but may rank them differently.
+            "meaning": min(fams, key=lambda f: (f["root_canonical_form"], f["root_language"]))[
+                "glosses"
+            ],
             "modifier_tags": list(tags_tuple),
             "modifier_type": mod_type or None,
             "words": words,
@@ -95,7 +98,7 @@ def _group_families_into_subjects(families: list[dict[str, Any]]) -> list[dict[s
     subjects.sort(
         key=lambda s: (
             s.get("modifier_type") or "",
-            tuple(s["meaning"]),
+            tuple(sorted(s["meaning"])),
             tuple(s["modifier_tags"]),
             tuple(w["modern_usage"] for w in s["words"]),
         )

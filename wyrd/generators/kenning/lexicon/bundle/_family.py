@@ -817,10 +817,34 @@ def _build_forms_by_lang(root_row: Any, member_rows: list[Any]) -> dict[str, lis
 
 
 _GLOSS_SPLIT_RE = re.compile(r"\s*[,;]\s*|\s+or\s+", re.IGNORECASE)
+_GLOSS_PART_RE = re.compile(r"[,;/]|\bor\b|\band\b")
+
+
+def _gloss_parts(gloss: str) -> list[str]:
+    """``"A farm/settlement."`` -> ``["farm", "settlement"]``."""
+    parts = (p.strip(" .:()") for p in _GLOSS_PART_RE.split(gloss.lower()))
+    return [p for p in (re.sub(r"^(?:an?|the)\s+", "", p) for p in parts) if p]
+
+
+def _rank_glosses(rows: list[tuple[int, str]]) -> list[str]:
+    """Distinct glosses of ``(etymon_id, gloss)`` rows, best supported first:
+    most member etymons carrying the gloss, on its own or inside a longer one,
+    then alphabetical. A longer gloss counts only where it appears whole, so
+    it follows the parts it repeats (wyrd-6hbv)."""
+    carriers: dict[str, set[int]] = {}
+    for etymon_id, gloss in rows:
+        for key in {gloss, *_gloss_parts(gloss)}:
+            carriers.setdefault(key, set()).add(etymon_id)
+
+    def support(gloss: str) -> int:
+        parts = _gloss_parts(gloss)
+        return len(carriers[parts[0] if len(parts) == 1 else gloss])
+
+    return sorted({g for _, g in rows}, key=lambda g: (-support(g), g))
 
 
 def _fetch_member_glosses(db: LexiconDB, member_ids: list[int]) -> list[str]:
-    """Distinct sorted glosses across the family's members.
+    """Distinct glosses across the family's members, best supported first.
 
     Drops glosses that are concatenations of already-present sibling
     glosses (mining noise where the LLM emitted a comma/semicolon list as
@@ -831,14 +855,15 @@ def _fetch_member_glosses(db: LexiconDB, member_ids: list[int]) -> list[str]:
     'or' connector. Single-token glosses are kept unconditionally.
     """
     placeholders = ",".join("?" * len(member_ids))
-    raw = [
-        row["gloss"]
-        for row in db.conn.execute(
-            f"SELECT DISTINCT gloss FROM etymon_gloss "
-            f"WHERE etymon_id IN ({placeholders}) ORDER BY gloss",
-            member_ids,
-        )
-    ]
+    raw = _rank_glosses(
+        [
+            (row["etymon_id"], row["gloss"])
+            for row in db.conn.execute(
+                f"SELECT etymon_id, gloss FROM etymon_gloss WHERE etymon_id IN ({placeholders})",
+                member_ids,
+            )
+        ]
+    )
     # wyrd-6r09: drop form-of pointer glosses ("h-prothesized form of ea",
     # "alternative form of burg"). They are cross-references, not meanings.
     # When a collapse folds a form-of etymon into its lemma, the lemma's

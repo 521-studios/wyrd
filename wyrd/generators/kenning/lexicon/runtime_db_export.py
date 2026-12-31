@@ -1456,7 +1456,7 @@ def _subject_sort_key(subject: dict[str, Any]) -> tuple:
     usage_tuple = tuple(sorted(w.get("modern_usage", "") for w in words))
     return (
         usage_tuple,
-        tuple(subject.get("meaning") or []),
+        tuple(sorted(subject.get("meaning") or [])),
         subject.get("modifier_type") or "",
         tuple(sorted(subject.get("modifier_tags") or [])),
     )

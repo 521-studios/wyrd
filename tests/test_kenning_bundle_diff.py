@@ -449,3 +449,13 @@ def test_first_divergence_byte_offset_multibyte_prefix_case() -> None:
     diff = compute_bundle_diff(committed, rebuilt)
     assert diff.first_divergence_byte == len(committed.encode("utf-8"))
     assert diff.first_divergence_byte > len(committed)  # multibyte in the prefix
+
+
+def test_reordered_glosses_are_a_change_not_a_different_subject() -> None:
+    """wyrd-6hbv: glosses ship best supported first, so their order can move
+    without the subject becoming another one."""
+    a = _bundle(subjects=[_subject(meaning=["farm", "town"])])
+    b = _bundle(subjects=[_subject(meaning=["town", "farm"])])
+    diff = compute_bundle_diff(a, b)
+    assert (diff.subjects_added, diff.subjects_removed) == ([], [])
+    assert len(diff.subjects_changed) == 1

@@ -12409,6 +12409,32 @@ def test_emit_inflection_list_empty_input_returns_empty(fresh_db: Path) -> None:
 # --- wyrd-8tp: gloss + variant data-quality filters -----------------------
 
 
+def test_rank_glosses_puts_the_best_supported_first():
+    """wyrd-6hbv: alphabetical order put "abode" ahead of tun's "town"."""
+    from wyrd.generators.kenning.lexicon.bundle._family import _rank_glosses
+
+    rows = [
+        (1, "abode"),
+        (1, "town"),
+        (1, "town/settlement"),
+        (2, "A town."),
+        (2, "enclosure"),
+        (3, "settlement"),
+        (3, "town, or enclosure"),
+        (3, "town"),
+    ]
+    assert _rank_glosses(rows) == [
+        "A town.",
+        "town",
+        "enclosure",
+        "settlement",
+        "abode",
+        "town, or enclosure",
+        "town/settlement",
+    ]
+    assert _rank_glosses(rows[::-1]) == _rank_glosses(rows)
+
+
 def test_filter_concatenation_glosses_drops_comma_concat():
     """Glosses that are entirely a concatenation of already-present
     singleton glosses should be filtered."""
