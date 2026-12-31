@@ -962,7 +962,14 @@ def test_inline_rebuild_emits_populated_proportions_with_canonical(tmp_path: Pat
         ), f"culture {culture!r} missing keys: {set(payload.keys())}"
 
 
-def test_inline_rebuild_honors_canonical_decomposition(tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    "entry",
+    [
+        {"signature": "nonsense-signature-no-cell-will-match", "source": "scholar"},
+        {"scholar_label": "Obscure element"},
+    ],
+)
+def test_inline_rebuild_honors_canonical_decomposition(tmp_path: Path, entry: dict) -> None:
     """When a canonical_decompositions entry exists for a name in the
     corpus, ``_compute_proportions_inline`` routes through
     ``apply_canonical_to_name`` rather than the heuristic. Test the
@@ -982,12 +989,8 @@ def test_inline_rebuild_honors_canonical_decomposition(tmp_path: Path) -> None:
     db_path = tmp_path / "lexicon.db"
     _seed_lexicon_with_toponyms(db_path, [("Acton", "England", None)])
 
-    canonical_decompositions = {
-        "Acton": {"signature": "nonsense-signature-no-cell-will-match", "source": "test"},
-    }
-
     out = _compute_proportions_inline(
-        _three_subject_acton_fixture(), canonical_decompositions, source_lexicon_db=db_path
+        _three_subject_acton_fixture(), {"Acton": entry}, source_lexicon_db=db_path
     )
     # Canonical-miss must fall back to the heuristic — Acton still
     # decomposes via Ac + ton and both morphemes still surface.

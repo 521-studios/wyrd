@@ -1,8 +1,6 @@
 """Canonical decompositions export (consumed by the bundle build).
 
-``collect_canonical_decompositions`` walks every
-``toponym_decomposition`` row marked ``is_canonical = 1`` and
-projects ``{modern_name: {signature, source}}`` — the lookup the
+``collect_canonical_decompositions`` builds the per-name lookup the
 runtime ``KenningExplain`` uses to front-load the canonical
 reading among the matcher's alternatives. The Norman manorial-
 family token filter (``_load_norman_manorial_family_tokens``)
@@ -126,9 +124,10 @@ def _scholar_labels(db: LexiconDB) -> dict[str, str]:
     is all the Key to English Place-Names (KEPN) records, so no breakdown into
     words has a scholar behind it (wyrd-h28r).
 
-    KEPN's other placeholders (saint, family, place and tribal names) are left
-    out: those names often do break down, as in Woodgreen. So is a name whose
-    entries disagree, or that has any real element in any region.
+    KEPN's other placeholders, such as "Place-name", are left out: those names
+    often do break down, as in Woodgreen. So is a name whose entries disagree,
+    or that has any real element in any region. An "Obscure element" with a
+    known language (Bradeley, Old English) is a real word, only unidentified.
     """
     return dict(
         db.conn.execute(
@@ -141,8 +140,8 @@ def _scholar_labels(db: LexiconDB) -> dict[str, str]:
              GROUP BY t.modern_name
             HAVING COUNT(DISTINCT e.canonical_form) = 1
                AND MIN(e.canonical_form) IN ('Obscure element', 'River-name')
-               AND MIN(e.language) = 'unknown' AND MAX(e.language) = 'unknown'
-               AND MIN(te.source_id) = 'kepn' AND MAX(te.source_id) = 'kepn'
+               AND SUM(e.language <> 'unknown') = 0
+               AND SUM(te.source_id <> 'kepn') = 0
              ORDER BY t.modern_name
             """
         ).fetchall()

@@ -2317,7 +2317,8 @@ def test_collect_canonical_decompositions_labels_names_scholars_cannot_break_dow
         db.upsert_source(id="kepn", title="Key to English Place-Names")
 
         def add(name: str, *etymologies: list[tuple[str, str]], source_id: str = "kepn") -> None:
-            for region, elements in enumerate(etymologies):
+            for elements in etymologies:
+                region = db.conn.execute("SELECT COUNT(*) FROM toponym").fetchone()[0]
                 toponym_id = db.conn.execute(
                     "INSERT INTO toponym (modern_name, region) VALUES (?, ?)", (name, str(region))
                 ).lastrowid
@@ -2335,6 +2336,9 @@ def test_collect_canonical_decompositions_labels_names_scholars_cannot_break_dow
         add("Leeds", [river], [("hlȳde", "old-english")])
         add("Woodgreen", [("Place-name", "unknown")])
         add("Skeatham", [obscure], source_id="skeat-1901")
+        add("Bradeley", [("Obscure element", "old-english")])
+        add("Bothham", [obscure])
+        add("Bothham", [obscure], source_id="skeat-1901")
         add("Stratford", [river])
         populate_and_pick(
             db,
