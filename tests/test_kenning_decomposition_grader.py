@@ -410,7 +410,7 @@ def test_cluster_index_excludes_merged_losers(tmp_path):
     merged_into_id IS NULL like every sibling index-builder. A merged loser
     (cognate_id NULL) whose reflex + breakdown rows still point at it must NOT
     yield a stale singleton ``e<loser>`` key that fractures the surviving
-    cluster, and its breakdown must not pool the dead identity (nor KeyError)."""
+    cluster, and its breakdown must resolve to the winner (nor KeyError)."""
     db_path = tmp_path / "lexicon.db"
     init_schema(db_path)
     db = LexiconDB(db_path)
@@ -441,8 +441,7 @@ def test_cluster_index_excludes_merged_losers(tmp_path):
     assert index.clusters_for("ton") == frozenset({f"c{tun}"})
     assert f"e{tun_dup}" not in index.clusters_for("ton")
 
-    # A breakdown anchored only on the loser yields no cluster → dropped
-    # (not a KeyError, not the loser's dead cluster).
+    # A breakdown anchored only on the loser counts for the winner's cluster.
     corpus = load_scholar_corpus(db, index)
-    assert "Merton" not in {sc.name for sc in corpus}
+    assert {sc.name: sc.clusters for sc in corpus} == {"Merton": frozenset({f"c{tun}"})}
     db.close()

@@ -153,15 +153,13 @@ def load_scholar_corpus(
     pooled: dict[str, set[str]] = defaultdict(set)
     for row in db.conn.execute(
         """
-        SELECT t.modern_name AS name, tee.etymon_id AS eid
+        SELECT t.modern_name AS name, e.id AS eid
         FROM toponym_etymology te
         JOIN toponym t ON t.id = te.toponym_id
         JOIN toponym_etymology_element tee ON tee.toponym_etymology_id = te.id
-        -- wyrd-qdau: skip breakdown elements anchored on a merged loser; its
-        -- eid is absent from cluster_of (built merged_into_id IS NULL above),
-        -- and its dead identity must not pool into the corpus.
-        JOIN etymon e ON e.id = tee.etymon_id
-        WHERE e.merged_into_id IS NULL
+        -- A merge doesn't repoint breakdown elements, so follow it to the survivor.
+        JOIN etymon cited ON cited.id = tee.etymon_id
+        JOIN etymon e ON e.id = COALESCE(cited.merged_into_id, cited.id)
         """
     ):
         pooled[row["name"]].add(index.cluster_of[row["eid"]])
