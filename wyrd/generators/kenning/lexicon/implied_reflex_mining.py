@@ -618,11 +618,12 @@ def _load_breakdowns(db: LexiconDB, index: ClusterIndex) -> list[_Breakdown]:
     rows = db.conn.execute(
         """
         SELECT te.id AS teid, te.toponym_id AS tid, t.modern_name AS nm,
-               tee.etymon_id AS eid, e.language AS lang, e.canonical_form AS cf
+               e.id AS eid, e.language AS lang, e.canonical_form AS cf
         FROM toponym_etymology te
         JOIN toponym t ON t.id = te.toponym_id
         JOIN toponym_etymology_element tee ON tee.toponym_etymology_id = te.id
-        JOIN etymon e ON e.id = tee.etymon_id
+        JOIN etymon cited ON cited.id = tee.etymon_id
+        JOIN etymon e ON e.id = COALESCE(cited.merged_into_id, cited.id)
         ORDER BY te.id, tee.ordinal
         """
     ).fetchall()

@@ -145,12 +145,12 @@ def _load_breakdowns(
     for row in db.conn.execute(
         """
         SELECT te.toponym_id AS tid, te.id AS teid, t.modern_name AS nm,
-               tee.etymon_id AS eid, e.canonical_form AS cf
+               e.id AS eid, e.canonical_form AS cf
         FROM toponym_etymology te
         JOIN toponym t ON t.id = te.toponym_id
         JOIN toponym_etymology_element tee ON tee.toponym_etymology_id = te.id
-        JOIN etymon e ON e.id = tee.etymon_id
-        WHERE e.merged_into_id IS NULL
+        JOIN etymon cited ON cited.id = tee.etymon_id
+        JOIN etymon e ON e.id = COALESCE(cited.merged_into_id, cited.id)
         """
     ):
         name[row["tid"]] = row["nm"]
