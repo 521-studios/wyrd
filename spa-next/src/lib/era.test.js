@@ -348,28 +348,41 @@ describe('glossForSurface', () => {
 });
 
 describe('isGlossDrift', () => {
+  const means = (...group) => ({ meaning_groups: [group, ['blackbird']] });
   it('is true only when both glosses are non-empty and share no meaning', () => {
-    expect(isGlossDrift('enclosure', 'hurdle')).toBe(true); // genuine drift
-    expect(isGlossDrift('enclosure', 'Enclosure ')).toBe(false); // case/space fold = same
-    expect(isGlossDrift('farm', 'farm')).toBe(false);
+    expect(isGlossDrift(means('enclosure'), 'hurdle')).toBe(true); // genuine drift
+    expect(isGlossDrift(means('enclosure'), 'Enclosure ')).toBe(false); // case/space fold = same
+    expect(isGlossDrift(means('farm'), 'farm')).toBe(false);
   });
   it('ignores wording: articles, punctuation, bracketed notes, extra meanings', () => {
-    expect(isGlossDrift('bride', 'A bride.')).toBe(false);
-    expect(isGlossDrift('An otter (aquatic mammal)', 'Otter')).toBe(false);
-    expect(isGlossDrift('hood', 'A hood; topographically a hood-shaped hill.')).toBe(false);
-    expect(isGlossDrift('city, fort, stronghold', 'city')).toBe(false);
-    expect(isGlossDrift('a gate', 'A hatch or gate')).toBe(false);
-    expect(isGlossDrift('farm/settlement', 'The settlement and yard')).toBe(false);
+    expect(isGlossDrift(means('bride'), 'A bride.')).toBe(false);
+    expect(isGlossDrift(means('An otter (aquatic mammal)'), 'Otter')).toBe(false);
+    expect(isGlossDrift(means('hood'), 'A hood; topographically a hood-shaped hill.')).toBe(false);
+    expect(isGlossDrift(means('city, fort, stronghold'), 'city')).toBe(false);
+    expect(isGlossDrift(means('a gate'), 'A hatch or gate')).toBe(false);
+    expect(isGlossDrift(means('farm/settlement'), 'The settlement and yard')).toBe(false);
   });
   it('still flags a word that only appears inside a different meaning', () => {
-    expect(isGlossDrift('stump', 'A place with tree-stumps, a clearing.')).toBe(true);
-    expect(isGlossDrift('oak', 'oak grove')).toBe(true);
-    expect(isGlossDrift('hill (steep)', 'steep')).toBe(true);
+    expect(isGlossDrift(means('stump'), 'A place with tree-stumps, a clearing.')).toBe(true);
+    expect(isGlossDrift(means('oak'), 'oak grove')).toBe(true);
+    expect(isGlossDrift(means('hill (steep)'), 'steep')).toBe(true);
+  });
+  it('compares with every meaning in the first group, but not later groups', () => {
+    expect(isGlossDrift(means('Meadow', 'clearing', 'lea'), 'A clearing.')).toBe(false);
+    expect(isGlossDrift(means('Way', 'Lane'), 'blackbird')).toBe(true);
+    expect(isGlossDrift({ meanings: ['stone'] }, 'Stone')).toBe(false); // no groups
+    expect(isGlossDrift({ meanings: ['stone'] }, 'hill')).toBe(true);
+  });
+  it('ignores a plural or possessive s', () => {
+    expect(isGlossDrift(means('Monk'), "monks'")).toBe(false);
+    expect(isGlossDrift(means("king's"), 'A king.')).toBe(false);
+    expect(isGlossDrift(means('hills'), 'Hill')).toBe(false);
+    expect(isGlossDrift(means('pas'), 'pass')).toBe(true); // ss is not a plural
   });
   it('never flags drift when the base (or variant) gloss is empty', () => {
     // a glossless morpheme must NOT false-flag every variant as drifted.
-    expect(isGlossDrift('', 'anything')).toBe(false);
-    expect(isGlossDrift('something', '')).toBe(false);
+    expect(isGlossDrift(means(''), 'anything')).toBe(false);
+    expect(isGlossDrift(means('something'), '')).toBe(false);
     expect(isGlossDrift(undefined, 'x')).toBe(false);
     expect(isGlossDrift(null, null)).toBe(false);
   });

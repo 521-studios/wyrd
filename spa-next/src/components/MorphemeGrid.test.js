@@ -14,7 +14,6 @@ vi.mock('../lib/era.js', () => ({
     { language: 'old-english', stage: { forms: [{ form: 'tun', gloss: 'town', source: 'attested', is_usage: false }] } },
   ],
   cellForSurface: () => null, // no "current" cell → a click is a swap, not a revert
-  primaryGloss: () => 'town',
   isGlossDrift: () => false,
 }));
 
