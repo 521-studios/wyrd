@@ -647,12 +647,13 @@ def _fetch_family_era_reflexes(
     foreign = _foreign_reentry_ids(
         db, {r.etymon_id for best in best_by_target.values() for r in best.values()}
     )
+    family_glosses = _fetch_member_glosses(db, member_ids)
     out: dict[str, list[dict[str, str]]] = {}
     for target_language, best in best_by_target.items():
         kept = {form: r for form, r in best.items() if r.etymon_id not in foreign}
         if not kept:
             continue
-        glosses = _fetch_reflex_glosses(db, [r.etymon_id for r in kept.values()])
+        glosses = _fetch_reflex_glosses(db, [r.etymon_id for r in kept.values()], family_glosses)
         entries = [_reflex_entry(kept[form], glosses) for form in sorted(kept)]
         out[target_language] = _case_fold_reflex_entries(entries)
     return out
@@ -745,15 +746,18 @@ def _reflex_entry(reflex: EraReflex, glosses: dict[int, str]) -> dict[str, str]:
     return entry
 
 
-def _fetch_reflex_glosses(db: LexiconDB, etymon_ids: list[int]) -> dict[int, str]:
+def _fetch_reflex_glosses(
+    db: LexiconDB, etymon_ids: list[int], family_glosses: list[str]
+) -> dict[int, str]:
     """A single representative gloss per reflex etymon_id (wyrd-rogd.1).
 
     Drives the SPA era-grid's drift display: a swapped era variant is a
     cognate cluster-mate whose meaning can have drifted from the morpheme's
     own (saint→seinte is the same word; worth→hirdels is a cognate that no
     longer means 'worth'), so the cell carries its own gloss to surface that
-    shift. Picks the alphabetically-first non-pointer gloss for determinism;
-    absent when the etymon carries only ``is_form_of_pointer`` cross-references
+    shift. Picks the reflex's gloss that ranks highest in ``family_glosses``, so
+    a reflex that carries the family's leading meaning never reads as drifted;
+    else its shortest. Absent when the etymon carries only ``is_form_of_pointer`` cross-references
     or no gloss at all."""
     # Dedupe ids (distinct forms in `best` can share an etymon_id) so the IN
     # clause carries no redundant placeholders; dict.fromkeys keeps it
@@ -764,14 +768,19 @@ def _fetch_reflex_glosses(db: LexiconDB, etymon_ids: list[int]) -> dict[int, str
     placeholders = ",".join("?" * len(ids))
     by_id: dict[int, list[str]] = {}
     for row in db.conn.execute(
-        f"SELECT etymon_id, gloss FROM etymon_gloss "
-        f"WHERE etymon_id IN ({placeholders}) ORDER BY gloss",
+        f"SELECT etymon_id, gloss FROM etymon_gloss WHERE etymon_id IN ({placeholders})",
         ids,
     ):
         if is_form_of_pointer(row["gloss"]):
             continue
         by_id.setdefault(row["etymon_id"], []).append(row["gloss"])
-    return {eid: glosses[0] for eid, glosses in by_id.items() if glosses}
+    rank: dict[str, int] = {}
+    for i, gloss in enumerate(family_glosses):
+        rank.setdefault(gloss.lower(), i)
+    return {
+        eid: min(glosses, key=lambda g: (rank.get(g.lower(), len(rank)), len(g), g))
+        for eid, glosses in by_id.items()
+    }
 
 
 # Lower number = higher quality. Used by _fetch_family_era_reflexes when

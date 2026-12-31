@@ -6955,24 +6955,77 @@ def test_load_meanings_normalize_era_reflex_glosses_extracts_only_gloss_dicts() 
 
 
 def test_fetch_reflex_glosses_picks_first_non_pointer_gloss(fresh_db: Path) -> None:
-    """wyrd-rogd.1: a representative gloss per etymon — alphabetically-first
-    NON-pointer gloss (ORDER BY gloss, is_form_of_pointer filtered); etymons
-    with only pointer glosses (or none) get no entry; empty input → {}."""
+    """wyrd-rogd.1: a representative gloss per etymon — the non-pointer gloss
+    the family ranks highest, else the shortest; etymons with only pointer
+    glosses (or none) get no entry; empty input → {}."""
 
     with LexiconDB(fresh_db) as db:
         glossed = db.upsert_etymon("stān", "old-english")
         db.add_gloss(glossed, "rock")
-        db.add_gloss(glossed, "boundary stone")  # alphabetically first non-pointer
+        db.add_gloss(glossed, "boundary stone")
         db.add_gloss(glossed, "alternative form of stone")  # pointer — filtered
         pointer_only = db.upsert_etymon("burg", "old-english")
         db.add_gloss(pointer_only, "alternative form of burh")  # only a pointer
         bare = db.upsert_etymon("tūn", "old-english")  # no glosses at all
 
-        out = _fetch_reflex_glosses(db, [glossed, pointer_only, bare, glossed])
+        ids = [glossed, pointer_only, bare, glossed]
+        ranked = _fetch_reflex_glosses(db, ids, ["stone", "Boundary stone", "rock"])
+        unranked = _fetch_reflex_glosses(db, ids, ["stone"])
 
-    assert out == {glossed: "boundary stone"}  # pointer-only + bare omitted; dedup ok
+    assert ranked == {glossed: "boundary stone"}  # pointer-only + bare omitted; dedup ok
+    assert unranked == {glossed: "rock"}
     with LexiconDB(fresh_db) as db:
-        assert _fetch_reflex_glosses(db, []) == {}
+        assert _fetch_reflex_glosses(db, [], []) == {}
+
+
+def test_era_cell_shows_the_familys_leading_gloss_when_it_carries_it(fresh_db: Path) -> None:
+    """wyrd-6hbv: the SPA marks a cell as drifted when its gloss differs from
+    the family's first, so both must come from the same ranking."""
+    from wyrd.generators.kenning.lexicon.bundle._family import _fetch_member_glosses
+
+    with LexiconDB(fresh_db) as db:
+        ids = _seed_cluster(
+            db,
+            cluster_root_form="*tūną",
+            cluster_root_lang="proto-germanic",
+            members=[("tūn", "old-english"), ("town", "modern-english")],
+        )
+        for gloss in ("abode", "settlement"):
+            db.add_gloss(ids["tūn"], gloss)
+        for gloss in ("burgh", "settlement"):
+            db.add_gloss(ids["town"], gloss)
+        members = [ids["tūn"], ids["town"]]
+        family = _fetch_member_glosses(db, members)
+        cells = _fetch_family_era_reflexes(db, members, "old-english")
+
+    assert family == ["settlement", "abode", "burgh"]
+    assert {e["gloss"] for entries in cells.values() for e in entries} == {"settlement"}
+
+
+def test_subject_order_ignores_gloss_order(monkeypatch: pytest.MonkeyPatch) -> None:
+    """wyrd-6hbv: families sharing glosses stay one subject, which takes the
+    ranking of its first root whatever order the families arrive in."""
+    from wyrd.generators.kenning.lexicon.bundle import _subject
+    from wyrd.generators.kenning.lexicon.runtime_db_export import _subject_sort_key
+
+    monkeypatch.setattr(_subject, "_build_words_for_group", lambda fams: [{"modern_usage": "x"}])
+
+    def family(root: str, *glosses: str) -> dict:
+        return {
+            "root_canonical_form": root,
+            "root_language": "old-english",
+            "modifier_type": None,
+            "tags": [],
+            "glosses": list(glosses),
+        }
+
+    families = [family("b", "home", "abode"), family("a", "abode", "home"), family("c", "farm")]
+    families.append(family("d", "well", "ale"))
+    for order in (families, families[::-1]):
+        subjects = _subject._group_families_into_subjects(order)
+        assert [s["meaning"] for s in subjects] == [["abode", "home"], ["well", "ale"], ["farm"]]
+
+    assert _subject_sort_key({"meaning": ["b", "a"]}) == _subject_sort_key({"meaning": ["a", "b"]})
 
 
 def test_fetch_family_era_reflexes_threads_gloss(fresh_db: Path) -> None:

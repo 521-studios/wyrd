@@ -1,15 +1,9 @@
 // wyrd-2b50 follow-up: pick ONE representative gloss per morpheme for the
 // compact output row, instead of dumping the whole meaning list.
 //
-// Why not just meanings[0]? The list arrives ALPHABETICALLY SORTED, so the
-// first element is systematically the worst: dictionary articles ("A bee.",
-// "An enclosure; a farmstead; …"), quoted grammatical particles ('"at the"'),
-// and "a personal name" all sort to the top. And reordering to find the
-// "cleanest" word is also wrong — list order encodes curation priority, so
-// reordering loses the canonical pick (Chil- "child" -> "well"). The right
-// move is: walk in order, CLEAN the cruft, SKIP the junk, take the first
-// survivor. The residual misses (-more -> "carrot") are polluted source data
-// (wyrd-u9k6), not fixable here.
+// Walk the list in order, clean the cruft, skip the junk, take the first
+// survivor. Don't reorder to find the "cleanest" word: that loses the
+// canonical pick (Chil- "child" -> "well").
 
 const ARTICLE = /^(an?|the|of)\s+/i;
 
