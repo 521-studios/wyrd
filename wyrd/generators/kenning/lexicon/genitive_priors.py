@@ -490,6 +490,35 @@ def extract_genitive_priors(
     return result_counts, summary
 
 
+def scholar_endings(db: LexiconDB) -> dict[str, list[str]]:
+    """``{modern_name: endings}``: how the scholars read the end of each name
+    that has a genitive-overlap pair. ``["ton"]`` is a town, ``["ston"]`` a
+    stone, and both when they disagree. Names they don't settle are left out."""
+    data = load_classifier_data(db)
+    pair_clusters = _pair_clusters(data, discover_candidate_pairs(set(data.surface_etymons)))
+    pair_stems = pair_genitive_stems(data, pair_clusters)
+    topo_name, topo_clusters = _load_toponyms(db, data)
+    topo_forms = _load_historical_forms(db)
+    found: dict[str, set[str]] = defaultdict(set)
+    for tid, name in topo_name.items():
+        folded = fold_surface(name)
+        for (long, short), clusters in pair_clusters.items():
+            if not folded.endswith(long):
+                continue
+            verdict, _, skipped = _resolve(
+                topo_clusters[tid],
+                clusters,
+                pair_stems[(long, short)],
+                topo_forms.get(tid, []),
+                name,
+            )
+            if verdict == "split" or skipped == "both":
+                found[name].add(short)
+            if verdict == "literal" or skipped == "both":
+                found[name].add(long)
+    return {name: sorted(endings) for name, endings in sorted(found.items())}
+
+
 def _replace_priors(db: LexiconDB, counts: dict[tuple[str, str], PairCounts]) -> None:
     """Clear and repopulate ``genitive_split_prior`` atomically (replace-not-
     merge — a stale pair from a removed observation must not survive)."""
