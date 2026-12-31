@@ -2,12 +2,8 @@
 
 A committed snapshot of the kenning L4 runtime DB at ~26MB (grows with the
 corpus as mining campaigns enrich existing meanings, and with the
-`DEV_TOP_N_PER_CULTURE` per-culture cap — raised 200→350 in the wyrd-x5y4.5
-case-fold reseed to keep the --dev subset in its 1000–1500 meaning range;
-currently non-binding headroom, so today's size reflects the full
-proportion-referenced set), large enough for unit tests + local dev to
-exercise the
-generator surface against, small enough to ship in git. Built from the live L3
+`DEV_TOP_N_PER_CULTURE` per-culture cap), large enough for unit tests + local dev to
+exercise the generator surface against, small enough to ship in git. Built from the live L3
 lexicon via `lexicon export-runtime-db --dev` (see D38 in `DECISIONS.md` for the
 L4 architecture).
 
@@ -16,14 +12,17 @@ L4 architecture).
 A subset of the production L4 DB:
 
 * **Meanings** — only the words whose `modern_usage` appears in the per-culture
-  top-N (default N=350) usage / single_usage keep-set. Roughly 1,000-1,500 rows.
-* **Fantasy morphemes** — the full set (~330 rows; the live corpus is small
-  enough that subsetting doesn't help).
-* **Canonical decompositions** — the full set (~35,000 rows; the lookup is
+  top-N (default N=350) usage / single_usage keep-set. Their
+  **morphemes** come with them.
+* **Fantasy morphemes** — the full set.
+* **Canonical decompositions** — the full set (the lookup is
   per-toponym-name and we don't want the seed to lose coverage of common names).
 * **Proportions** — top-N by weight per culture for `usages` /
-  `single_usages`; `structures` / `tag_marginal` / `tag_cooccurrence` kept in
-  full. 5 cultures (english / scottish / welsh / irish / breton).
+  `single_usages`; every renderable structure; `tag_marginal` /
+  `tag_cooccurrence` kept in full. 5 cultures (english / scottish / welsh / irish / breton).
+* **`proportions_bare_word_position` / `proportions_attested_language`** — only
+  the rows for kept words.
+* **`empirical_priors` / `genitive_split_prior`** — the full set.
 * **`bundle_metadata`** — `built_at` pinned to `1970-01-01T00:00:00Z`,
   `source_lexicon_db` pinned to `DEV_SOURCE_LEXICON` so the file is byte-equal
   across operators / CI / machine moves.
@@ -54,8 +53,9 @@ operator noticing.
 
 ## What it is NOT
 
-* **Not the production L4 DB.** The production DB is built without `--dev`
-  (full corpus, real timestamp, real source path) and pushed to S3 — see
+* **Not the production L4 DB.** The production DB is built with
+  `--generation-subset` instead of `--dev` (no top-N cap, real timestamp, real
+  source path); staging gets the full corpus. Both are pushed to S3 — see
   `bin/publish-runtime-db.sh` (PR 3 of wyrd-d90t) and the loader (PR 4).
 * **Not a fixture lexicon.** It's an L4 (runtime artifact), not an L3
   (lexicon DB). The L3 source lives at `~/.wyrd/lexicon.db` and is never

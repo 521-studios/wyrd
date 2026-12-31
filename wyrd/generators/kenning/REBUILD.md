@@ -354,19 +354,23 @@ toponyms). `Cross-product cap (256) reached for toponym '…'` lines are
 normal progress, not errors. Background it.
 
 ```bash
-# Full bundle (inspection / S3 publish target):
+# Full bundle (inspection / staging publish target):
 wyrd kenning lexicon export-runtime-db --db ~/.wyrd/lexicon.db \
   --output /tmp/rebuild-final.db
 
-# The committed dev seed (this is the artifact that ships in git, ~6–7 MB):
+# Production publish target (trimmed for cold starts, wyrd-ukq0):
+wyrd kenning lexicon export-runtime-db --db ~/.wyrd/lexicon.db \
+  --generation-subset --output /tmp/rebuild-production.db
+
+# The committed dev seed (this is the artifact that ships in git):
 wyrd kenning lexicon export-runtime-db --db ~/.wyrd/lexicon.db --dev \
   --output wyrd/generators/kenning/data/seed-runtime.db
 ```
 
 `--dev` forces canonical filter defaults and **rejects** operator filter
 flags (`--min-witnesses`, etc.) so the committed seed is reproducible
-across operators. If the seed is much larger than ~6–7 MB you exported
-the full bundle by mistake — see `data/seed-runtime.README.md`. (A 79 MB
+across operators. If the seed is much larger than the
+committed one you exported the full bundle by mistake — see `data/seed-runtime.README.md`. (A 79 MB
 seed got committed during the May rebuild precisely because a full export
 landed where the `--dev` seed belonged.)
 
