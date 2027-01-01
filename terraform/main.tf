@@ -210,7 +210,7 @@ resource "aws_lambda_function" "api" {
   handler          = "wyrd.lambda_handler.handler"
   runtime          = "python3.12"
   architectures    = ["arm64"]
-  # 1769MB was the full-vCPU inflection point, bumped there so the ~3.7s
+  # 1769MB was the full-vCPU inflection point, bumped there so the then ~3.7s
   # cold-start bundle-load (SQLite walk → bundle dict → Meaning objects →
   # NameGenerator) survived the timeout — at 512MB / ~1/6 vCPU it ballooned to
   # ~20s. SnapStart (wyrd-ocs8) now amortizes that load into the snapshot
@@ -218,7 +218,7 @@ resource "aws_lambda_function" "api" {
   # rationale is gone. What remains binding is the RAM floor: measured
   # Max Memory Used ≈ 1233MB (the deserialized bundle graph). 1536MB keeps
   # ~300MB over that floor while shrinking the SnapStart snapshot (≈ memory_size,
-  # ×2 retained versions) and the per-invoke billed GB-ms; #888 made per-name
+  # per retained version) and the per-invoke billed GB-ms; #888 made per-name
   # generation fast (~130ms) so the lost fractional CPU is well within budget.
   # The real lever is lazy-loading to cut the 1233MB floor (wyrd ticket).
   memory_size      = 1536
@@ -226,8 +226,10 @@ resource "aws_lambda_function" "api" {
 
   # wyrd-ocs8: SnapStart caches a snapshot per published version, and
   # `publish = true` cuts a version per deploy. Unpruned, that cost $413 in
-  # June 2026; with deploy.yml pruning to current + prior it is ~$12/month per
-  # environment. Don't enable it without that prune step.
+  # June 2026; with deploy.yml pruning it is ~$6/month per stored version
+  # (production keeps current + prior, staging only current). Don't enable it
+  # without that prune step. Don't turn it off either: in December 2026 the full
+  # bundle staging serves timed out at 15s without it, 4 of 4 (wyrd-6u70).
   publish = true
 
   snap_start {
