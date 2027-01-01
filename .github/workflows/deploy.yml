@@ -113,32 +113,6 @@ jobs:
           done
           [ "$OK" = 1 ] || { echo "::error::version $VERSION not Active+Successful after wait"; exit 1; }
 
-      - name: Prune old Lambda versions (keep only live)
-        working-directory: terraform
-        # wyrd-ocs8: INACTIVE by default — gated on the repo variable
-        # ENABLE_STAGING_VERSION_PRUNE. Keeps only the version `live` points at:
-        # each stored SnapStart snapshot costs ~$6/month, and staging rolls back
-        # by redeploying an older commit. Production keeps one prior version.
-        # Staging auto-deploys on every push, so this would prune aggressively;
-        # it stays off until deliberately enabled (set the repo/Actions variable
-        # ENABLE_STAGING_VERSION_PRUNE=true — no code change needed). Best-effort;
-        # a prune failure must not strand the SPA on an old build.
-        if: vars.ENABLE_STAGING_VERSION_PRUNE == 'true'
-        continue-on-error: true
-        env:
-          AWS_RETRY_MODE: adaptive
-          AWS_MAX_ATTEMPTS: "15"
-        run: |
-          FUNCTION=$(tofu output -raw lambda_function_name)
-          ALIAS_V=$(aws lambda get-alias --function-name "$FUNCTION" --name live --query FunctionVersion --output text)
-          ALL=$(aws lambda list-versions-by-function --function-name "$FUNCTION" --query "Versions[?Version!='\$LATEST'].Version" --output text | tr '\t' '\n' | sort -rn)
-          echo "alias→v$ALIAS_V; keeping only that version"
-          for v in $ALL; do
-            if [ "$v" != "$ALIAS_V" ]; then
-              aws lambda delete-function --function-name "$FUNCTION" --qualifier "$v" && echo "pruned v$v"
-            fi
-          done
-
       # wyrd-20pz: Vite SPA build needs Node. Sourced from spa-next/
       # via deploy-spa.sh (npm ci + npm run build + aws s3 sync).
       - uses: actions/setup-node@v7
@@ -155,6 +129,30 @@ jobs:
 
       - name: Smoke check
         run: bin/smoke-check.sh "${{ env.SITE_DOMAIN }}"
+
+      - name: Prune old Lambda versions (keep only live)
+        working-directory: terraform
+        # wyrd-ocs8: INACTIVE by default — gated on the repo variable
+        # ENABLE_STAGING_VERSION_PRUNE. Keeps only the version `live` points at:
+        # each stored SnapStart snapshot costs ~$6/month, and staging rolls back
+        # by redeploying an older commit. Production keeps one prior version.
+        # Runs last: if the deploy or the smoke check fails, this is skipped and
+        # the previous version stays.
+        if: vars.ENABLE_STAGING_VERSION_PRUNE == 'true'
+        continue-on-error: true
+        env:
+          AWS_RETRY_MODE: adaptive
+          AWS_MAX_ATTEMPTS: "15"
+        run: |
+          FUNCTION=$(tofu output -raw lambda_function_name)
+          ALIAS_V=$(aws lambda get-alias --function-name "$FUNCTION" --name live --query FunctionVersion --output text)
+          ALL=$(aws lambda list-versions-by-function --function-name "$FUNCTION" --query "Versions[?Version!='\$LATEST'].Version" --output text | tr '\t' '\n' | sort -rn)
+          echo "alias→v$ALIAS_V; keeping only that version"
+          for v in $ALL; do
+            if [ "$v" != "$ALIAS_V" ]; then
+              aws lambda delete-function --function-name "$FUNCTION" --qualifier "$v" && echo "pruned v$v"
+            fi
+          done
 
   # ── Production: manual dispatch only ──────────────────────────────────────
 
