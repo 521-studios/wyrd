@@ -3,6 +3,7 @@
 ```json
 {
   "defaults_version_checked": "1.6.0",
+  "bots": { "gemini": false, "cursor": false },
   "disabled": [
     "silent-failure-hunter",
     "code-simplifier"
