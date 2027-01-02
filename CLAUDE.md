@@ -101,7 +101,9 @@ gh api /repos/521-studios/wyrd/commits/$HEAD/check-runs --jq '.check_runs[]|{nam
 
 ## Architecture Overview
 
-_Add a brief overview of your project architecture_
+New here? Read [`docs/LANE.md`](docs/LANE.md): what wyrd consists of, how code and
+data reach staging and production and how to go back, mining, what runs on a
+schedule, standing decisions and known traps.
 
 ### Working on kenning?
 

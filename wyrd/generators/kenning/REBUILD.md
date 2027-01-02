@@ -350,7 +350,7 @@ wyrd kenning lexicon dump-genitive-priors \
 baked into the L4 DB; the proportions *scoring* mode is retired, D36.) Takes
 ~10 min wall (measured 9m37s / ~2 GB peak RSS on 2026-06-11: family
 collection over ~61k roots, then the inline proportions rebuild over ~85k
-toponyms). `Cross-product cap (256) reached for toponym '…'` lines are
+toponyms). `Cross-product cap (64) reached for toponym '…'` lines are
 normal progress, not errors. Background it.
 
 ```bash
